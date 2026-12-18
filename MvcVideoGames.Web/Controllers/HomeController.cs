@@ -1,126 +1,54 @@
 
-    using MvcVideoGames.Models;
-    using System;
-    using System.Collections.Generic;
-    using System.Data;
-    using System.Web.Mvc;
-    using System.Web.UI.WebControls;
-    using MvcVideoGames.Repository;
-    using MvcVideoGames.Web.Models;
+using MvcVideoGames.BL;
+using MvcVideoGames.Models;
+using MvcVideoGames.Models.Interface;
+using MvcVideoGames.Repository;
+using MvcVideoGames.Web.Models;
+using System;
+using System.Collections.Generic;
+using System.Data;
+using System.Web.Mvc;
+using System.Web.UI.WebControls;
 
-    namespace MvcVideoGames.Web.Controllers
-    {
+namespace MvcVideoGames.Web.Controllers
+{
     public class HomeController : BaseController
     {
-    private void temperatureUnit()
-    {
-    IList<ListItem> temperatureUnitsList = new List<ListItem>();
-    foreach (int tu in Enum.GetValues(typeof(EnumTemperatureUnit)))
-    {
-    if (tu != 0)
-    {
-    ListItem item = new ListItem(Enum.GetName(typeof(EnumTemperatureUnit), tu), tu.ToString());
-    temperatureUnitsList.Add(item);
-    }
-    }
+        private IViewGamePublisherBL bl;
 
-    ViewData["TemperatureUnits"] = temperatureUnitsList;
+        public HomeController()
+        {
+            bl = new ViewGamePublisherBL(new ViewGamePublisherXmlRepository());
+        }
 
-    }
+        public ActionResult Index()
+        {
+            List<ViewGamePublisherViewModel> viewGamePublisherViewModels = new List<ViewGamePublisherViewModel>();
+            int userInfoID = SessionBool() ? (int)Session[SessionName() + "UserInfoID"] : 0;
+            IEnumerable<ViewGamePublisher> viewGamePublishers = bl.GetViewGamePublishers(userInfoID);
+            foreach (var viewGamePublisher in viewGamePublishers)
+            {
+                viewGamePublisherViewModels.Add(new ViewGamePublisherViewModel()
+                {
+                    GamePublisherId = viewGamePublisher.GamePublisherId,
+                    GamePublisherUserInfoStatusID = viewGamePublisher.GamePublisherUserInfoStatusID,
+                    GamePublisherUserInfoCompanyID = viewGamePublisher.GamePublisherUserInfoCompanyID,
+                    GameId = viewGamePublisher.GameId,
+                    PublisherId = viewGamePublisher.PublisherId,
+                    GamePublisherActiveYesNo = viewGamePublisher.GamePublisherActiveYesNo,
+                    UserInfoCompanyName = viewGamePublisher.UserInfoCompanyName,
+                    UserInfoStatusName = viewGamePublisher.UserInfoStatusName,
+                    Game_name = viewGamePublisher.Game_name,
+                    Publisher_name = viewGamePublisher.Publisher_name
 
-    public ActionResult Index()
-    {
-    temperatureUnit();
-    return View();
-    }
+                });
+            }
 
-    [HttpPost]
-    [ValidateAntiForgeryToken]
-    public ActionResult Index(ConvertTemperatureViewModel convertTemperatureViewModel)
-    {
-    try
-    {
-    if (convertTemperatureViewModel != null && ModelState.IsValid)
-    {
+            return View(viewGamePublisherViewModels);
+        }
 
-    ConvertTemperature convertTemperature = new ConvertTemperature(){
-    Temperature = convertTemperatureViewModel.Temperature,
-    TemperatureUnitEnum = convertTemperatureViewModel.TemperatureUnitEnum
-    };
-
-    if (convertTemperature.TemperatureUnitEnum == EnumTemperatureUnit.Celsius)
-    {
-    convertTemperature.FahrenheitKelvinTemperature();
-    }
-    else if (convertTemperature.TemperatureUnitEnum == EnumTemperatureUnit.Fahrenheit)
-    {
-    convertTemperature.CelsiusKelvinTemperature();
-    }
-    else if (convertTemperature.TemperatureUnitEnum == EnumTemperatureUnit.Kelvin)
-    {
-    convertTemperature.CelsiusFahrenheitTemperature();
-    }
-
-    if (convertTemperature.ErrID != 0)
-    {
-    DisplayAlert(convertTemperature.ErrText);
-    } else {
-    convertTemperatureViewModel.Results = convertTemperature.Results;
-    }
-
-    }
-
-    }
-    catch (DataException exception)
-    {
-    //Log the error (uncomment dex variable name and add a line here to write a log.
-    DisplayAlert("Unable to save changes. Try again, and if the problem persists see your system administrator.");
-    Log4ExceptionConnDb.Ex(exception);
-    }
-
-    temperatureUnit();
-
-    return View(convertTemperatureViewModel);
-    }
-
-    public ActionResult ContactUs()
-    {
-    return View();
-    }
-
-    // POST: Contact Us
-    [HttpPost]
-    [ValidateAntiForgeryToken]
-    public ActionResult ContactUs(ContactUsViewModel contactUsViewModel)
-    {
-    try
-    {
-    if (contactUsViewModel != null && ModelState.IsValid)
-    {
-    ContactUs contactUs = new ContactUs()
-    {
-    FullName = contactUsViewModel.FullName,
-    EmailAddress = contactUsViewModel.EmailAddress,
-    Comments = contactUsViewModel.Comments
-    };
-
-    ContactUsMailMessageObject contactUsMailMessageObject = new ContactUsMailMessageObject();
-    contactUsMailMessageObject.ContactUsMailMessage(contactUs);
-    Response.Redirect("~", false);
-
-    }
-    }
-    catch (DataException exception)
-    {
-    //Log the error (uncomment dex variable name and add a line here to write a log.
-    DisplayAlert("Unable to save changes. Try again, and if the problem persists see your system administrator.");
-    Log4ExceptionConnDb.Ex(exception);
-    }
-    return View(contactUsViewModel);
-    }
 
 
     }
 
-    }
-  
+}

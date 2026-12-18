@@ -1,0 +1,148 @@
+***********************************************************************************
+Date: 12/17/2026 10:37:22 PM
+
+User Info ID: 1
+
+User Info User Identity Name: earlw
+
+Update User Name: EARLWILKERSONJR\earlw
+
+Update Full Name: Earl L. Wilkerson Jr.
+
+Update Email Address: earl.wilkerson.jr@gmail.com
+
+Update Job Title: Software Engineering
+
+User Info Access Level ID: 1
+
+User Info Access Level Name: Super Access Level Sr.
+
+Source: MvcVideoGames => https://localhost:44397/Home/Index
+
+Err Msg: An error occurred when trying to create a controller of type 'MvcVideoGames.Web.Controllers.HomeController'. Make sure that the controller has a parameterless public constructor.
+
+Stack Trace:    at System.Web.Mvc.DefaultControllerFactory.DefaultControllerActivator.Create(RequestContext requestContext, Type controllerType)
+   at System.Web.Mvc.MvcHandler.ProcessRequestInit(HttpContextBase httpContext, IController& controller, IControllerFactory& factory)
+   at System.Web.Mvc.MvcHandler.BeginProcessRequest(HttpContextBase httpContext, AsyncCallback callback, Object state)
+   at System.Web.HttpApplication.CallHandlerExecutionStep.System.Web.HttpApplication.IExecutionStep.Execute()
+   at System.Web.HttpApplication.ExecuteStepImpl(IExecutionStep step)
+   at System.Web.HttpApplication.ExecuteStep(IExecutionStep step, Boolean& completedSynchronously)
+
+*** All Inner Err Msg ***
+
+Inner Err Msg 1: An error occurred when trying to create a controller of type 'MvcVideoGames.Web.Controllers.HomeController'. Make sure that the controller has a parameterless public constructor.
+
+Inner Stack Trace 1:    at System.Web.Mvc.DefaultControllerFactory.DefaultControllerActivator.Create(RequestContext requestContext, Type controllerType)
+   at System.Web.Mvc.MvcHandler.ProcessRequestInit(HttpContextBase httpContext, IController& controller, IControllerFactory& factory)
+   at System.Web.Mvc.MvcHandler.BeginProcessRequest(HttpContextBase httpContext, AsyncCallback callback, Object state)
+   at System.Web.HttpApplication.CallHandlerExecutionStep.System.Web.HttpApplication.IExecutionStep.Execute()
+   at System.Web.HttpApplication.ExecuteStepImpl(IExecutionStep step)
+   at System.Web.HttpApplication.ExecuteStep(IExecutionStep step, Boolean& completedSynchronously)
+
+Inner Err Msg 2: No parameterless constructor defined for this object.
+
+Inner Stack Trace 2:    at System.RuntimeTypeHandle.CreateInstance(RuntimeType type, Boolean publicOnly, Boolean noCheck, Boolean& canBeCached, RuntimeMethodHandleInternal& ctor, Boolean& bNeedSecurityCheck)
+   at System.RuntimeType.CreateInstanceSlow(Boolean publicOnly, Boolean skipCheckThis, Boolean fillCache, StackCrawlMark& stackMark)
+   at System.Activator.CreateInstance(Type type, Boolean nonPublic)
+   at System.Activator.CreateInstance(Type type)
+   at System.Web.Mvc.DefaultControllerFactory.DefaultControllerActivator.Create(RequestContext requestContext, Type controllerType)
+
+**********************************************************************************************************************************************************************
+Date: 12/17/2026 10:37:46 PM
+
+User Info ID: 1
+
+User Info User Identity Name: earlw
+
+Update User Name: EARLWILKERSONJR\earlw
+
+Update Full Name: Earl L. Wilkerson Jr.
+
+Update Email Address: earl.wilkerson.jr@gmail.com
+
+Update Job Title: Software Engineering
+
+User Info Access Level ID: 1
+
+User Info Access Level Name: Super Access Level Sr.
+
+Source: MvcVideoGames => https://localhost:44397/
+
+Err Msg: An error occurred when trying to create a controller of type 'MvcVideoGames.Web.Controllers.HomeController'. Make sure that the controller has a parameterless public constructor.
+
+Stack Trace:    at System.Web.Mvc.DefaultControllerFactory.DefaultControllerActivator.Create(RequestContext requestContext, Type controllerType)
+   at System.Web.Mvc.MvcHandler.ProcessRequestInit(HttpContextBase httpContext, IController& controller, IControllerFactory& factory)
+   at System.Web.Mvc.MvcHandler.BeginProcessRequest(HttpContextBase httpContext, AsyncCallback callback, Object state)
+   at System.Web.HttpApplication.CallHandlerExecutionStep.System.Web.HttpApplication.IExecutionStep.Execute()
+   at System.Web.HttpApplication.ExecuteStepImpl(IExecutionStep step)
+   at System.Web.HttpApplication.ExecuteStep(IExecutionStep step, Boolean& completedSynchronously)
+
+*** All Inner Err Msg ***
+
+Inner Err Msg 1: An error occurred when trying to create a controller of type 'MvcVideoGames.Web.Controllers.HomeController'. Make sure that the controller has a parameterless public constructor.
+
+Inner Stack Trace 1:    at System.Web.Mvc.DefaultControllerFactory.DefaultControllerActivator.Create(RequestContext requestContext, Type controllerType)
+   at System.Web.Mvc.MvcHandler.ProcessRequestInit(HttpContextBase httpContext, IController& controller, IControllerFactory& factory)
+   at System.Web.Mvc.MvcHandler.BeginProcessRequest(HttpContextBase httpContext, AsyncCallback callback, Object state)
+   at System.Web.HttpApplication.CallHandlerExecutionStep.System.Web.HttpApplication.IExecutionStep.Execute()
+   at System.Web.HttpApplication.ExecuteStepImpl(IExecutionStep step)
+   at System.Web.HttpApplication.ExecuteStep(IExecutionStep step, Boolean& completedSynchronously)
+
+Inner Err Msg 2: No parameterless constructor defined for this object.
+
+Inner Stack Trace 2:    at System.RuntimeTypeHandle.CreateInstance(RuntimeType type, Boolean publicOnly, Boolean noCheck, Boolean& canBeCached, RuntimeMethodHandleInternal& ctor, Boolean& bNeedSecurityCheck)
+   at System.RuntimeType.CreateInstanceSlow(Boolean publicOnly, Boolean skipCheckThis, Boolean fillCache, StackCrawlMark& stackMark)
+   at System.Activator.CreateInstance(Type type, Boolean nonPublic)
+   at System.Activator.CreateInstance(Type type)
+   at System.Web.Mvc.DefaultControllerFactory.DefaultControllerActivator.Create(RequestContext requestContext, Type controllerType)
+
+**********************************************************************************************************************************************************************
+Date: 12/17/2026 10:37:56 PM
+
+User Info ID: 1
+
+User Info User Identity Name: earlw
+
+Update User Name: EARLWILKERSONJR\earlw
+
+Update Full Name: Earl L. Wilkerson Jr.
+
+Update Email Address: earl.wilkerson.jr@gmail.com
+
+Update Job Title: Software Engineering
+
+User Info Access Level ID: 1
+
+User Info Access Level Name: Super Access Level Sr.
+
+Source: MvcVideoGames => https://localhost:44397/
+
+Err Msg: An error occurred when trying to create a controller of type 'MvcVideoGames.Web.Controllers.HomeController'. Make sure that the controller has a parameterless public constructor.
+
+Stack Trace:    at System.Web.Mvc.DefaultControllerFactory.DefaultControllerActivator.Create(RequestContext requestContext, Type controllerType)
+   at System.Web.Mvc.MvcHandler.ProcessRequestInit(HttpContextBase httpContext, IController& controller, IControllerFactory& factory)
+   at System.Web.Mvc.MvcHandler.BeginProcessRequest(HttpContextBase httpContext, AsyncCallback callback, Object state)
+   at System.Web.HttpApplication.CallHandlerExecutionStep.System.Web.HttpApplication.IExecutionStep.Execute()
+   at System.Web.HttpApplication.ExecuteStepImpl(IExecutionStep step)
+   at System.Web.HttpApplication.ExecuteStep(IExecutionStep step, Boolean& completedSynchronously)
+
+*** All Inner Err Msg ***
+
+Inner Err Msg 1: An error occurred when trying to create a controller of type 'MvcVideoGames.Web.Controllers.HomeController'. Make sure that the controller has a parameterless public constructor.
+
+Inner Stack Trace 1:    at System.Web.Mvc.DefaultControllerFactory.DefaultControllerActivator.Create(RequestContext requestContext, Type controllerType)
+   at System.Web.Mvc.MvcHandler.ProcessRequestInit(HttpContextBase httpContext, IController& controller, IControllerFactory& factory)
+   at System.Web.Mvc.MvcHandler.BeginProcessRequest(HttpContextBase httpContext, AsyncCallback callback, Object state)
+   at System.Web.HttpApplication.CallHandlerExecutionStep.System.Web.HttpApplication.IExecutionStep.Execute()
+   at System.Web.HttpApplication.ExecuteStepImpl(IExecutionStep step)
+   at System.Web.HttpApplication.ExecuteStep(IExecutionStep step, Boolean& completedSynchronously)
+
+Inner Err Msg 2: No parameterless constructor defined for this object.
+
+Inner Stack Trace 2:    at System.RuntimeTypeHandle.CreateInstance(RuntimeType type, Boolean publicOnly, Boolean noCheck, Boolean& canBeCached, RuntimeMethodHandleInternal& ctor, Boolean& bNeedSecurityCheck)
+   at System.RuntimeType.CreateInstanceSlow(Boolean publicOnly, Boolean skipCheckThis, Boolean fillCache, StackCrawlMark& stackMark)
+   at System.Activator.CreateInstance(Type type, Boolean nonPublic)
+   at System.Activator.CreateInstance(Type type)
+   at System.Web.Mvc.DefaultControllerFactory.DefaultControllerActivator.Create(RequestContext requestContext, Type controllerType)
+
+***********************************************************************************
