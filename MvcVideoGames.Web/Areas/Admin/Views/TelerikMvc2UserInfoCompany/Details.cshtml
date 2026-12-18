@@ -1,0 +1,153 @@
+
+    @model MvcVideoGames.Web.Areas.Admin.Models.UserInfoCompanyViewModel
+    @{
+    ViewBag.Title = "TelerikMvc2 User Info Company Details";
+    }
+    <main aria-labelledby="title">
+    <section class="row">
+    <h5 id="title">@ViewBag.Title</h5>
+    </section>
+    <section class="row">
+    <br />
+    </section>
+    <section class="row">
+    <br />
+    </section>
+    
+    <section class="row">
+    <div class="col-auto">
+    @Html.DisplayNameFor(model => model.UserInfoCompanyID):
+    </div>
+    <div class="col-auto">
+    <b>@Model.UserInfoCompanyID</b>
+    </div>
+    </section>
+    <section class="row">
+    <br />
+    </section>
+  
+    <section class="row">
+    <div class="col-auto">
+    @Html.DisplayNameFor(model => model.UserInfoCompanyEIN):
+    </div>
+    <div class="col-auto">
+    <b>@Html.DisplayFor(model => model.UserInfoCompanyEIN)</b>
+    </div>
+    </section>
+    <section class="row">
+    <br />
+    </section>
+  
+    <section class="row">
+    <div class="col-auto">
+    @Html.DisplayNameFor(model => model.UserInfoCompanyName):
+    </div>
+    <div class="col-auto">
+    <b>@Html.DisplayFor(model => model.UserInfoCompanyName)</b>
+    </div>
+    </section>
+    <section class="row">
+    <br />
+    </section>
+  
+    <section class="row">
+    <div class="col-auto">
+    @Html.DisplayNameFor(model => model.UserInfoCompanyAddress1):
+    </div>
+    <div class="col-auto">
+    <b>@Html.DisplayFor(model => model.UserInfoCompanyAddress1)</b>
+    </div>
+    </section>
+    <section class="row">
+    <br />
+    </section>
+  
+    <section class="row">
+    <div class="col-auto">
+    @Html.DisplayNameFor(model => model.UserInfoCompanyAddress2):
+    </div>
+    <div class="col-auto">
+    <b>@Html.DisplayFor(model => model.UserInfoCompanyAddress2)</b>
+    </div>
+    </section>
+    <section class="row">
+    <br />
+    </section>
+  
+    <section class="row">
+    <div class="col-auto">
+    @Html.DisplayNameFor(model => model.UserInfoCompanyCityStateZip):
+    </div>
+    <div class="col-auto">
+    <b>@Html.DisplayFor(model => model.UserInfoCompanyCityStateZip)</b>
+    </div>
+    </section>
+    <section class="row">
+    <br />
+    </section>
+  
+    <section class="row">
+    <div class="col-auto">
+    @Html.DisplayNameFor(model => model.UserInfoCompanyTelephone):
+    </div>
+    <div class="col-auto">
+    <b>@Html.DisplayFor(model => model.UserInfoCompanyTelephone)</b>
+    </div>
+    </section>
+    <section class="row">
+    <br />
+    </section>
+  
+    <section class="row">
+    <div class="col-auto">
+    @Html.DisplayNameFor(model => model.UserInfoCompanyEmailAddress):
+    </div>
+    <div class="col-auto">
+    <b>@Html.DisplayFor(model => model.UserInfoCompanyEmailAddress)</b>
+    </div>
+    </section>
+    <section class="row">
+    <br />
+    </section>
+  
+    <section class="row">
+    <div class="col-auto">
+    @Html.DisplayNameFor(model => model.UserCompanyWebsiteAddress):
+    </div>
+    <div class="col-auto">
+    <b>@Html.DisplayFor(model => model.UserCompanyWebsiteAddress)</b>
+    </div>
+    </section>
+    <section class="row">
+    <br />
+    </section>
+  
+    <section class="row">
+    <div class="col-auto">
+    @Html.DisplayNameFor(model => model.UserInfoCountriesID):
+    </div>
+    <div class="col-auto">
+    <b>@Html.DisplayFor(model => model.UserInfoCountriesID)</b>
+    </div>
+    </section>
+    <section class="row">
+    <br />
+    </section>
+  
+    <section class="row">
+    <div class="col-auto">
+    @Html.DisplayNameFor(model => model.UserInfoCompanyActiveYesNo):
+    </div>
+    <div class="col-auto">
+    <b>@Html.DisplayFor(model => model.UserInfoCompanyActiveYesNo)</b>
+    </div>
+    </section>
+    <section class="row">
+    <br />
+    </section>
+  
+    <div>
+    <a href="@Url.Action("Index", "TelerikMvc2UserInfoCompany", new { area = "Admin" })" class="btn my-border-color-DarkMagenta text-light"><i class="bi bi-arrow-bar-left"></i>&nbsp;Back&nbsp;to&nbsp;List</a>&nbsp;
+    </div>
+    </main>
+  

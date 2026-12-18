@@ -1,0 +1,81 @@
+
+    @model MvcVideoGames.Web.Areas.Admin.Models.RegionSalesViewModel
+    @{
+    ViewBag.Title = "TelerikMvc2 Region Sales Details";
+    }
+    <main aria-labelledby="title">
+    <section class="row">
+    <h5 id="title">@ViewBag.Title</h5>
+    </section>
+    <section class="row">
+    <br />
+    </section>
+    <section class="row">
+    <br />
+    </section>
+    
+    <section class="row">
+    <div class="col-auto">
+    @Html.DisplayNameFor(model => model.RegionSalesId):
+    </div>
+    <div class="col-auto">
+    <b>@Model.RegionSalesId</b>
+    </div>
+    </section>
+    <section class="row">
+    <br />
+    </section>
+  
+    <section class="row">
+    <div class="col-auto">
+    @Html.DisplayNameFor(model => model.Region_id):
+    </div>
+    <div class="col-auto">
+    <b>@Html.DisplayFor(model => model.Region_id)</b>
+    </div>
+    </section>
+    <section class="row">
+    <br />
+    </section>
+  
+    <section class="row">
+    <div class="col-auto">
+    @Html.DisplayNameFor(model => model.Game_platform_id):
+    </div>
+    <div class="col-auto">
+    <b>@Html.DisplayFor(model => model.Game_platform_id)</b>
+    </div>
+    </section>
+    <section class="row">
+    <br />
+    </section>
+  
+    <section class="row">
+    <div class="col-auto">
+    @Html.DisplayNameFor(model => model.Num_sales):
+    </div>
+    <div class="col-auto">
+    <b>@Html.DisplayFor(model => model.Num_sales)</b>
+    </div>
+    </section>
+    <section class="row">
+    <br />
+    </section>
+  
+    <section class="row">
+    <div class="col-auto">
+    @Html.DisplayNameFor(model => model.RegionSalesActiveYesNo):
+    </div>
+    <div class="col-auto">
+    <b>@Html.DisplayFor(model => model.RegionSalesActiveYesNo)</b>
+    </div>
+    </section>
+    <section class="row">
+    <br />
+    </section>
+  
+    <div>
+    <a href="@Url.Action("Index", "TelerikMvc2RegionSales", new { area = "Admin" })" class="btn my-border-color-DarkMagenta text-light"><i class="bi bi-arrow-bar-left"></i>&nbsp;Back&nbsp;to&nbsp;List</a>&nbsp;
+    </div>
+    </main>
+  

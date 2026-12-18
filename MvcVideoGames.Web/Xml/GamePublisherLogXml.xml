@@ -1,0 +1,93 @@
+<?xml version="1.0" encoding="utf-8"?>
+<GamePublisherLogXml xmlns:xsd="http://www.w3.org/2001/XMLSchema" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance">
+  <GamePublisherLogLists>
+    <GamePublisherLog>
+      <CreateDate>2025-04-29T16:58:14.0567868-04:00</CreateDate>
+      <CreateUserName>EARLWILKERSONJR\earlw</CreateUserName>
+      <CreateFullName>Earl L. Wilkerson Jr.</CreateFullName>
+      <UpdateDate>2025-04-29T16:58:14.0567868-04:00</UpdateDate>
+      <UpdateUserName>EARLWILKERSONJR\earlw</UpdateUserName>
+      <UpdateFullName>Earl L. Wilkerson Jr.</UpdateFullName>
+      <GamePublisherLogID>1</GamePublisherLogID>
+      <GamePublisherId>1</GamePublisherId>
+      <LogMessage>Created</LogMessage>
+    </GamePublisherLog>
+    <GamePublisherLog>
+      <CreateDate>2025-04-29T16:58:21.1644238-04:00</CreateDate>
+      <CreateUserName>EARLWILKERSONJR\earlw</CreateUserName>
+      <CreateFullName>Earl L. Wilkerson Jr.</CreateFullName>
+      <UpdateDate>2025-04-29T16:58:21.1644238-04:00</UpdateDate>
+      <UpdateUserName>EARLWILKERSONJR\earlw</UpdateUserName>
+      <UpdateFullName>Earl L. Wilkerson Jr.</UpdateFullName>
+      <GamePublisherLogID>2</GamePublisherLogID>
+      <GamePublisherId>1</GamePublisherId>
+      <LogMessage>Signed</LogMessage>
+    </GamePublisherLog>
+    <GamePublisherLog>
+      <CreateDate>2025-04-29T16:58:40.3777885-04:00</CreateDate>
+      <CreateUserName>EARLWILKERSONJR\earlw</CreateUserName>
+      <CreateFullName>Earl L. Wilkerson Jr.</CreateFullName>
+      <UpdateDate>2025-04-29T16:58:40.3777885-04:00</UpdateDate>
+      <UpdateUserName>EARLWILKERSONJR\earlw</UpdateUserName>
+      <UpdateFullName>Earl L. Wilkerson Jr.</UpdateFullName>
+      <GamePublisherLogID>3</GamePublisherLogID>
+      <GamePublisherId>1</GamePublisherId>
+      <LogMessage>Approved</LogMessage>
+    </GamePublisherLog>
+    <GamePublisherLog>
+      <CreateDate>2025-04-29T16:58:58.0043584-04:00</CreateDate>
+      <CreateUserName>EARLWILKERSONJR\earlw</CreateUserName>
+      <CreateFullName>Earl L. Wilkerson Jr.</CreateFullName>
+      <UpdateDate>2025-04-29T16:58:58.0043584-04:00</UpdateDate>
+      <UpdateUserName>EARLWILKERSONJR\earlw</UpdateUserName>
+      <UpdateFullName>Earl L. Wilkerson Jr.</UpdateFullName>
+      <GamePublisherLogID>4</GamePublisherLogID>
+      <GamePublisherId>1</GamePublisherId>
+      <LogMessage>Rejected</LogMessage>
+    </GamePublisherLog>
+    <GamePublisherLog>
+      <CreateDate>2025-04-29T16:59:33.8824377-04:00</CreateDate>
+      <CreateUserName>EARLWILKERSONJR\earlw</CreateUserName>
+      <CreateFullName>Earl L. Wilkerson Jr.</CreateFullName>
+      <UpdateDate>2025-04-29T16:59:33.8824377-04:00</UpdateDate>
+      <UpdateUserName>EARLWILKERSONJR\earlw</UpdateUserName>
+      <UpdateFullName>Earl L. Wilkerson Jr.</UpdateFullName>
+      <GamePublisherLogID>5</GamePublisherLogID>
+      <GamePublisherId>2</GamePublisherId>
+      <LogMessage>Created</LogMessage>
+    </GamePublisherLog>
+    <GamePublisherLog>
+      <CreateDate>2025-04-29T16:59:37.8007258-04:00</CreateDate>
+      <CreateUserName>EARLWILKERSONJR\earlw</CreateUserName>
+      <CreateFullName>Earl L. Wilkerson Jr.</CreateFullName>
+      <UpdateDate>2025-04-29T16:59:37.8007258-04:00</UpdateDate>
+      <UpdateUserName>EARLWILKERSONJR\earlw</UpdateUserName>
+      <UpdateFullName>Earl L. Wilkerson Jr.</UpdateFullName>
+      <GamePublisherLogID>6</GamePublisherLogID>
+      <GamePublisherId>2</GamePublisherId>
+      <LogMessage>Signed</LogMessage>
+    </GamePublisherLog>
+    <GamePublisherLog>
+      <CreateDate>2025-04-29T16:59:55.4935355-04:00</CreateDate>
+      <CreateUserName>EARLWILKERSONJR\earlw</CreateUserName>
+      <CreateFullName>Earl L. Wilkerson Jr.</CreateFullName>
+      <UpdateDate>2025-04-29T16:59:55.4935355-04:00</UpdateDate>
+      <UpdateUserName>EARLWILKERSONJR\earlw</UpdateUserName>
+      <UpdateFullName>Earl L. Wilkerson Jr.</UpdateFullName>
+      <GamePublisherLogID>7</GamePublisherLogID>
+      <GamePublisherId>2</GamePublisherId>
+      <LogMessage>Approved</LogMessage>
+    </GamePublisherLog>
+    <GamePublisherLog>
+      <CreateDate>2025-04-29T17:00:14.2089728-04:00</CreateDate>
+      <CreateUserName>EARLWILKERSONJR\earlw</CreateUserName>
+      <CreateFullName>Earl L. Wilkerson Jr.</CreateFullName>
+      <UpdateDate>2025-04-29T17:00:14.2089728-04:00</UpdateDate>
+      <UpdateUserName>EARLWILKERSONJR\earlw</UpdateUserName>
+      <UpdateFullName>Earl L. Wilkerson Jr.</UpdateFullName>
+      <GamePublisherLogID>8</GamePublisherLogID>
+      <GamePublisherId>2</GamePublisherId>
+      <LogMessage>Rejected</LogMessage>
+    </GamePublisherLog>
+  </GamePublisherLogLists>
+</GamePublisherLogXml>

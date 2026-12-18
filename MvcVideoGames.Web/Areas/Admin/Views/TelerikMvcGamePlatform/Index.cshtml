@@ -1,0 +1,162 @@
+
+    @using Kendo.Mvc.UI
+
+    @{
+    ViewBag.Title = "Game Platforms";
+    }
+    <main aria-labelledby="title">
+    <section class="row">
+    <h5 id="title">@ViewBag.Title</h5>
+    </section>
+    <section class="row">
+    <br />
+    </section>
+    <section class="row">
+    <section class="col-auto">
+    @Html.AntiForgeryToken()
+    @(Html.Kendo().Grid<MvcVideoGames.Web.Areas.Admin.Models.GamePlatformViewModel>()
+    .Name("grid")
+    .Columns(columns =>
+    {
+    columns.Bound(p => p.GamePlatformId).Filterable(false);
+columns.Bound(p => p.Game_publisher_id);
+columns.Bound(p => p.Platform_id);
+columns.Bound(p => p.Release_year);
+columns.Bound(p => p.GamePlatformActiveYesNo).ClientTemplate("<input type='checkbox' #= GamePlatformActiveYesNo ? checked='checked' :'' # disabled='disabled'  />");
+
+    columns.Command(command =>
+    {
+    command.Edit();
+    command.Destroy();
+    }).Width(200);
+    })
+    .ToolBar(toolbar =>
+    {
+    toolbar.Create();
+    toolbar.Search();
+    })
+    .Editable(editable =>
+    {
+    editable.Mode(GridEditMode.PopUp);
+    })
+    .NoRecords(n => n.Template("No data available on current page. Current page is: #=this.dataSource.page()#"))
+    .Pageable(pageable => pageable
+    .Refresh(true)
+    .PageSizes(true)
+    .ButtonCount(5))
+    .Sortable()
+    .Scrollable()
+    .Filterable()
+    .Search(s =>
+    {
+    s.Field(o => o.GamePlatformId, "eq");
+s.Field(o => o.Game_publisher_id, "gt");
+s.Field(o => o.Platform_id, "gt");
+s.Field(o => o.Release_year, "gt");
+
+
+    })
+    .HtmlAttributes(new { style = "height:680px;" })
+    .DataSource(dataSource => dataSource
+    .Ajax()
+    .PageSize(10)
+    .Events(events => {
+    events.Error("err_handler");
+    })
+    .Model(model =>
+    {
+    
+    model.Id(p => p.GamePlatformId);
+    model.Field(p => p.GamePlatformId).Editable(false);
+  
+
+    })
+    .Create(update => update.Action("EditingPopup_Create", "TelerikMvcGamePlatform").Data("sendForgery"))
+    .Read(read => read.Action("EditingPopup_Read", "TelerikMvcGamePlatform"))
+    .Update(update => update.Action("EditingPopup_Update", "TelerikMvcGamePlatform").Data("sendForgery"))
+    .Destroy(update => update.Action("EditingPopup_Destroy", "TelerikMvcGamePlatform").Data("sendForgery"))
+    )
+    )
+    </section>
+    </section>
+    <section class="row">
+    <br />
+    </section>
+    <div>
+    <a href="@Url.Action("Index", "HomeInfo", new { area = "Admin" })" class="btn my-border-color-DarkMagenta text-light"><i class="bi bi-arrow-bar-left"></i>&nbsp;Back&nbsp;to&nbsp;Admin&nbsp;Info</a>
+    </div>
+    </main>
+    @section scripts {
+    <script type="text/javascript">
+
+    //register custom validation rules
+    $(document).ready(function () {
+    $.extend(true, kendo.ui.validator, {
+    rules: { // custom rules
+    
+    gameplatformidvalidation: function (input, params) {
+    if (input.is("[name='GamePlatformId']") && input.val() != "0") {
+    input.attr("data-gameplatformidvalidation-msg", "Game Platform Id cannot be zero.");
+    return parseInt(input.val());
+    }
+    return true;
+    },
+  
+    game_publisher_idvalidation: function (input, params) {
+    if (input.is("[name='Game_publisher_id']") && input.val() != "0") {
+    input.attr("data-game_publisher_idvalidation-msg", "Game publisher id cannot be zero.");
+    return parseInt(input.val());
+    }
+    return true;
+    },
+  
+    platform_idvalidation: function (input, params) {
+    if (input.is("[name='Platform_id']") && input.val() != "0") {
+    input.attr("data-platform_idvalidation-msg", "Platform id cannot be zero.");
+    return parseInt(input.val());
+    }
+    return true;
+    },
+  
+    release_yearvalidation: function (input, params) {
+    if (input.is("[name='Release_year']") && input.val() != "0") {
+    input.attr("data-release_yearvalidation-msg", "Release year cannot be zero.");
+    return parseInt(input.val());
+    }
+    return true;
+    }
+
+    },
+    messages: { //custom rules messages
+    
+    gameplatformidvalidation: function (input) {
+    return input.attr("data-val-gameplatformidvalidation");
+    },
+  
+    game_publisher_idvalidation: function (input) {
+    return input.attr("data-val-game_publisher_idvalidation");
+    },
+  
+    platform_idvalidation: function (input) {
+    return input.attr("data-val-platform_idvalidation");
+    },
+  
+    release_yearvalidation: function (input) {
+    return input.attr("data-val-release_yearvalidation");
+    }
+    }
+    });
+    });
+
+    function sendForgery() {
+    return kendo.antiForgeryTokens();
+    }
+
+    function err_handler(e) {
+    error_handler(e);
+    }
+
+    </script>
+    }
+
+  

@@ -1,0 +1,181 @@
+
+@using MvcVideoGames.Models
+<!DOCTYPE html>
+<html>
+<head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>@ViewBag.Title - Mvc Video Games</title>
+    @Styles.Render("~/Content/css")
+    @Scripts.Render("~/bundles/modernizr")
+    <!--This bundle was moved by the Telerik VS Extensions for compatibility reasons-->
+    @Scripts.Render("~/bundles/jquery")
+    <link href="@Url.Content("~/Content/kendo/2024.4.1112/default-ocean-blue.css")" rel="stylesheet" type="text/css" />
+    <script src="https://unpkg.com/jszip/dist/jszip.min.js"></script>
+    <script src="@Url.Content("~/Scripts/kendo/2024.4.1112/kendo.all.min.js")"></script>
+    <script src="@Url.Content("~/Scripts/kendo/2024.4.1112/kendo.aspnetmvc.min.js")"></script>
+</head>
+<body>
+    @{
+        string sessionName = "MvcVideoGames_";
+        bool sessionBool = HttpContext.Current.Session != null &&
+        (int)HttpContext.Current.Session[sessionName + "UserInfoAccessLevelID"] != 0 &&
+        (bool)HttpContext.Current.Session[sessionName + "UserInfoActiveYesNo"];
+        bool sessionAdminBool = sessionBool && ((int)HttpContext.Current.Session[sessionName + "UserInfoAccessLevelID"] == (int)EnumUserInfoAccessLevelID.SuperAccessLevelSr || (int)HttpContext.Current.Session[sessionName + "UserInfoAccessLevelID"] == (int)EnumUserInfoAccessLevelID.SuperAccessLevelJr);
+
+        string fullName = sessionBool ? Session[sessionName + "UserInfoFullName"].ToString() : User.Identity.Name;
+    }
+
+    <nav class="navbar navbar-expand-sm navbar-toggleable-sm navbar-dark my-background-color-DarkMagenta">
+        <div class="container">
+            <a class="navbar-brand" href="@Url.Action("Index", "Home")"><img src="/Svg/google-play.svg" alt="Mvc Video Games Logo" width="28" height="28" class="d-inline-block align-text-top">&nbsp;Mvc Video Games</a>
+            <button type="button" class="navbar-toggler" data-bs-toggle="collapse" data-bs-target=".navbar-collapse" title="Toggle navigation" aria-controls="navbarSupportedContent"
+                    aria-expanded="false" aria-label="Toggle navigation">
+                <span class="navbar-toggler-icon"></span>
+            </button>
+            <div class="collapse navbar-collapse d-sm-inline-flex justify-content-between">
+                <ul class="navbar-nav flex-grow-1">
+                    <li>@Html.ActionLink("Home", "Index", "Home", new { area = "" }, new { @class = "nav-link text-light" })</li>
+                    <li>@Html.ActionLink("Home Info", "Index", "HomeInfo", new { area = "" }, new { @class = "nav-link text-light" })</li>
+                    @if (sessionAdminBool)
+                    {
+                        <li>
+                            @Html.ActionLink("Admin Info", "Index", "HomeInfo", new { area = "Admin" }, new { @class = "nav-link text-light" })
+                        </li>
+                    }
+                    <li>@Html.ActionLink("Contact Us", "ContactUs", "Home", new { area = "" }, new { @class = "nav-link text-light" })</li>
+                </ul>
+                @if (sessionBool)
+                {
+                    <p class="navbar-text navbar-right"><a class="nav-link badge bg-light text-dark" id="opener">Hello, @fullName!</a></p>
+                }
+                else
+                {
+                    <p class="nav navbar-text navbar-right">Hello, @User.Identity.Name!</p>
+                }
+            </div>
+        </div>
+    </nav>
+    <div class="container body-content">
+        @RenderBody()
+        <hr />
+        <footer>
+            <p>&copy; @DateTime.Now.Year - Mvc Video Games</p>
+        </footer>
+    </div>
+
+    @Scripts.Render("~/bundles/dataTables")
+    @Scripts.Render("~/bundles/bootstrap")
+    @RenderSection("scripts", required: false)
+
+    @(Html.Kendo().Window()
+    .Name("alertWindow")
+    .Title("Status Message")
+    .Draggable()
+    .Resizable()
+    .Width(450)
+    //.Height(200)
+    .Modal(true)
+    .Visible(false)
+    .Content(@<text>
+    <main>
+    <section class="row">
+    <section class="col-md-12">
+    <div id="message1">
+    </div>
+    <div class="mx-auto" style="width: 10px">
+    <button id="okWin" class="btn my-border-color-DarkMagenta text-light">Ok</button>
+    </div>
+    </section>
+    </section>
+    </main>
+    </text>)
+    )
+
+    <script type="text/javascript">
+
+        $(document).ready(function () {
+            $("#dialog-userInfo").dialog({
+                resizable: true,
+                height: "auto",
+                width: 400,
+                modal: true,
+                autoOpen: false,
+                buttons: {
+                    Ok: function () {
+                        $(this).dialog("close");
+                    }
+                }
+            });
+
+            $("#opener").on("click", function () {
+                $("#dialog-userInfo").dialog("open");
+            });
+
+            $("#okWin").on("click", function (e) {
+                $('#alertWindow').data("kendoWindow").close();
+            });
+
+        });
+
+        function showAlertWindow() {
+
+            var alertWindow = $('#alertWindow').data('kendoWindow');
+            alertWindow.refresh();
+            alertWindow.center();
+            alertWindow.open();
+        }
+
+        function error_handler(e) {
+            if (e.errors) {
+                var message = ""; //"Errors:\n";
+                $.each(e.errors,
+                    function (key, value) {
+                        if ('errors' in value) {
+                            $.each(value.errors,
+                                function () {
+                                    message += this + "\n";
+                                });
+                        }
+                    });
+
+                $("#message1").html(message);
+                showAlertWindow();
+            }
+        }
+
+        function displayAlert(msg) {
+            $(document).ready(function () {
+                if (!(!msg || msg === undefined || msg.trim() === "" || (msg.trim()).length === 0)) {
+                    // if (msg) {
+                    $("#message1").html(msg);
+                    showAlertWindow();
+                }
+            });
+        }
+
+    </script>
+    @if (sessionBool)
+    {
+        string idName = Session[sessionName + "UserInfoID"].ToString();
+        string identityName = Session[sessionName + "UserInfoUserIdentityName"].ToString();
+        string userName = Session[sessionName + "UserInfoUserName"].ToString();
+        string emailAddress = Session[sessionName + "UserInfoEmailAddress"].ToString();
+        string jobTitle = Session[sessionName + "UserInfoJobTitle"].ToString();
+        string accessLevelName = Session[sessionName + "UserInfoAccessLevelName"].ToString();
+
+        <div id="dialog-userInfo" title="User Info">
+            <p>ID: <b>@idName</b></p>
+            <p>Identity Name: <b>@identityName</b></p>
+            <p>User Name: <b>@userName</b></p>
+            <p>Full Name: <b>@fullName</b></p>
+            <p>Job Title: <b>@jobTitle</b></p>
+            <p>Email Address: <b>@emailAddress</b></p>
+
+            <p>Access Level Name: <b>@accessLevelName</b></p>
+        </div>
+    }
+
+</body>
+</html>
+    .

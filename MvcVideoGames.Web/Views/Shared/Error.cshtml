@@ -1,0 +1,22 @@
+
+    @model System.Web.Mvc.HandleErrorInfo
+
+    @{
+    ViewBag.Title = "Application Error";
+    }
+
+    <div style=" padding:20px;">
+    <h3>
+    Application Error:
+    </h3>
+    <br />
+
+    <h4>
+    Sorry, an error occurred while processing your request.
+    </h4>
+    <br />
+    <h5>User Name: @User.Identity.Name</h5>
+    <br />
+    <h6>@Html.ActionLink("Go Back To Home Page", "Index", "Home")</h6>
+    </div>
+  

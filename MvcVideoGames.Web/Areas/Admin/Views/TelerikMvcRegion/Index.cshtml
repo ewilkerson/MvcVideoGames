@@ -1,0 +1,134 @@
+
+    @using Kendo.Mvc.UI
+
+    @{
+    ViewBag.Title = "Regions";
+    }
+    <main aria-labelledby="title">
+    <section class="row">
+    <h5 id="title">@ViewBag.Title</h5>
+    </section>
+    <section class="row">
+    <br />
+    </section>
+    <section class="row">
+    <section class="col-auto">
+    @Html.AntiForgeryToken()
+    @(Html.Kendo().Grid<MvcVideoGames.Web.Areas.Admin.Models.RegionViewModel>()
+    .Name("grid")
+    .Columns(columns =>
+    {
+    columns.Bound(p => p.RegionId).Filterable(false);
+columns.Bound(p => p.Region_name);
+columns.Bound(p => p.RegionActiveYesNo).ClientTemplate("<input type='checkbox' #= RegionActiveYesNo ? checked='checked' :'' # disabled='disabled'  />");
+
+    columns.Command(command =>
+    {
+    command.Edit();
+    command.Destroy();
+    }).Width(200);
+    })
+    .ToolBar(toolbar =>
+    {
+    toolbar.Create();
+    toolbar.Search();
+    })
+    .Editable(editable =>
+    {
+    editable.Mode(GridEditMode.PopUp);
+    })
+    .NoRecords(n => n.Template("No data available on current page. Current page is: #=this.dataSource.page()#"))
+    .Pageable(pageable => pageable
+    .Refresh(true)
+    .PageSizes(true)
+    .ButtonCount(5))
+    .Sortable()
+    .Scrollable()
+    .Filterable()
+    .Search(s =>
+    {
+    s.Field(o => o.RegionId, "eq");
+s.Field(o => o.Region_name, "contains");
+
+
+    })
+    .HtmlAttributes(new { style = "height:680px;" })
+    .DataSource(dataSource => dataSource
+    .Ajax()
+    .PageSize(10)
+    .Events(events => {
+    events.Error("err_handler");
+    })
+    .Model(model =>
+    {
+    
+    model.Id(p => p.RegionId);
+    model.Field(p => p.RegionId).Editable(false);
+  
+
+    })
+    .Create(update => update.Action("EditingPopup_Create", "TelerikMvcRegion").Data("sendForgery"))
+    .Read(read => read.Action("EditingPopup_Read", "TelerikMvcRegion"))
+    .Update(update => update.Action("EditingPopup_Update", "TelerikMvcRegion").Data("sendForgery"))
+    .Destroy(update => update.Action("EditingPopup_Destroy", "TelerikMvcRegion").Data("sendForgery"))
+    )
+    )
+    </section>
+    </section>
+    <section class="row">
+    <br />
+    </section>
+    <div>
+    <a href="@Url.Action("Index", "HomeInfo", new { area = "Admin" })" class="btn my-border-color-DarkMagenta text-light"><i class="bi bi-arrow-bar-left"></i>&nbsp;Back&nbsp;to&nbsp;Admin&nbsp;Info</a>
+    </div>
+    </main>
+    @section scripts {
+    <script type="text/javascript">
+
+    //register custom validation rules
+    $(document).ready(function () {
+    $.extend(true, kendo.ui.validator, {
+    rules: { // custom rules
+    
+    regionidvalidation: function (input, params) {
+    if (input.is("[name='RegionId']") && input.val() != "0") {
+    input.attr("data-regionidvalidation-msg", "Region Id cannot be zero.");
+    return parseInt(input.val());
+    }
+    return true;
+    },
+  
+    region_namevalidation: function (input, params) {
+    if (input.is("[name='Region_name']") && input.val() != "") {
+    input.attr("data-region_namevalidation-msg", "Region name cannot be null or empty or only have white space.");
+    return /^[a-zA-Z]/.test(input.val());
+    }
+    return true;
+    }
+
+    },
+    messages: { //custom rules messages
+    
+    regionidvalidation: function (input) {
+    return input.attr("data-val-regionidvalidation");
+    },
+  
+    region_namevalidation: function (input) {
+    return input.attr("data-val-region_namevalidation");
+    }
+    }
+    });
+    });
+
+    function sendForgery() {
+    return kendo.antiForgeryTokens();
+    }
+
+    function err_handler(e) {
+    error_handler(e);
+    }
+
+    </script>
+    }
+
+  

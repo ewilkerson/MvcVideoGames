@@ -1,0 +1,431 @@
+
+@using System.Collections
+@using MvcVideoGames.Models
+@model MvcVideoGames.Web.Models.ViewGamePublisherViewModel
+@{
+    ViewBag.Title = "View Game Publisher Edit";
+}
+<main aria-labelledby="title">
+    <section class="row">
+        <h5 id="title">@ViewBag.Title</h5>
+    </section>
+    <section class="row">
+        <br />
+    </section>
+    @using (Html.BeginForm())
+    {
+        @Html.AntiForgeryToken()
+        <div>
+            @Html.ValidationSummary(true, "You must enter a value in the following fields:", new { @class = "text-bg-danger p-3" })
+        </div>
+        <section class="row">
+            <br />
+        </section>
+
+        <section class="row">
+            <div class="col-auto">
+                @Html.HiddenFor(model => model.GamePublisherId)
+                @Html.LabelFor(model => model.GamePublisherId, htmlAttributes: new { @class = "form-label" }):
+            </div>
+            <div class="col-auto">
+                <b>@Model.GamePublisherId</b>
+            </div>
+        </section>
+        <section class="row">
+            <br />
+        </section>
+
+
+        <section class="row">
+            @Html.HiddenFor(model => model.GamePublisherUserInfoStatusID)
+        </section>
+
+
+        if ((bool)ViewData["editYesNo"])
+        {
+            <section class="row">
+                <div class="col-auto">
+                    @Html.HiddenFor(model => model.GamePublisherUserInfoCompanyID)
+                    @Html.LabelFor(model => model.GamePublisherUserInfoCompanyID, htmlAttributes: new { @class = "form-label" }):
+                </div>
+                <div class="col-auto">
+                    @Html.DropDownListFor(model => model.UserInfoCompanyIDString, new SelectList((IEnumerable)ViewData["userInfoUserInfoCompanyXrefLists"], "UserInfoCompanyID", "UserInfoCompanyName"), null, new { @class = "form-select", style = "width: 300px;" })
+                </div>
+            </section>
+            <section class="row">
+                <br />
+            </section>
+        }
+
+
+        <section class="row">
+            @if ((bool)ViewData["editYesNo"])
+            {
+                <div class="col-auto">
+                    @Html.HiddenFor(model => model.GameId)
+                    @Html.LabelFor(model => model.GameId, htmlAttributes: new { @class = "form-label" }):
+                </div>
+                <div class="col-auto">
+                    @Html.DropDownListFor(model => model.GameIdString, new SelectList((IEnumerable)ViewData["gameLists"], "GameId", "Game_name"), null, new { @class = "form-select", style = "width: 300px;" })
+                </div>
+            }
+            else
+            {
+                <div class="col-auto">
+                    @Html.HiddenFor(model => model.GameId)
+                    @Html.DisplayNameFor(model => model.GameId):
+                </div>
+                <div class="col-auto">
+                    <b>@Html.DisplayFor(model => model.GameId)</b>
+                </div>
+            }
+        </section>
+        <section class="row">
+            <br />
+        </section>
+
+
+        <section class="row">
+            @if ((bool)ViewData["editYesNo"])
+            {
+                <div class="col-auto">
+                    @Html.HiddenFor(model => model.PublisherId)
+                    @Html.LabelFor(model => model.PublisherId, htmlAttributes: new { @class = "form-label" }):
+                </div>
+                <div class="col-auto">
+                    @Html.DropDownListFor(model => model.PublisherIdString, new SelectList((IEnumerable)ViewData["publisherLists"], "PublisherId", "Publisher_name"), null, new { @class = "form-select", style = "width: 300px;" })
+                </div>
+            }
+            else
+            {
+                <div class="col-auto">
+                    @Html.HiddenFor(model => model.PublisherId)
+                    @Html.DisplayNameFor(model => model.PublisherId):
+                </div>
+                <div class="col-auto">
+                    <b>@Html.DisplayFor(model => model.PublisherId)</b>
+                </div>
+            }
+        </section>
+        <section class="row">
+            <br />
+        </section>
+
+
+        <section class="row">
+            @if ((bool)ViewData["editYesNo"])
+            {
+                <div class="col-auto">
+                    @Html.LabelFor(model => model.GamePublisherActiveYesNo, htmlAttributes: new { @class = "form-label" }):
+                </div>
+                <div class="col-auto">
+                    @Html.CheckBoxFor(model => model.GamePublisherActiveYesNo, new { htmlAttributes = new { @class = "form-control" } })
+                </div>
+                <div class="col-auto">
+                    @Html.ValidationMessageFor(model => model.GamePublisherActiveYesNo, "", new { @class = "text-danger" })
+                </div>
+            }
+            else
+            {
+                <div class="col-auto">
+                    @Html.HiddenFor(model => model.GamePublisherActiveYesNo)
+                    @Html.DisplayNameFor(model => model.GamePublisherActiveYesNo):
+                </div>
+                <div class="col-auto">
+                    <b>@Html.DisplayFor(model => model.GamePublisherActiveYesNo)</b>
+                </div>
+            }
+        </section>
+        <section class="row">
+            <br />
+        </section>
+
+
+        if (!(bool)ViewData["editYesNo"])
+        {
+            <section class="row">
+                <div class="col-auto">
+                    @Html.DisplayNameFor(model => model.UserInfoCompanyName):
+                </div>
+                <div class="col-auto">
+                    <b>@Html.DisplayFor(model => model.UserInfoCompanyName)</b>
+                </div>
+            </section>
+            <section class="row">
+	            <br />
+            </section>
+            <section class="row">
+	            <div class="col-auto">
+		            @Html.DisplayNameFor(model => model.Game_name):
+	            </div>
+	            <div class="col-auto">
+		            <b>@Html.DisplayFor(model => model.Game_name)</b>
+	            </div>
+            </section>
+            <section class="row">
+	            <br />
+            </section>
+
+            <section class="row">
+	            <div class="col-auto">
+		            @Html.DisplayNameFor(model => model.Publisher_name):
+	            </div>
+	            <div class="col-auto">
+		            <b>@Html.DisplayFor(model => model.Publisher_name)</b>
+	            </div>
+            </section>
+            <section class="row">
+	            <br />
+            </section>
+
+        }
+
+
+        <section class="row">
+            <div class="col-auto">
+                @Html.DisplayNameFor(model => model.UserInfoStatusName):
+            </div>
+            <div class="col-auto">
+                <b>@Html.DisplayFor(model => model.UserInfoStatusName)</b>
+            </div>
+        </section>
+        <section class="row">
+            <br />
+        </section>
+
+
+        <div>
+            <a href="@Url.Action("Index", "ViewGamePublisher", new { area = "" })" class="btn my-border-color-DarkMagenta text-light"><i class="bi bi-arrow-bar-left"></i>&nbsp;Back&nbsp;to&nbsp;List</a>&nbsp;
+            @if ((bool)ViewData["buttonEditYesNo"])
+            {
+                <button class="btn my-border-color-DarkMagenta text-light" type="submit" id="ButtonEdit" formaction="@Url.Action("Edit", "ViewGamePublisher", new { id = Model.GamePublisherId, buttonForm = "E", area = "" })" formmethod="post">
+                    <i class="bi bi-pencil-square"></i>&nbsp;Submit
+                </button>
+                <button class="btn my-border-color-DarkMagenta text-light" type="submit" id="ButtonSign" formaction="@Url.Action("Edit", "ViewGamePublisher", new { id = Model.GamePublisherId, buttonForm = "S", area = "" })" formmethod="post">
+                    <i class="bi bi-plus-square"></i>&nbsp;Sign
+                </button>
+                <button class="delete btn my-border-color-DarkMagenta text-light" type="submit" id="ButtonDelete" itemid="@Model.GamePublisherId">
+                    <i class="bi bi-trash3"></i>&nbsp;Delete
+                </button>
+            }
+            @if ((bool)ViewData["buttonUnsignedYesNo"])
+            {
+                <button class="btn my-border-color-DarkMagenta text-light" type="submit" id="ButtonUnsigned" formaction="@Url.Action("Edit", "ViewGamePublisher", new { id = Model.GamePublisherId, buttonForm = "U", area = "" })" formmethod="post">
+                    <i class="bi bi-dash-circle"></i>&nbsp;Unsigned
+                </button>
+            }
+
+        </div>
+    }
+    <section class="row">
+        <br />
+    </section>
+    <section class="row">
+        <h5>
+            @Html.Label("Approves", "Approves", htmlAttributes: new { @class = "form-label" })
+        </h5>
+    </section>
+    <section class="row">
+        <br />
+    </section>
+    <section class="row">
+        <section class="col-auto">
+            <div class="table-responsive">
+                <table id="GamePublisherApprove-data-table" class="display" style="width: 100%">
+                    <thead>
+                        <tr>
+
+                            <th>
+                                @Html.DisplayName("GamePublisher Approve ID")
+                            </th>
+                            <th>
+                                @Html.DisplayName("Signatures")
+                            </th>
+                            <th>
+                                @Html.DisplayName("Full Name")
+                            </th>
+                            <th>
+                                @Html.DisplayName("Job Title")
+                            </th>
+                            <th>
+                                @Html.DisplayName("Date")
+                            </th>
+
+                        </tr>
+                    </thead>
+                    <tbody>
+                        @if (ViewData["viewGamePublisherApprovesLists"] != null)
+                        {
+                            foreach (GamePublisherApprove item in (IEnumerable)ViewData["viewGamePublisherApprovesLists"])
+                            {
+                                <tr>
+                                    <td>
+                                        @item.GamePublisherApproveID
+                                    </td>
+                                    <td>
+                                        <img src="~/Content/Signatures/@(item.UserInfoID.ToString()).jpg" alt="Signatures" />
+                                    </td>
+                                    <td>
+                                        @item.CreateFullName
+                                    </td>
+                                    <td>
+                                        @item.UserInfoJobTitle
+                                    </td>
+                                    <td>
+                                        @item.CreateDate.ToString("M/d/yyyy HH:mm:ss")
+                                    </td>
+
+                                </tr>
+                            }
+                        }
+                    </tbody>
+                </table>
+            </div>
+        </section>
+    </section>
+    @if ((bool)ViewData["buttonApprovedYesNo"])
+    {
+        @Html.Action("UserInfoStatusACRR", "ViewGamePublisher", new { id = Model.GamePublisherId, area = "" })
+    }
+    <section class="row">
+        <br />
+    </section>
+    <section class="row">
+        <h5>
+            @Html.Label("Logs", "Logs", htmlAttributes: new { @class = "form-label" })
+        </h5>
+    </section>
+    <section class="row">
+        <br />
+    </section>
+
+    <section class="row">
+        <section class="col-auto">
+            <div class="table-responsive">
+                <table id="GamePublisherLog-data-table" class="display" style="width: 100%">
+                    <thead>
+                        <tr>
+
+                            <th>
+                                @Html.DisplayName("GamePublisher Log ID")
+                            </th>
+                            <th>
+                                @Html.DisplayName("Log Message")
+                            </th>
+                            <th>
+                                @Html.DisplayName("Full Name")
+                            </th>
+                            <th>
+                                @Html.DisplayName("Date")
+                            </th>
+
+                        </tr>
+                    </thead>
+                    <tbody>
+                        @if (ViewData["viewGamePublisherLogsLists"] != null)
+                        {
+                            foreach (GamePublisherLog item in (IEnumerable)ViewData["viewGamePublisherLogsLists"])
+                            {
+                                <tr>
+                                    <td>
+                                        @item.GamePublisherLogID
+                                    </td>
+
+                                    <td>
+                                        @item.LogMessage
+                                    </td>
+                                    <td>
+                                        @item.CreateFullName
+                                    </td>
+                                    <td>
+                                        @item.CreateDate.ToString("M/d/yyyy HH:mm:ss")
+                                    </td>
+                                </tr>
+                            }
+                        }
+                    </tbody>
+                </table>
+            </div>
+        </section>
+    </section>
+</main>
+
+@section scripts {
+    @Scripts.Render("~/bundles/jqueryval")
+    <script>
+    $(document).ready(function () {
+
+    $('#GamePublisherApprove-data-table').DataTable({
+    pagingType: 'full_numbers',
+    scrollX: false,
+    ordering: false
+    });
+
+    $('#GamePublisherLog-data-table').DataTable({
+    pagingType: 'full_numbers',
+    scrollX: false,
+    ordering: false
+    });
+
+    $("#ButtonDelete").on("click",function () {
+
+    if (confirm("Do you want to delete?")) {
+
+    var id = $(this).attr("itemid");
+
+    if (Number(id)) {
+
+    $.ajax({
+    type: "POST",
+    url: '@Url.Action("Delete", "ViewGamePublisher", new { area = "" })',
+    data: JSON.stringify({ "id": id }),
+    contentType: "application/json; charset=utf-8",
+    dataType: "json"
+    }).done(function (data) {
+    if (data.success) {
+    window.location = "@Url.Action("Index", "ViewGamePublisher", new { area = "" })";
+    } else {
+    alert(data.message);
+    }
+    }).fail(function (jqXHR, textStatus, errorThrown) {
+    var msgErr = "Request failed: " + textStatus + " and " + errorThrown + "." +
+    "\r\n\r\n" + jqXHR.responseText
+    alert(msgErr);
+    console.log(msgErr);
+    });
+
+    } else {
+    alert("id cannot be zero.");
+    }
+
+
+    } else {
+    event.preventDefault();
+    }
+
+    });
+
+    });
+
+    </script>
+
+    @{
+        MvcHtmlString msgHtml = new MvcHtmlString(String.Empty);
+
+        if (TempData["Msg"] != null && TempData.ContainsKey("Msg"))
+        {
+            string tempD = (string)TempData["Msg"];
+            msgHtml = new MvcHtmlString(tempD);
+        }
+    }
+    @if (!MvcHtmlString.IsNullOrEmpty(msgHtml))
+    {
+        <text>
+            <script>
+    $(document).ready(function () {
+    displayAlert("@msgHtml");
+    });
+            </script>
+        </text>
+    }
+}

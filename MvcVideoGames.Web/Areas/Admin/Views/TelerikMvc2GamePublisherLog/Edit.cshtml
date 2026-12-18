@@ -1,0 +1,147 @@
+
+    @using Kendo.Mvc.UI
+    @model MvcVideoGames.Web.Areas.Admin.Models.GamePublisherLogViewModel
+    @{
+    ViewBag.Title = "TelerikMvc2 Game Publisher Log Edit";
+    }
+    <main aria-labelledby="title">
+    <section class="row">
+    <h5 id="title">@ViewBag.Title</h5>
+    </section>
+    <section class="row">
+    <br />
+    </section>
+    @using (Html.BeginForm())
+    {
+    @Html.AntiForgeryToken()
+    <div>
+    @Html.ValidationSummary(true, "You must enter a value in the following fields:", new { @class = "text-bg-danger p-3" })
+    </div>
+    <section class="row">
+    <br />
+    </section>
+    
+    <section class="row">
+    <div class="col-auto">
+    @Html.HiddenFor(model => model.GamePublisherLogID)
+    @Html.LabelFor(model => model.GamePublisherLogID, htmlAttributes: new { @class = "form-label" }):
+    </div>
+    <div class="col-auto">
+    <b>@Model.GamePublisherLogID</b>
+    </div>
+    </section>
+    <section class="row">
+    <br />
+    </section>
+  
+
+    <section class="row">
+    <div class="col-auto">
+    @Html.LabelFor(model => model.GamePublisherId, htmlAttributes: new { @class = "form-label" }):
+    </div>
+    <div class="col-auto">
+    @(Html.Kendo().NumericTextBoxFor<int>(model => model.GamePublisherId).HtmlAttributes(new { @class = "form-control" }))
+    </div>
+    <div class="col-auto">
+    @Html.ValidationMessageFor(model => model.GamePublisherId, "", new { @class = "text-danger" })
+    </div>
+    </section>
+    <section class="row">
+    <br />
+    </section>
+  
+
+    <section class="row">
+    <div class="col-auto">
+    @Html.LabelFor(model => model.LogMessage, htmlAttributes: new { @class = "form-label" }):
+    </div>
+    <div class="col-auto">
+    @(Html.Kendo().TextAreaFor(model => model.LogMessage).Rows(5).Cols(100).HtmlAttributes(new { @class = "form-control" }))
+    </div>
+    <div class="col-auto">
+    @Html.ValidationMessageFor(model => model.LogMessage, "", new { @class = "text-danger" })
+    </div>
+    </section>
+    <section class="row">
+    <br />
+    </section>
+  
+
+    <div>
+    <a href="@Url.Action("Index", "TelerikMvc2GamePublisherLog", new { area = "Admin" })" class="btn my-border-color-DarkMagenta text-light"><i class="bi bi-arrow-bar-left"></i>&nbsp;Back&nbsp;to&nbsp;List</a>&nbsp;
+    <button class="btn my-border-color-DarkMagenta text-light" type="submit" id="ButtonEdit">
+    <i class="bi bi-pencil-square"></i>&nbsp;Submit
+    </button>
+    <button class="delete btn my-border-color-DarkMagenta text-light" type="submit" id="ButtonDelete" itemid="@Model.GamePublisherLogID">
+    <i class="bi bi-trash3"></i>&nbsp;Delete
+    </button>
+    </div>
+    }
+    </main>
+
+    @section scripts {
+    @Scripts.Render("~/bundles/jqueryval")
+    <script>
+    $(document).ready(function () {
+    $("#ButtonDelete").on("click",function () {
+
+    if (confirm("Do you want to delete?")) {
+
+    var id = $(this).attr("itemid");
+
+    if (Number(id)) {
+
+    $.ajax({
+    type: "POST",
+    url: '@Url.Action("Delete", "TelerikMvc2GamePublisherLog", new { area = "Admin" })',
+    data: JSON.stringify({ "id": id }),
+    contentType: "application/json; charset=utf-8",
+    dataType: "json"
+    }).done(function (data) {
+    if (data.success) {
+    window.location = "@Url.Action("Index", "TelerikMvc2GamePublisherLog", new { area = "Admin" })";
+    } else {
+    alert(data.message);
+    }
+    }).fail(function (jqXHR, textStatus, errorThrown) {
+    var msgErr = "Request failed: " + textStatus + " and " + errorThrown + "." +
+    "\r\n\r\n" + jqXHR.responseText
+    alert(msgErr);
+    console.log(msgErr);
+    });
+
+    } else {
+    alert("id cannot be zero.");
+    }
+
+
+    } else {
+    event.preventDefault();
+    }
+
+    });
+
+    });
+    </script>
+
+    @{
+    MvcHtmlString msgHtml = new MvcHtmlString(String.Empty);
+
+    if (TempData["Msg"] != null && TempData.ContainsKey("Msg"))
+    {
+    string tempD =  (string)TempData["Msg"];
+    msgHtml = new MvcHtmlString(tempD);
+    }
+    }
+    @if (!MvcHtmlString.IsNullOrEmpty(msgHtml))
+    {
+    <text>
+    <script>
+    $(document).ready(function () {
+    displayAlert("@msgHtml");
+    });
+    </script>
+    </text>
+    }
+    }
+  

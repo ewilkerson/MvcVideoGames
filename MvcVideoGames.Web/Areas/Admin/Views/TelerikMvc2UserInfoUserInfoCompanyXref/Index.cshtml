@@ -1,0 +1,179 @@
+
+    @model IEnumerable<MvcVideoGames.Web.Areas.Admin.Models.UserInfoUserInfoCompanyXrefViewModel>
+    @{
+    ViewBag.Title = "TelerikMvc2 User Info User Info Company Xrefs";
+    }
+    <main aria-labelledby="title">
+    <section class="row">
+    <h5 id="title">@ViewBag.Title</h5>
+    </section>
+    <section class="row">
+    <br />
+    </section>
+    <div>
+    <a href="@Url.Action("Create", "TelerikMvc2UserInfoUserInfoCompanyXref", new { area = "Admin" })" class="btn my-border-color-DarkMagenta text-light"><i class="bi bi-plus-square"></i>&nbsp;Add New</a>
+    </div>
+    <section class="row">
+    <br />
+    </section>
+    <section class="row">
+    <section class="col-auto">
+    <div class="table-responsive">
+    <table id="userInfoUserInfoCompanyXref-data-table" class="display" style="width: 100%">
+    <thead>
+    <tr>
+    
+    <th>
+    @Html.DisplayNameFor(model => model.UserInfoUserInfoCompanyXrefID)
+    </th>
+  
+
+    <th>
+    @Html.DisplayNameFor(model => model.UserInfoID)
+    </th>
+  
+
+    <th>
+    @Html.DisplayNameFor(model => model.UserInfoCompanyID)
+    </th>
+  
+
+    <th>
+    @Html.DisplayNameFor(model => model.UserInfoUserInfoCompanyXrefEmailAddressActiveYesNo)
+    </th>
+  
+
+    <th>
+    @Html.DisplayNameFor(model => model.UserInfoUserInfoCompanyXrefActiveYesNo)
+    </th>
+  
+
+    <th></th>
+    </tr>
+    </thead>
+    <tbody>
+    @foreach (var item in Model) {
+    <tr>
+    
+    <td>
+    @item.UserInfoUserInfoCompanyXrefID
+    </td>
+  
+
+    <td>
+    @Html.DisplayFor(modelItem => item.UserInfoID)
+    </td>
+  
+
+    <td>
+    @Html.DisplayFor(modelItem => item.UserInfoCompanyID)
+    </td>
+  
+
+    <td>
+    @Html.DisplayFor(modelItem => item.UserInfoUserInfoCompanyXrefEmailAddressActiveYesNo)
+    </td>
+  
+
+    <td>
+    @Html.DisplayFor(modelItem => item.UserInfoUserInfoCompanyXrefActiveYesNo)
+    </td>
+  
+
+    <td>
+    
+    <span style="white-space: nowrap;">
+    <a href="@Url.Action("Details", "TelerikMvc2UserInfoUserInfoCompanyXref", new { area = "Admin", id = item.UserInfoUserInfoCompanyXrefID })" class="btn my-border-color-DarkMagenta text-light"><i class="bi bi-card-list"></i>&nbsp;Details</a>&nbsp;
+    <a href="@Url.Action("Edit", "TelerikMvc2UserInfoUserInfoCompanyXref", new { area = "Admin", id = item.UserInfoUserInfoCompanyXrefID })" class="btn my-border-color-DarkMagenta text-light"><i class="bi bi-pencil-square"></i>&nbsp;Edit</a>&nbsp;
+    <a href="#" id="ButtonDelete@(item.UserInfoUserInfoCompanyXrefID)" itemid="@(item.UserInfoUserInfoCompanyXrefID)" class="delete btn my-border-color-DarkMagenta text-light"><i class="bi bi-trash3"></i>&nbsp;Delete</a>
+    </span>
+  
+
+    </td>
+    </tr>
+    }
+    </tbody>
+    </table>
+    </div>
+    </section>
+    </section>
+    <section class="row">
+    <br />
+    </section>
+    <div>
+    <a href="@Url.Action("Index", "HomeInfo", new { area = "Admin" })" class="btn my-border-color-DarkMagenta text-light"><i class="bi bi-arrow-bar-left"></i>&nbsp;Back&nbsp;to&nbsp;Admin&nbsp;Info</a>
+    </div>
+    </main>
+    @section scripts {
+    <script>
+    $(document).ready(function () {
+
+    $('#userInfoUserInfoCompanyXref-data-table').DataTable({
+    pagingType: 'full_numbers',
+    scrollX: true,
+    ordering: false
+    });
+
+    $("a[id^='ButtonDelete']").on("click",function () {
+
+    if (confirm("Do you want to delete?")) {
+
+    var id = $(this).attr("itemid");
+
+    if (Number(id)) {
+
+    $.ajax({
+    type: "POST",
+    url: '@Url.Action("Delete", "TelerikMvc2UserInfoUserInfoCompanyXref", new { area = "Admin" })',
+    data: JSON.stringify({ "id": id }),
+    contentType: "application/json; charset=utf-8",
+    dataType: "json"
+    }).done(function (data) {
+    if (data.success) {
+    location.reload();
+    } else {
+    alert(data.message);
+    }
+    }).fail(function (jqXHR, textStatus, errorThrown) {
+    var msgErr = "Request failed: " + textStatus + " and " + errorThrown + "." +
+    "\r\n\r\n" + jqXHR.responseText
+    alert(msgErr);
+    console.log(msgErr);
+    });
+
+    } else {
+    alert("id cannot be zero.");
+    }
+
+    } else {
+    event.preventDefault();
+    }
+
+
+    });
+    });
+    </script>
+
+    @{
+    MvcHtmlString msgHtml = new MvcHtmlString(String.Empty);
+
+    if (TempData["Msg"] != null && TempData.ContainsKey("Msg"))
+    {
+    string tempD = (string)TempData["Msg"];
+    msgHtml = new MvcHtmlString(tempD);
+    }
+    }
+    @if (!MvcHtmlString.IsNullOrEmpty(msgHtml))
+    {
+    <text>
+    <script>
+    $(document).ready(function () {
+    displayAlert("@msgHtml");
+    });
+    </script>
+    </text>
+    }
+
+    }
+
+  

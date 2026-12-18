@@ -1,0 +1,287 @@
+
+@using System.Collections
+@using MvcVideoGames.Models
+@model MvcVideoGames.Web.Models.ViewGamePublisherViewModel
+@{
+    ViewBag.Title = "View Game Publisher Details";
+}
+
+<main aria-labelledby="title">
+    <section class="row">
+        <h5 id="title">@ViewBag.Title</h5>
+    </section>
+    <section class="row">
+        <br />
+    </section>
+
+    <section class="row">
+        <div class="col-auto">
+            @Html.DisplayNameFor(model => model.GamePublisherId):
+        </div>
+        <div class="col-auto">
+            <b>@Model.GamePublisherId</b>
+        </div>
+    </section>
+    <section class="row">
+        <br />
+    </section>
+
+    <section class="row">
+        <div class="col-auto">
+            @Html.DisplayNameFor(model => model.GamePublisherUserInfoStatusID):
+        </div>
+        <div class="col-auto">
+            <b>@Html.DisplayFor(model => model.GamePublisherUserInfoStatusID)</b>
+        </div>
+    </section>
+    <section class="row">
+        <br />
+    </section>
+
+    <section class="row">
+        <div class="col-auto">
+            @Html.DisplayNameFor(model => model.GamePublisherUserInfoCompanyID):
+        </div>
+        <div class="col-auto">
+            <b>@Html.DisplayFor(model => model.GamePublisherUserInfoCompanyID)</b>
+        </div>
+    </section>
+    <section class="row">
+        <br />
+    </section>
+
+    <section class="row">
+        <div class="col-auto">
+            @Html.DisplayNameFor(model => model.GameId):
+        </div>
+        <div class="col-auto">
+            <b>@Html.DisplayFor(model => model.GameId)</b>
+        </div>
+    </section>
+    <section class="row">
+        <br />
+    </section>
+
+    <section class="row">
+        <div class="col-auto">
+            @Html.DisplayNameFor(model => model.PublisherId):
+        </div>
+        <div class="col-auto">
+            <b>@Html.DisplayFor(model => model.PublisherId)</b>
+        </div>
+    </section>
+    <section class="row">
+        <br />
+    </section>
+
+    <section class="row">
+        <div class="col-auto">
+            @Html.DisplayNameFor(model => model.GamePublisherActiveYesNo):
+        </div>
+        <div class="col-auto">
+            <b>@Html.DisplayFor(model => model.GamePublisherActiveYesNo)</b>
+        </div>
+    </section>
+    <section class="row">
+        <br />
+    </section>
+
+    <section class="row">
+        <div class="col-auto">
+            @Html.DisplayNameFor(model => model.UserInfoCompanyName):
+        </div>
+        <div class="col-auto">
+            <b>@Html.DisplayFor(model => model.UserInfoCompanyName)</b>
+        </div>
+    </section>
+    <section class="row">
+        <br />
+    </section>
+
+    <section class="row">
+        <div class="col-auto">
+            @Html.DisplayNameFor(model => model.UserInfoStatusName):
+        </div>
+        <div class="col-auto">
+            <b>@Html.DisplayFor(model => model.UserInfoStatusName)</b>
+        </div>
+    </section>
+    <section class="row">
+        <br />
+    </section>
+
+    <section class="row">
+        <div class="col-auto">
+            @Html.DisplayNameFor(model => model.Game_name):
+        </div>
+        <div class="col-auto">
+            <b>@Html.DisplayFor(model => model.Game_name)</b>
+        </div>
+    </section>
+    <section class="row">
+        <br />
+    </section>
+
+    <section class="row">
+        <div class="col-auto">
+            @Html.DisplayNameFor(model => model.Publisher_name):
+        </div>
+        <div class="col-auto">
+            <b>@Html.DisplayFor(model => model.Publisher_name)</b>
+        </div>
+    </section>
+    <section class="row">
+        <br />
+    </section>
+
+    <div>
+        <a href="@Url.Action("Index", "ViewGamePublisher", new { area = "" })" class="btn my-border-color-DarkMagenta text-light"><i class="bi bi-arrow-bar-left"></i>&nbsp;Back&nbsp;to&nbsp;List</a>&nbsp;
+    </div>
+    <section class="row">
+        <br />
+    </section>
+    <section class="row">
+        <h5>
+            @Html.Label("Approves", "Approves", htmlAttributes: new { @class = "form-label" })
+        </h5>
+    </section>
+    <section class="row">
+        <br />
+    </section>
+    <section class="row">
+        <section class="col-auto">
+            <div class="table-responsive">
+                <table id="GamePublisherApprove-data-table" class="display" style="width: 100%">
+                    <thead>
+                        <tr>
+
+                            <th>
+                                @Html.DisplayName("GamePublisher Approve ID")
+                            </th>
+                            <th>
+                                @Html.DisplayName("Signatures")
+                            </th>
+                            <th>
+                                @Html.DisplayName("Full Name")
+                            </th>
+                            <th>
+                                @Html.DisplayName("Job Title")
+                            </th>
+                            <th>
+                                @Html.DisplayName("Date")
+                            </th>
+
+                        </tr>
+                    </thead>
+                    <tbody>
+                        @if (ViewData["viewGamePublisherApprovesLists"] != null)
+                        {
+                            foreach (GamePublisherApprove item in (IEnumerable)ViewData["viewGamePublisherApprovesLists"])
+                            {
+                                <tr>
+                                    <td>
+                                        @item.GamePublisherApproveID
+                                    </td>
+                                    <td>
+                                        <img src="~/Content/Signatures/@(item.UserInfoID.ToString()).jpg" alt="Signatures" />
+                                    </td>
+                                    <td>
+                                        @item.CreateFullName
+                                    </td>
+                                    <td>
+                                        @item.UserInfoJobTitle
+                                    </td>
+                                    <td>
+                                        @item.CreateDate.ToString("M/d/yyyy HH:mm:ss")
+                                    </td>
+
+                                </tr>
+                            }
+                        }
+                    </tbody>
+                </table>
+            </div>
+        </section>
+    </section>
+    <section class="row">
+        <br />
+    </section>
+    <section class="row">
+        <h5>
+            @Html.Label("Logs", "Logs", htmlAttributes: new { @class = "form-label" })
+        </h5>
+    </section>
+    <section class="row">
+        <br />
+    </section>
+
+    <section class="row">
+        <section class="col-auto">
+            <div class="table-responsive">
+                <table id="GamePublisherLog-data-table" class="display" style="width: 100%">
+                    <thead>
+                        <tr>
+
+                            <th>
+                                @Html.DisplayName("GamePublisher Log ID")
+                            </th>
+                            <th>
+                                @Html.DisplayName("Log Message")
+                            </th>
+                            <th>
+                                @Html.DisplayName("Full Name")
+                            </th>
+                            <th>
+                                @Html.DisplayName("Date")
+                            </th>
+
+                        </tr>
+                    </thead>
+                    <tbody>
+                        @if (ViewData["viewGamePublisherLogsLists"] != null)
+                        {
+                            foreach (GamePublisherLog item in (IEnumerable)ViewData["viewGamePublisherLogsLists"])
+                            {
+                                <tr>
+                                    <td>
+                                        @item.GamePublisherLogID
+                                    </td>
+
+                                    <td>
+                                        @item.LogMessage
+                                    </td>
+                                    <td>
+                                        @item.CreateFullName
+                                    </td>
+                                    <td>
+                                        @item.CreateDate.ToString("M/d/yyyy HH:mm:ss")
+                                    </td>
+                                </tr>
+                            }
+                        }
+                    </tbody>
+                </table>
+            </div>
+        </section>
+    </section>
+</main>
+@section scripts {
+    <script>
+        $(document).ready(function () {
+
+            $('#GamePublisherApprove-data-table').DataTable({
+                pagingType: 'full_numbers',
+                scrollX: false,
+                ordering: false
+            });
+
+            $('#GamePublisherLog-data-table').DataTable({
+                pagingType: 'full_numbers',
+                scrollX: false,
+                ordering: false
+            });
+
+        });
+    </script>
+}
+

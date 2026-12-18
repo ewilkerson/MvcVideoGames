@@ -1,0 +1,32 @@
+
+    @using System.Collections
+    @model MvcVideoGames.Web.Areas.Admin.Models.UserInfoStatusACRRViewModel
+
+    @using (Html.BeginForm("Edit_ApproveCompeteRejectRevoke", "TelerikMvc2ViewGamePublisher", new { area = "Admin" }, FormMethod.Post))
+    {
+    @Html.AntiForgeryToken()
+    @Html.HiddenFor(model => model.UserInfoStatusACRRID)
+    <section class="row">
+    <br />
+    </section>
+    <section class="row">
+    <div class="col-auto">
+    @Html.DropDownListFor(model => model.UserInfoStatusACRREnum, new SelectList((IList)ViewData["approveCompeteRejectRevokeLists"], "Value", "Text"), null, new { @class = "form-select" })
+    </div>
+    <div class="col-auto">
+    @Html.Label("LabelApproveCompeteRejectRevoke", "Message", htmlAttributes: new { @class = "form-label" })
+    </div>
+    <div class="col-auto">
+    @Html.TextAreaFor(model => model.NoteMessage, new { @class = "form-control", cols = "50", rows = "3" })
+    </div>
+    </section>
+    <section class="row">
+    <br />
+    </section>
+    <div>
+    <button class="btn my-border-color-DarkMagenta text-light" type="submit" id="ButtonApproved">
+    <i class="bi bi-shield-plus"></i>&nbsp;Submit
+    </button>
+    </div>
+    }
+  

@@ -1,0 +1,93 @@
+
+    @model MvcVideoGames.Web.Areas.Admin.Models.GamePublisherViewModel
+    @{
+    ViewBag.Title = "TelerikMvc2 Game Publisher Details";
+    }
+    <main aria-labelledby="title">
+    <section class="row">
+    <h5 id="title">@ViewBag.Title</h5>
+    </section>
+    <section class="row">
+    <br />
+    </section>
+    <section class="row">
+    <br />
+    </section>
+    
+    <section class="row">
+    <div class="col-auto">
+    @Html.DisplayNameFor(model => model.GamePublisherId):
+    </div>
+    <div class="col-auto">
+    <b>@Model.GamePublisherId</b>
+    </div>
+    </section>
+    <section class="row">
+    <br />
+    </section>
+  
+    <section class="row">
+    <div class="col-auto">
+    @Html.DisplayNameFor(model => model.GamePublisherUserInfoStatusID):
+    </div>
+    <div class="col-auto">
+    <b>@Html.DisplayFor(model => model.GamePublisherUserInfoStatusID)</b>
+    </div>
+    </section>
+    <section class="row">
+    <br />
+    </section>
+  
+    <section class="row">
+    <div class="col-auto">
+    @Html.DisplayNameFor(model => model.GamePublisherUserInfoCompanyID):
+    </div>
+    <div class="col-auto">
+    <b>@Html.DisplayFor(model => model.GamePublisherUserInfoCompanyID)</b>
+    </div>
+    </section>
+    <section class="row">
+    <br />
+    </section>
+  
+    <section class="row">
+    <div class="col-auto">
+    @Html.DisplayNameFor(model => model.GameId):
+    </div>
+    <div class="col-auto">
+    <b>@Html.DisplayFor(model => model.GameId)</b>
+    </div>
+    </section>
+    <section class="row">
+    <br />
+    </section>
+  
+    <section class="row">
+    <div class="col-auto">
+    @Html.DisplayNameFor(model => model.PublisherId):
+    </div>
+    <div class="col-auto">
+    <b>@Html.DisplayFor(model => model.PublisherId)</b>
+    </div>
+    </section>
+    <section class="row">
+    <br />
+    </section>
+  
+    <section class="row">
+    <div class="col-auto">
+    @Html.DisplayNameFor(model => model.GamePublisherActiveYesNo):
+    </div>
+    <div class="col-auto">
+    <b>@Html.DisplayFor(model => model.GamePublisherActiveYesNo)</b>
+    </div>
+    </section>
+    <section class="row">
+    <br />
+    </section>
+  
+    <div>
+    <a href="@Url.Action("Index", "TelerikMvc2GamePublisher", new { area = "Admin" })" class="btn my-border-color-DarkMagenta text-light"><i class="bi bi-arrow-bar-left"></i>&nbsp;Back&nbsp;to&nbsp;List</a>&nbsp;
+    </div>
+    </main>
+  

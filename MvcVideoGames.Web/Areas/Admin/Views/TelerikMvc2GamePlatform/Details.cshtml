@@ -1,0 +1,81 @@
+
+    @model MvcVideoGames.Web.Areas.Admin.Models.GamePlatformViewModel
+    @{
+    ViewBag.Title = "TelerikMvc2 Game Platform Details";
+    }
+    <main aria-labelledby="title">
+    <section class="row">
+    <h5 id="title">@ViewBag.Title</h5>
+    </section>
+    <section class="row">
+    <br />
+    </section>
+    <section class="row">
+    <br />
+    </section>
+    
+    <section class="row">
+    <div class="col-auto">
+    @Html.DisplayNameFor(model => model.GamePlatformId):
+    </div>
+    <div class="col-auto">
+    <b>@Model.GamePlatformId</b>
+    </div>
+    </section>
+    <section class="row">
+    <br />
+    </section>
+  
+    <section class="row">
+    <div class="col-auto">
+    @Html.DisplayNameFor(model => model.Game_publisher_id):
+    </div>
+    <div class="col-auto">
+    <b>@Html.DisplayFor(model => model.Game_publisher_id)</b>
+    </div>
+    </section>
+    <section class="row">
+    <br />
+    </section>
+  
+    <section class="row">
+    <div class="col-auto">
+    @Html.DisplayNameFor(model => model.Platform_id):
+    </div>
+    <div class="col-auto">
+    <b>@Html.DisplayFor(model => model.Platform_id)</b>
+    </div>
+    </section>
+    <section class="row">
+    <br />
+    </section>
+  
+    <section class="row">
+    <div class="col-auto">
+    @Html.DisplayNameFor(model => model.Release_year):
+    </div>
+    <div class="col-auto">
+    <b>@Html.DisplayFor(model => model.Release_year)</b>
+    </div>
+    </section>
+    <section class="row">
+    <br />
+    </section>
+  
+    <section class="row">
+    <div class="col-auto">
+    @Html.DisplayNameFor(model => model.GamePlatformActiveYesNo):
+    </div>
+    <div class="col-auto">
+    <b>@Html.DisplayFor(model => model.GamePlatformActiveYesNo)</b>
+    </div>
+    </section>
+    <section class="row">
+    <br />
+    </section>
+  
+    <div>
+    <a href="@Url.Action("Index", "TelerikMvc2GamePlatform", new { area = "Admin" })" class="btn my-border-color-DarkMagenta text-light"><i class="bi bi-arrow-bar-left"></i>&nbsp;Back&nbsp;to&nbsp;List</a>&nbsp;
+    </div>
+    </main>
+  

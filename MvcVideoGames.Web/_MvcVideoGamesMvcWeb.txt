@@ -1,0 +1,92 @@
+
+    Create a solution and add a project
+    Now add your first project to the solution. Start with an empty project, and add the items you need.
+
+    1) Solution: MvcVideoGames
+    2) Project2: MvcVideoGames.Models - System.Web and System.ComponentModel.DataAnnotations
+    - Folder:
+    * Interface
+
+    Add a second+ project
+    Solutions commonly contain more than one project, and these projects often reference each other.
+    Some projects in a solution might be class libraries, some might be executable applications, and
+    some might be unit test projects or websites.
+
+    1) Project3: MvcVideoGames.BL
+    - Reference Manager:
+    * MvcVideoGames.Models
+    2) Project4: MvcVideoGames.Repository - System.Web and System.Configuration
+    - Nuget Tools:
+    * Dapper
+    * MailKit
+    * MimeKit
+    - Reference Manager:
+    * MvcVideoGames.Models
+    3) Project1: MvcVideoGames.Web
+    - Nuget Tools:
+    * jQuery.UI.Combined by jQuery UI Team
+    * jquery.datatables
+    * Telerik UI for ASP.NET AJAX
+    - Reference Manager:
+    * MvcVideoGames.Models
+    * MvcVideoGames.BL
+    * MvcVideoGames.Repository
+
+
+    Next a project from MvcVideoGames.Web
+    - Misc:
+    * Global.asax
+    * Web.config:
+    -- SmtpClientEmail.txt
+    -- TwoStepAuthentication.pdf
+    * BundleConfig:
+    -- bundles.Add(new ScriptBundle("~/bundles/jquery").Include("~/Scripts/jquery-{version}.js", "~/Scripts/jquery-ui-{version}.js"));
+    -- bundles.Add(new StyleBundle("~/Content/css").Include("~/Content/bootstrap.css","~/Content/bootstrap-icons.min.css","~/Content/Site.css","~/Content/themes/base/jquery-ui.css","~/Content/DataTables/css/jquery.dataTables.css","~/Content/DataTables/css/dataTables.jqueryui.css"));
+    -- bundles.Add(new ScriptBundle("~/bundles/dataTables").Include("~/Scripts/DataTables/jquery.dataTables.js","~/Scripts/DataTables/dataTables.jqueryui.js"));
+    - AreaRegistration:
+    * AdminAreaRegistration.cs
+    -- Area/Admin
+    - Folder:
+    * ErrorText
+    * Svg/google-drive.svg
+    * Xml:
+    -- UserInfoAccessLevelXml.xml
+    -- UserInfoCompanyXml.xml
+    -- UserInfoCountriesXml.xml
+    -- UserInfoStatusXml.xml
+    -- UserInfoUserInfoAccessLevelXrefXml.xml
+    -- UserInfoUserInfoCompanyXrefXml.xml
+    -- UserInfoXml.xml
+    * Template:
+    -- ContactUsEmailTemplate.html
+    -- EmailTemplate.html
+    -- LogErrorEmailTemplate.html
+    * Content/bootstrap-icons.min.css
+    * Content/Site.css
+    * Content/fonts/bootstrap-icons.woff
+    * Content/fonts/bootstrap-icons.woff2
+    * Content/Signatures
+    - Controller:
+    * ~/BaseController.cs
+    * ~/BaseObjectController
+    * ~/HomeController
+    * ~/HomeInfoController
+    * ~/ErrorController.cs
+    - Views:
+    * ~/Shared/_Layout.cshtml
+    * ~/Shared/Error.cshtml
+    * ~/Views/Home/Index
+    * ~/Views/HomeInfo/Index
+    * ~/Error/AccessDenied.cshtml
+    * ~/Error/BadRequest.cshtml
+    * ~/Error/Forbidden.cshtml
+    * ~/Error/NotFound.cshtml
+    - Admin Controller:
+    * ~/Admin/AdminInfoBaseObjectController.cs
+    * ~/Admin/HomeInfoController
+    - Admin Views:
+    * ~/Admin/Views/_ViewStart.cshtml
+    * ~/Admin/Views/HomeInfo/Index
+
+
+  

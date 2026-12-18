@@ -1,0 +1,80 @@
+<?xml version="1.0" encoding="utf-8"?>
+<UserInfoXml xmlns:xsd="http://www.w3.org/2001/XMLSchema" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance">
+  <UserInfoLists>
+    <UserInfo>
+      <CreateDate>2025-01-23T22:37:07.1</CreateDate>
+      <CreateUserName>EARLWILKERSONJR\earlw</CreateUserName>
+      <CreateFullName>Earl L. Wilkerson Jr.</CreateFullName>
+      <UpdateDate>2025-01-23T22:37:07.1</UpdateDate>
+      <UpdateUserName>EARLWILKERSONJR\earlw</UpdateUserName>
+      <UpdateFullName>Earl L. Wilkerson Jr.</UpdateFullName>
+      <UserInfoID>1</UserInfoID>
+      <UserInfoUserIdentityName>earlw</UserInfoUserIdentityName>
+      <UserInfoUserName>EARLWILKERSONJR\earlw</UserInfoUserName>
+      <UserInfoFullName>Earl L. Wilkerson Jr.</UserInfoFullName>
+      <UserInfoEmailAddress>earl.wilkerson.jr@gmail.com</UserInfoEmailAddress>
+      <UserInfoJobTitle>Software Engineering</UserInfoJobTitle>
+      <UserInfoActiveYesNo>true</UserInfoActiveYesNo>
+    </UserInfo>
+    <UserInfo>
+      <CreateDate>2025-01-23T22:37:07.1</CreateDate>
+      <CreateUserName>EARLWILKERSONJR\earlw</CreateUserName>
+      <CreateFullName>Earl L. Wilkerson Jr.</CreateFullName>
+      <UpdateDate>2025-04-22T20:35:06.0581381-04:00</UpdateDate>
+      <UpdateUserName>EARLWILKERSONJR\earlw</UpdateUserName>
+      <UpdateFullName>Earl L. Wilkerson Jr.</UpdateFullName>
+      <UserInfoID>2</UserInfoID>
+      <UserInfoUserIdentityName>blakler1</UserInfoUserIdentityName>
+      <UserInfoUserName>UNI\blakler1</UserInfoUserName>
+      <UserInfoFullName>Ricky Blakley</UserInfoFullName>
+      <UserInfoEmailAddress>blakler1@universalleaf.com</UserInfoEmailAddress>
+      <UserInfoJobTitle>Software Engineering - Director, Applications</UserInfoJobTitle>
+      <UserInfoActiveYesNo>false</UserInfoActiveYesNo>
+    </UserInfo>
+    <UserInfo>
+      <CreateDate>2025-01-23T22:37:07.1</CreateDate>
+      <CreateUserName>EARLWILKERSONJR\earlw</CreateUserName>
+      <CreateFullName>Earl L. Wilkerson Jr.</CreateFullName>
+      <UpdateDate>2025-04-22T20:35:15.1001811-04:00</UpdateDate>
+      <UpdateUserName>EARLWILKERSONJR\earlw</UpdateUserName>
+      <UpdateFullName>Earl L. Wilkerson Jr.</UpdateFullName>
+      <UserInfoID>3</UserInfoID>
+      <UserInfoUserIdentityName>campose1</UserInfoUserIdentityName>
+      <UserInfoUserName>UNI\campose1</UserInfoUserName>
+      <UserInfoFullName>Ezequiel Campos</UserInfoFullName>
+      <UserInfoEmailAddress>emcampos@gmail.com</UserInfoEmailAddress>
+      <UserInfoJobTitle>Software Engineering - Technical Lead</UserInfoJobTitle>
+      <UserInfoActiveYesNo>false</UserInfoActiveYesNo>
+    </UserInfo>
+    <UserInfo>
+      <CreateDate>2025-01-23T22:37:07.1</CreateDate>
+      <CreateUserName>EARLWILKERSONJR\earlw</CreateUserName>
+      <CreateFullName>Earl L. Wilkerson Jr.</CreateFullName>
+      <UpdateDate>2025-04-22T20:35:25.2279928-04:00</UpdateDate>
+      <UpdateUserName>EARLWILKERSONJR\earlw</UpdateUserName>
+      <UpdateFullName>Earl L. Wilkerson Jr.</UpdateFullName>
+      <UserInfoID>4</UserInfoID>
+      <UserInfoUserIdentityName>smithc1</UserInfoUserIdentityName>
+      <UserInfoUserName>UNI\smithc1</UserInfoUserName>
+      <UserInfoFullName>Chad Smith</UserInfoFullName>
+      <UserInfoEmailAddress>punkrockguy@outlook.com</UserInfoEmailAddress>
+      <UserInfoJobTitle>Vice President &amp;amp; Chief Information Officer</UserInfoJobTitle>
+      <UserInfoActiveYesNo>false</UserInfoActiveYesNo>
+    </UserInfo>
+    <UserInfo>
+      <CreateDate>2025-01-23T22:37:07.1</CreateDate>
+      <CreateUserName>EARLWILKERSONJR\earlw</CreateUserName>
+      <CreateFullName>Earl L. Wilkerson Jr.</CreateFullName>
+      <UpdateDate>2025-01-23T22:37:07.1</UpdateDate>
+      <UpdateUserName>EARLWILKERSONJR\earlw</UpdateUserName>
+      <UpdateFullName>Earl L. Wilkerson Jr.</UpdateFullName>
+      <UserInfoID>5</UserInfoID>
+      <UserInfoUserIdentityName>earlw1</UserInfoUserIdentityName>
+      <UserInfoUserName>EARLWILKERSONJR\earlw1</UserInfoUserName>
+      <UserInfoFullName>Earl L. Wilkerson Jr.</UserInfoFullName>
+      <UserInfoEmailAddress>ewilkerson@gmail.com</UserInfoEmailAddress>
+      <UserInfoJobTitle>Software Engineering</UserInfoJobTitle>
+      <UserInfoActiveYesNo>true</UserInfoActiveYesNo>
+    </UserInfo>
+  </UserInfoLists>
+</UserInfoXml>

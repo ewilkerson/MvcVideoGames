@@ -1,0 +1,104 @@
+
+    @model MvcVideoGames.Web.Areas.Admin.Models.UserInfoAccessLevelViewModel
+    @{
+    ViewBag.Title = "User Info Access Level Create";
+    }
+    <main aria-labelledby="title">
+    <section class="row">
+    <h5 id="title">@ViewBag.Title</h5>
+    </section>
+    <section class="row">
+    <br />
+    </section>
+    @using (Html.BeginForm())
+    {
+    @Html.AntiForgeryToken()
+    <div>
+    @Html.ValidationSummary(true, "You must enter a value in the following fields:", new { @class = "text-bg-danger p-3" })
+    </div>
+    <section class="row">
+    <br />
+    </section>
+    
+    <section class="row">
+    <div class="col-auto">
+    @Html.LabelFor(model => model.UserInfoAccessLevelName, htmlAttributes: new { @class = "form-label" }):
+    </div>
+    <div class="col-auto">
+    @Html.EditorFor(model => model.UserInfoAccessLevelName, new { htmlAttributes = new { @class = "form-control" } })
+    </div>
+    <div class="col-auto">
+    @Html.ValidationMessageFor(model => model.UserInfoAccessLevelName, "", new { @class = "text-danger" })
+    </div>
+    </section>
+    <section class="row">
+    <br />
+    </section>
+  
+
+    <section class="row">
+    <div class="col-auto">
+    @Html.LabelFor(model => model.UserInfoAccessLevelNum, htmlAttributes: new { @class = "form-label" }):
+    </div>
+    <div class="col-auto">
+    @Html.EditorFor(model => model.UserInfoAccessLevelNum, new { htmlAttributes = new { @class = "form-control" } })
+    </div>
+    <div class="col-auto">
+    @Html.ValidationMessageFor(model => model.UserInfoAccessLevelNum, "", new { @class = "text-danger" })
+    </div>
+    </section>
+    <section class="row">
+    <br />
+    </section>
+  
+
+    <section class="row">
+    <div class="col-auto">
+    @Html.LabelFor(model => model.UserInfoAccessLevelActiveYesNo, htmlAttributes: new { @class = "form-label" }):
+    </div>
+    <div class="col-auto">
+    @Html.CheckBoxFor(model => model.UserInfoAccessLevelActiveYesNo, new { htmlAttributes = new { @class = "form-control" } })
+    </div>
+    <div class="col-auto">
+    @Html.ValidationMessageFor(model => model.UserInfoAccessLevelActiveYesNo, "", new { @class = "text-danger" })
+    </div>
+    </section>
+    <section class="row">
+    <br />
+    </section>
+  
+
+    <div>
+    <a href="@Url.Action("Index", "UserInfoAccessLevel", new { area = "Admin" })" class="btn my-border-color-DarkMagenta text-light"><i class="bi bi-arrow-bar-left"></i>&nbsp;Back&nbsp;to&nbsp;List</a>&nbsp;
+    <button class="btn my-border-color-DarkMagenta text-light" type="submit" id="ButtonSubmit">
+    <i class="bi bi-plus-square"></i>&nbsp;Submit
+    </button>
+    </div>
+    }
+    </main>
+
+
+    @section scripts {
+    @Scripts.Render("~/bundles/jqueryval")
+
+    @{
+    MvcHtmlString msgHtml = new MvcHtmlString(String.Empty);
+
+    if (TempData["Msg"] != null && TempData.ContainsKey("Msg"))
+    {
+    string tempD =  (string)TempData["Msg"];
+    msgHtml = new MvcHtmlString(tempD);
+    }
+    }
+    @if (!MvcHtmlString.IsNullOrEmpty(msgHtml))
+    {
+    <text>
+    <script>
+    $(document).ready(function () {
+    displayAlert("@msgHtml");
+    });
+    </script>
+    </text>
+    }
+    }
+  

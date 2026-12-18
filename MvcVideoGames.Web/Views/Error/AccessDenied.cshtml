@@ -1,0 +1,18 @@
+
+    @{
+    ViewBag.Title = "Access Denied";
+    }
+    <div style=" padding:20px;">
+    <h3>
+    Access Denied:
+    </h3>
+    <br />
+    <h5>User Name: @User.Identity.Name</h5>
+    <br />
+    <h4>
+    You do not have sufficient permissions to access this application. If you believe you should have access to this application, please send an email to <a href="mailto:earl.wilkerson.jr@gmail.com?subject=EWData => Access Request" title="Click here to email earl.wilkerson.jr@gmail.com" target="_blank">earl.wilkerson.jr@gmail.com</a>.
+    </h4>
+    <br />
+    <h6>@Html.ActionLink("Go Back To Home Page", "Index", "Home")</h6>
+    </div>
+  

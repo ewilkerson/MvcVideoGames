@@ -1,0 +1,176 @@
+
+    @using Kendo.Mvc.UI
+
+    @{
+    ViewBag.Title = "Game Publishers";
+    }
+    <main aria-labelledby="title">
+    <section class="row">
+    <h5 id="title">@ViewBag.Title</h5>
+    </section>
+    <section class="row">
+    <br />
+    </section>
+    <section class="row">
+    <section class="col-auto">
+    @Html.AntiForgeryToken()
+    @(Html.Kendo().Grid<MvcVideoGames.Web.Areas.Admin.Models.GamePublisherViewModel>()
+    .Name("grid")
+    .Columns(columns =>
+    {
+    columns.Bound(p => p.GamePublisherId).Filterable(false);
+columns.Bound(p => p.GamePublisherUserInfoStatusID);
+columns.Bound(p => p.GamePublisherUserInfoCompanyID);
+columns.Bound(p => p.GameId);
+columns.Bound(p => p.PublisherId);
+columns.Bound(p => p.GamePublisherActiveYesNo).ClientTemplate("<input type='checkbox' #= GamePublisherActiveYesNo ? checked='checked' :'' # disabled='disabled'  />");
+
+    columns.Command(command =>
+    {
+    command.Edit();
+    command.Destroy();
+    }).Width(200);
+    })
+    .ToolBar(toolbar =>
+    {
+    toolbar.Create();
+    toolbar.Search();
+    })
+    .Editable(editable =>
+    {
+    editable.Mode(GridEditMode.PopUp);
+    })
+    .NoRecords(n => n.Template("No data available on current page. Current page is: #=this.dataSource.page()#"))
+    .Pageable(pageable => pageable
+    .Refresh(true)
+    .PageSizes(true)
+    .ButtonCount(5))
+    .Sortable()
+    .Scrollable()
+    .Filterable()
+    .Search(s =>
+    {
+    s.Field(o => o.GamePublisherId, "eq");
+s.Field(o => o.GamePublisherUserInfoStatusID, "gt");
+s.Field(o => o.GamePublisherUserInfoCompanyID, "gt");
+s.Field(o => o.GameId, "gt");
+s.Field(o => o.PublisherId, "gt");
+
+
+    })
+    .HtmlAttributes(new { style = "height:680px;" })
+    .DataSource(dataSource => dataSource
+    .Ajax()
+    .PageSize(10)
+    .Events(events => {
+    events.Error("err_handler");
+    })
+    .Model(model =>
+    {
+    
+    model.Id(p => p.GamePublisherId);
+    model.Field(p => p.GamePublisherId).Editable(false);
+  
+
+    })
+    .Create(update => update.Action("EditingPopup_Create", "TelerikMvcGamePublisher").Data("sendForgery"))
+    .Read(read => read.Action("EditingPopup_Read", "TelerikMvcGamePublisher"))
+    .Update(update => update.Action("EditingPopup_Update", "TelerikMvcGamePublisher").Data("sendForgery"))
+    .Destroy(update => update.Action("EditingPopup_Destroy", "TelerikMvcGamePublisher").Data("sendForgery"))
+    )
+    )
+    </section>
+    </section>
+    <section class="row">
+    <br />
+    </section>
+    <div>
+    <a href="@Url.Action("Index", "HomeInfo", new { area = "Admin" })" class="btn my-border-color-DarkMagenta text-light"><i class="bi bi-arrow-bar-left"></i>&nbsp;Back&nbsp;to&nbsp;Admin&nbsp;Info</a>
+    </div>
+    </main>
+    @section scripts {
+    <script type="text/javascript">
+
+    //register custom validation rules
+    $(document).ready(function () {
+    $.extend(true, kendo.ui.validator, {
+    rules: { // custom rules
+    
+    gamepublisheridvalidation: function (input, params) {
+    if (input.is("[name='GamePublisherId']") && input.val() != "0") {
+    input.attr("data-gamepublisheridvalidation-msg", "Game Publisher Id cannot be zero.");
+    return parseInt(input.val());
+    }
+    return true;
+    },
+  
+    gamepublisheruserinfostatusidvalidation: function (input, params) {
+    if (input.is("[name='GamePublisherUserInfoStatusID']") && input.val() != "0") {
+    input.attr("data-gamepublisheruserinfostatusidvalidation-msg", "Game Publisher User Info Status ID cannot be zero.");
+    return parseInt(input.val());
+    }
+    return true;
+    },
+  
+    gamepublisheruserinfocompanyidvalidation: function (input, params) {
+    if (input.is("[name='GamePublisherUserInfoCompanyID']") && input.val() != "0") {
+    input.attr("data-gamepublisheruserinfocompanyidvalidation-msg", "Game Publisher User Info Company ID cannot be zero.");
+    return parseInt(input.val());
+    }
+    return true;
+    },
+  
+    gameidvalidation: function (input, params) {
+    if (input.is("[name='GameId']") && input.val() != "0") {
+    input.attr("data-gameidvalidation-msg", "Game Id cannot be zero.");
+    return parseInt(input.val());
+    }
+    return true;
+    },
+  
+    publisheridvalidation: function (input, params) {
+    if (input.is("[name='PublisherId']") && input.val() != "0") {
+    input.attr("data-publisheridvalidation-msg", "Publisher Id cannot be zero.");
+    return parseInt(input.val());
+    }
+    return true;
+    }
+
+    },
+    messages: { //custom rules messages
+    
+    gamepublisheridvalidation: function (input) {
+    return input.attr("data-val-gamepublisheridvalidation");
+    },
+  
+    gamepublisheruserinfostatusidvalidation: function (input) {
+    return input.attr("data-val-gamepublisheruserinfostatusidvalidation");
+    },
+  
+    gamepublisheruserinfocompanyidvalidation: function (input) {
+    return input.attr("data-val-gamepublisheruserinfocompanyidvalidation");
+    },
+  
+    gameidvalidation: function (input) {
+    return input.attr("data-val-gameidvalidation");
+    },
+  
+    publisheridvalidation: function (input) {
+    return input.attr("data-val-publisheridvalidation");
+    }
+    }
+    });
+    });
+
+    function sendForgery() {
+    return kendo.antiForgeryTokens();
+    }
+
+    function err_handler(e) {
+    error_handler(e);
+    }
+
+    </script>
+    }
+
+  

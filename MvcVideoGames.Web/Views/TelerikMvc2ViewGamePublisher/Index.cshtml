@@ -1,0 +1,191 @@
+
+@model IEnumerable<MvcVideoGames.Web.Models.ViewGamePublisherViewModel>
+@{
+    ViewBag.Title = "TelerikMvc2 View Game Publishers";
+}
+<main aria-labelledby="title">
+    <section class="row">
+        <h5 id="title">@ViewBag.Title</h5>
+    </section>
+    <section class="row">
+        <br />
+    </section>
+    <div>
+        <a href="@Url.Action("Create", "TelerikMvc2ViewGamePublisher", new { area = "" })" class="btn my-border-color-DarkMagenta text-light"><i class="bi bi-plus-square"></i>&nbsp;Add New</a>
+    </div>
+    <section class="row">
+        <br />
+    </section>
+    <section class="row">
+        <section class="col-auto">
+            <div class="table-responsive">
+                <table id="viewGamePublisher-data-table" class="display" style="width: 100%">
+                    <thead>
+                        <tr>
+
+                            <th>
+                                @Html.DisplayNameFor(model => model.GamePublisherId)
+                            </th>
+
+
+                            <th>
+                                @Html.DisplayNameFor(model => model.GamePublisherUserInfoStatusID)
+                            </th>
+
+
+                            <th>
+                                @Html.DisplayNameFor(model => model.GamePublisherUserInfoCompanyID)
+                            </th>
+
+
+                            <th>
+                                @Html.DisplayNameFor(model => model.GameId)
+                            </th>
+
+
+                            <th>
+                                @Html.DisplayNameFor(model => model.PublisherId)
+                            </th>
+
+
+                            <th>
+                                @Html.DisplayNameFor(model => model.GamePublisherActiveYesNo)
+                            </th>
+
+
+                            <th>
+                                @Html.DisplayNameFor(model => model.UserInfoCompanyName)
+                            </th>
+
+
+                            <th>
+                                @Html.DisplayNameFor(model => model.UserInfoStatusName)
+                            </th>
+
+
+                            <th>
+                                @Html.DisplayNameFor(model => model.Game_name)
+                            </th>
+
+
+                            <th>
+                                @Html.DisplayNameFor(model => model.Publisher_name)
+                            </th>
+
+
+                            <th></th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        @foreach (var item in Model)
+                        {
+                            <tr>
+
+                                <td>
+                                    @item.GamePublisherId
+                                </td>
+
+
+                                <td>
+                                    @Html.DisplayFor(modelItem => item.GamePublisherUserInfoStatusID)
+                                </td>
+
+
+                                <td>
+                                    @Html.DisplayFor(modelItem => item.GamePublisherUserInfoCompanyID)
+                                </td>
+
+
+                                <td>
+                                    @Html.DisplayFor(modelItem => item.GameId)
+                                </td>
+
+
+                                <td>
+                                    @Html.DisplayFor(modelItem => item.PublisherId)
+                                </td>
+
+
+                                <td>
+                                    @Html.DisplayFor(modelItem => item.GamePublisherActiveYesNo)
+                                </td>
+
+
+                                <td>
+                                    @Html.DisplayFor(modelItem => item.UserInfoCompanyName)
+                                </td>
+
+
+                                <td>
+                                    @Html.DisplayFor(modelItem => item.UserInfoStatusName)
+                                </td>
+
+
+                                <td>
+                                    @Html.DisplayFor(modelItem => item.Game_name)
+                                </td>
+
+
+                                <td>
+                                    @Html.DisplayFor(modelItem => item.Publisher_name)
+                                </td>
+
+
+                                <td>
+
+                                    <span style="white-space: nowrap;">
+                                        <a href="@Url.Action("Details", "TelerikMvc2ViewGamePublisher", new { area = "", id = item.GamePublisherId })" class="btn my-border-color-DarkMagenta text-light"><i class="bi bi-card-list"></i>&nbsp;Details</a>&nbsp;
+                                        <a href="@Url.Action("Edit", "TelerikMvc2ViewGamePublisher", new { area = "", id = item.GamePublisherId })" class="btn my-border-color-DarkMagenta text-light"><i class="bi bi-pencil-square"></i>&nbsp;Edit</a>
+                                    </span>
+
+
+                                </td>
+                            </tr>
+                        }
+                    </tbody>
+                </table>
+            </div>
+        </section>
+    </section>
+    <section class="row">
+        <br />
+    </section>
+    <div>
+        <a href="@Url.Action("Index", "HomeInfo", new { area = "" })" class="btn my-border-color-DarkMagenta text-light"><i class="bi bi-arrow-bar-left"></i>&nbsp;Back&nbsp;to&nbsp;HomeInfo</a>
+    </div>
+</main>
+@section scripts {
+    <script>
+        $(document).ready(function () {
+
+            $('#viewGamePublisher-data-table').DataTable({
+                pagingType: 'full_numbers',
+                scrollX: true,
+                ordering: false
+            });
+
+        });
+    </script>
+
+    @{
+        MvcHtmlString msgHtml = new MvcHtmlString(String.Empty);
+
+        if (TempData["Msg"] != null && TempData.ContainsKey("Msg"))
+        {
+            string tempD = (string)TempData["Msg"];
+            msgHtml = new MvcHtmlString(tempD);
+        }
+    }
+    @if (!MvcHtmlString.IsNullOrEmpty(msgHtml))
+    {
+        <text>
+            <script>
+    $(document).ready(function () {
+    displayAlert("@msgHtml");
+    });
+            </script>
+        </text>
+    }
+
+}
+

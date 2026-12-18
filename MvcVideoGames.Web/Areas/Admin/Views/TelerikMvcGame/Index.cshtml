@@ -1,0 +1,148 @@
+
+    @using Kendo.Mvc.UI
+
+    @{
+    ViewBag.Title = "Games";
+    }
+    <main aria-labelledby="title">
+    <section class="row">
+    <h5 id="title">@ViewBag.Title</h5>
+    </section>
+    <section class="row">
+    <br />
+    </section>
+    <section class="row">
+    <section class="col-auto">
+    @Html.AntiForgeryToken()
+    @(Html.Kendo().Grid<MvcVideoGames.Web.Areas.Admin.Models.GameViewModel>()
+    .Name("grid")
+    .Columns(columns =>
+    {
+    columns.Bound(p => p.GameId).Filterable(false);
+columns.Bound(p => p.Genre_id);
+columns.Bound(p => p.Game_name);
+columns.Bound(p => p.GameActiveYesNo).ClientTemplate("<input type='checkbox' #= GameActiveYesNo ? checked='checked' :'' # disabled='disabled'  />");
+
+    columns.Command(command =>
+    {
+    command.Edit();
+    command.Destroy();
+    }).Width(200);
+    })
+    .ToolBar(toolbar =>
+    {
+    toolbar.Create();
+    toolbar.Search();
+    })
+    .Editable(editable =>
+    {
+    editable.Mode(GridEditMode.PopUp);
+    })
+    .NoRecords(n => n.Template("No data available on current page. Current page is: #=this.dataSource.page()#"))
+    .Pageable(pageable => pageable
+    .Refresh(true)
+    .PageSizes(true)
+    .ButtonCount(5))
+    .Sortable()
+    .Scrollable()
+    .Filterable()
+    .Search(s =>
+    {
+    s.Field(o => o.GameId, "eq");
+s.Field(o => o.Genre_id, "gt");
+s.Field(o => o.Game_name, "contains");
+
+
+    })
+    .HtmlAttributes(new { style = "height:680px;" })
+    .DataSource(dataSource => dataSource
+    .Ajax()
+    .PageSize(10)
+    .Events(events => {
+    events.Error("err_handler");
+    })
+    .Model(model =>
+    {
+    
+    model.Id(p => p.GameId);
+    model.Field(p => p.GameId).Editable(false);
+  
+
+    })
+    .Create(update => update.Action("EditingPopup_Create", "TelerikMvcGame").Data("sendForgery"))
+    .Read(read => read.Action("EditingPopup_Read", "TelerikMvcGame"))
+    .Update(update => update.Action("EditingPopup_Update", "TelerikMvcGame").Data("sendForgery"))
+    .Destroy(update => update.Action("EditingPopup_Destroy", "TelerikMvcGame").Data("sendForgery"))
+    )
+    )
+    </section>
+    </section>
+    <section class="row">
+    <br />
+    </section>
+    <div>
+    <a href="@Url.Action("Index", "HomeInfo", new { area = "Admin" })" class="btn my-border-color-DarkMagenta text-light"><i class="bi bi-arrow-bar-left"></i>&nbsp;Back&nbsp;to&nbsp;Admin&nbsp;Info</a>
+    </div>
+    </main>
+    @section scripts {
+    <script type="text/javascript">
+
+    //register custom validation rules
+    $(document).ready(function () {
+    $.extend(true, kendo.ui.validator, {
+    rules: { // custom rules
+    
+    gameidvalidation: function (input, params) {
+    if (input.is("[name='GameId']") && input.val() != "0") {
+    input.attr("data-gameidvalidation-msg", "Game Id cannot be zero.");
+    return parseInt(input.val());
+    }
+    return true;
+    },
+  
+    genre_idvalidation: function (input, params) {
+    if (input.is("[name='Genre_id']") && input.val() != "0") {
+    input.attr("data-genre_idvalidation-msg", "Genre id cannot be zero.");
+    return parseInt(input.val());
+    }
+    return true;
+    },
+  
+    game_namevalidation: function (input, params) {
+    if (input.is("[name='Game_name']") && input.val() != "") {
+    input.attr("data-game_namevalidation-msg", "Game name cannot be null or empty or only have white space.");
+    return /^[a-zA-Z]/.test(input.val());
+    }
+    return true;
+    }
+
+    },
+    messages: { //custom rules messages
+    
+    gameidvalidation: function (input) {
+    return input.attr("data-val-gameidvalidation");
+    },
+  
+    genre_idvalidation: function (input) {
+    return input.attr("data-val-genre_idvalidation");
+    },
+  
+    game_namevalidation: function (input) {
+    return input.attr("data-val-game_namevalidation");
+    }
+    }
+    });
+    });
+
+    function sendForgery() {
+    return kendo.antiForgeryTokens();
+    }
+
+    function err_handler(e) {
+    error_handler(e);
+    }
+
+    </script>
+    }
+
+  

@@ -1,0 +1,162 @@
+
+    @using Kendo.Mvc.UI
+
+    @{
+    ViewBag.Title = "Region Saless";
+    }
+    <main aria-labelledby="title">
+    <section class="row">
+    <h5 id="title">@ViewBag.Title</h5>
+    </section>
+    <section class="row">
+    <br />
+    </section>
+    <section class="row">
+    <section class="col-auto">
+    @Html.AntiForgeryToken()
+    @(Html.Kendo().Grid<MvcVideoGames.Web.Areas.Admin.Models.RegionSalesViewModel>()
+    .Name("grid")
+    .Columns(columns =>
+    {
+    columns.Bound(p => p.RegionSalesId).Filterable(false);
+columns.Bound(p => p.Region_id);
+columns.Bound(p => p.Game_platform_id);
+columns.Bound(p => p.Num_sales);
+columns.Bound(p => p.RegionSalesActiveYesNo).ClientTemplate("<input type='checkbox' #= RegionSalesActiveYesNo ? checked='checked' :'' # disabled='disabled'  />");
+
+    columns.Command(command =>
+    {
+    command.Edit();
+    command.Destroy();
+    }).Width(200);
+    })
+    .ToolBar(toolbar =>
+    {
+    toolbar.Create();
+    toolbar.Search();
+    })
+    .Editable(editable =>
+    {
+    editable.Mode(GridEditMode.PopUp);
+    })
+    .NoRecords(n => n.Template("No data available on current page. Current page is: #=this.dataSource.page()#"))
+    .Pageable(pageable => pageable
+    .Refresh(true)
+    .PageSizes(true)
+    .ButtonCount(5))
+    .Sortable()
+    .Scrollable()
+    .Filterable()
+    .Search(s =>
+    {
+    s.Field(o => o.RegionSalesId, "eq");
+s.Field(o => o.Region_id, "gt");
+s.Field(o => o.Game_platform_id, "gt");
+s.Field(o => o.Num_sales, "gt");
+
+
+    })
+    .HtmlAttributes(new { style = "height:680px;" })
+    .DataSource(dataSource => dataSource
+    .Ajax()
+    .PageSize(10)
+    .Events(events => {
+    events.Error("err_handler");
+    })
+    .Model(model =>
+    {
+    
+    model.Id(p => p.RegionSalesId);
+    model.Field(p => p.RegionSalesId).Editable(false);
+  
+
+    })
+    .Create(update => update.Action("EditingPopup_Create", "TelerikMvcRegionSales").Data("sendForgery"))
+    .Read(read => read.Action("EditingPopup_Read", "TelerikMvcRegionSales"))
+    .Update(update => update.Action("EditingPopup_Update", "TelerikMvcRegionSales").Data("sendForgery"))
+    .Destroy(update => update.Action("EditingPopup_Destroy", "TelerikMvcRegionSales").Data("sendForgery"))
+    )
+    )
+    </section>
+    </section>
+    <section class="row">
+    <br />
+    </section>
+    <div>
+    <a href="@Url.Action("Index", "HomeInfo", new { area = "Admin" })" class="btn my-border-color-DarkMagenta text-light"><i class="bi bi-arrow-bar-left"></i>&nbsp;Back&nbsp;to&nbsp;Admin&nbsp;Info</a>
+    </div>
+    </main>
+    @section scripts {
+    <script type="text/javascript">
+
+    //register custom validation rules
+    $(document).ready(function () {
+    $.extend(true, kendo.ui.validator, {
+    rules: { // custom rules
+    
+    regionsalesidvalidation: function (input, params) {
+    if (input.is("[name='RegionSalesId']") && input.val() != "0") {
+    input.attr("data-regionsalesidvalidation-msg", "Region Sales Id cannot be zero.");
+    return parseInt(input.val());
+    }
+    return true;
+    },
+  
+    region_idvalidation: function (input, params) {
+    if (input.is("[name='Region_id']") && input.val() != "0") {
+    input.attr("data-region_idvalidation-msg", "Region id cannot be zero.");
+    return parseInt(input.val());
+    }
+    return true;
+    },
+  
+    game_platform_idvalidation: function (input, params) {
+    if (input.is("[name='Game_platform_id']") && input.val() != "0") {
+    input.attr("data-game_platform_idvalidation-msg", "Game platform id cannot be zero.");
+    return parseInt(input.val());
+    }
+    return true;
+    },
+  
+    num_salesvalidation: function (input, params) {
+    if (input.is("[name='Num_sales']") && input.val() != "0.0") {
+    input.attr("data-num_salesvalidation-msg", "Num sales cannot be zero.");
+    return parseFloat(input.val());
+    }
+    return true;
+    }
+
+    },
+    messages: { //custom rules messages
+    
+    regionsalesidvalidation: function (input) {
+    return input.attr("data-val-regionsalesidvalidation");
+    },
+  
+    region_idvalidation: function (input) {
+    return input.attr("data-val-region_idvalidation");
+    },
+  
+    game_platform_idvalidation: function (input) {
+    return input.attr("data-val-game_platform_idvalidation");
+    },
+  
+    num_salesvalidation: function (input) {
+    return input.attr("data-val-num_salesvalidation");
+    }
+    }
+    });
+    });
+
+    function sendForgery() {
+    return kendo.antiForgeryTokens();
+    }
+
+    function err_handler(e) {
+    error_handler(e);
+    }
+
+    </script>
+    }
+
+  

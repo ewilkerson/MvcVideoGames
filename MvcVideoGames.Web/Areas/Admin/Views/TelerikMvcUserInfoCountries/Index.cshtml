@@ -1,0 +1,134 @@
+
+    @using Kendo.Mvc.UI
+
+    @{
+    ViewBag.Title = "User Info Countriess";
+    }
+    <main aria-labelledby="title">
+    <section class="row">
+    <h5 id="title">@ViewBag.Title</h5>
+    </section>
+    <section class="row">
+    <br />
+    </section>
+    <section class="row">
+    <section class="col-auto">
+    @Html.AntiForgeryToken()
+    @(Html.Kendo().Grid<MvcVideoGames.Web.Areas.Admin.Models.UserInfoCountriesViewModel>()
+    .Name("grid")
+    .Columns(columns =>
+    {
+    columns.Bound(p => p.UserInfoCountriesID).Filterable(false);
+columns.Bound(p => p.UserInfoCountriesName);
+columns.Bound(p => p.UserInfoCountriesActiveYesNo).ClientTemplate("<input type='checkbox' #= UserInfoCountriesActiveYesNo ? checked='checked' :'' # disabled='disabled'  />");
+
+    columns.Command(command =>
+    {
+    command.Edit();
+    command.Destroy();
+    }).Width(200);
+    })
+    .ToolBar(toolbar =>
+    {
+    toolbar.Create();
+    toolbar.Search();
+    })
+    .Editable(editable =>
+    {
+    editable.Mode(GridEditMode.PopUp);
+    })
+    .NoRecords(n => n.Template("No data available on current page. Current page is: #=this.dataSource.page()#"))
+    .Pageable(pageable => pageable
+    .Refresh(true)
+    .PageSizes(true)
+    .ButtonCount(5))
+    .Sortable()
+    .Scrollable()
+    .Filterable()
+    .Search(s =>
+    {
+    s.Field(o => o.UserInfoCountriesID, "eq");
+s.Field(o => o.UserInfoCountriesName, "contains");
+
+
+    })
+    .HtmlAttributes(new { style = "height:680px;" })
+    .DataSource(dataSource => dataSource
+    .Ajax()
+    .PageSize(10)
+    .Events(events => {
+    events.Error("err_handler");
+    })
+    .Model(model =>
+    {
+    
+    model.Id(p => p.UserInfoCountriesID);
+    model.Field(p => p.UserInfoCountriesID).Editable(false);
+  
+
+    })
+    .Create(update => update.Action("EditingPopup_Create", "TelerikMvcUserInfoCountries").Data("sendForgery"))
+    .Read(read => read.Action("EditingPopup_Read", "TelerikMvcUserInfoCountries"))
+    .Update(update => update.Action("EditingPopup_Update", "TelerikMvcUserInfoCountries").Data("sendForgery"))
+    .Destroy(update => update.Action("EditingPopup_Destroy", "TelerikMvcUserInfoCountries").Data("sendForgery"))
+    )
+    )
+    </section>
+    </section>
+    <section class="row">
+    <br />
+    </section>
+    <div>
+    <a href="@Url.Action("Index", "HomeInfo", new { area = "Admin" })" class="btn my-border-color-DarkMagenta text-light"><i class="bi bi-arrow-bar-left"></i>&nbsp;Back&nbsp;to&nbsp;Admin&nbsp;Info</a>
+    </div>
+    </main>
+    @section scripts {
+    <script type="text/javascript">
+
+    //register custom validation rules
+    $(document).ready(function () {
+    $.extend(true, kendo.ui.validator, {
+    rules: { // custom rules
+    
+    userinfocountriesidvalidation: function (input, params) {
+    if (input.is("[name='UserInfoCountriesID']") && input.val() != "0") {
+    input.attr("data-userinfocountriesidvalidation-msg", "User Info Countries ID cannot be zero.");
+    return parseInt(input.val());
+    }
+    return true;
+    },
+  
+    userinfocountriesnamevalidation: function (input, params) {
+    if (input.is("[name='UserInfoCountriesName']") && input.val() != "") {
+    input.attr("data-userinfocountriesnamevalidation-msg", "User Info Countries Name cannot be null or empty or only have white space.");
+    return /^[a-zA-Z]/.test(input.val());
+    }
+    return true;
+    }
+
+    },
+    messages: { //custom rules messages
+    
+    userinfocountriesidvalidation: function (input) {
+    return input.attr("data-val-userinfocountriesidvalidation");
+    },
+  
+    userinfocountriesnamevalidation: function (input) {
+    return input.attr("data-val-userinfocountriesnamevalidation");
+    }
+    }
+    });
+    });
+
+    function sendForgery() {
+    return kendo.antiForgeryTokens();
+    }
+
+    function err_handler(e) {
+    error_handler(e);
+    }
+
+    </script>
+    }
+
+  

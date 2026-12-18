@@ -1,0 +1,90 @@
+
+    @using System.Collections
+    @model MvcVideoGames.Web.Models.ConvertTemperatureViewModel
+    @{
+    ViewBag.Title = "Temperature Converter";
+    }
+    <main aria-labelledby="title">
+    <section class="row">
+    <h5 id="title">@ViewBag.Title</h5>
+    </section>
+    <section class="row">
+    <br />
+    </section>
+    @using (Html.BeginForm())
+    {
+    @Html.AntiForgeryToken()
+    <div>
+    @Html.ValidationSummary(true, "You must enter a value in the following fields:", new { @class = "text-bg-danger p-3" })
+    </div>
+    <section class="row">
+    <br />
+    </section>
+    <section class="row">
+    <div class="col-auto">
+    @Html.LabelFor(model => model.Temperature, htmlAttributes: new { @class = "form-label" })
+    </div>
+    <div class="col-auto">
+    @Html.EditorFor(model => model.Temperature, new { htmlAttributes = new { @class = "form-control" } })
+    </div>
+    <div class="col-auto">
+    @Html.ValidationMessageFor(model => model.Temperature, "", new { @class = "text-danger" })
+    </div>
+    </section>
+    <section class="row">
+    <br />
+    </section>
+    <section class="row">
+    <div class="col-auto">
+    @Html.LabelFor(model => model.TemperatureUnitEnum, htmlAttributes: new { @class = "form-label" })
+    </div>
+    <div class="col-auto">
+    @Html.DropDownListFor(m => m.TemperatureUnitEnum, new SelectList((IList)ViewData["TemperatureUnits"]), null, new { @class = "form-select" })
+    </div>
+    </section>
+    <section class="row">
+    <br />
+    </section>
+    <div>
+    <button class="btn my-border-color-DarkMagenta text-light" type="submit" id="ButtonConvert">
+    <i class="bi bi-pencil-square"></i>&nbsp;Convert
+    </button>
+    </div>
+    <section class="row">
+    <br />
+    </section>
+    <section class="row">
+    <div class="col-auto">
+    @Html.DisplayNameFor(model => model.Results)
+    </div>
+    <div class="col-auto">
+    @Html.DisplayFor(model => model.Results)
+    </div>
+    </section>
+    }
+    </main>
+
+    @section scripts {
+    @Scripts.Render("~/bundles/jqueryval")
+
+    @{
+    MvcHtmlString msgHtml = new MvcHtmlString(String.Empty);
+
+    if (TempData["Msg"] != null && TempData.ContainsKey("Msg"))
+    {
+    string tempD = (string)TempData["Msg"];
+    msgHtml = new MvcHtmlString(tempD);
+    }
+    }
+    @if (!MvcHtmlString.IsNullOrEmpty(msgHtml))
+    {
+    <text>
+    <script>
+    $(document).ready(function () {
+    displayAlert("@msgHtml");
+    });
+    </script>
+    </text>
+    }
+    }
+  

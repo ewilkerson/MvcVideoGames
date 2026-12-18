@@ -1,0 +1,160 @@
+
+    @using Kendo.Mvc.UI
+
+    @{
+    ViewBag.Title = "Game Publisher Approves";
+    }
+    <main aria-labelledby="title">
+    <section class="row">
+    <h5 id="title">@ViewBag.Title</h5>
+    </section>
+    <section class="row">
+    <br />
+    </section>
+    <section class="row">
+    <section class="col-auto">
+    @Html.AntiForgeryToken()
+    @(Html.Kendo().Grid<MvcVideoGames.Web.Areas.Admin.Models.GamePublisherApproveViewModel>()
+    .Name("grid")
+    .Columns(columns =>
+    {
+    columns.Bound(p => p.GamePublisherApproveID).Filterable(false);
+columns.Bound(p => p.GamePublisherId);
+columns.Bound(p => p.UserInfoID);
+columns.Bound(p => p.UserInfoJobTitle);
+
+    columns.Command(command =>
+    {
+    command.Edit();
+    command.Destroy();
+    }).Width(200);
+    })
+    .ToolBar(toolbar =>
+    {
+    toolbar.Create();
+    toolbar.Search();
+    })
+    .Editable(editable =>
+    {
+    editable.Mode(GridEditMode.PopUp);
+    })
+    .NoRecords(n => n.Template("No data available on current page. Current page is: #=this.dataSource.page()#"))
+    .Pageable(pageable => pageable
+    .Refresh(true)
+    .PageSizes(true)
+    .ButtonCount(5))
+    .Sortable()
+    .Scrollable()
+    .Filterable()
+    .Search(s =>
+    {
+    s.Field(o => o.GamePublisherApproveID, "eq");
+s.Field(o => o.GamePublisherId, "gt");
+s.Field(o => o.UserInfoID, "gt");
+s.Field(o => o.UserInfoJobTitle, "contains");
+
+    })
+    .HtmlAttributes(new { style = "height:680px;" })
+    .DataSource(dataSource => dataSource
+    .Ajax()
+    .PageSize(10)
+    .Events(events => {
+    events.Error("err_handler");
+    })
+    .Model(model =>
+    {
+    
+    model.Id(p => p.GamePublisherApproveID);
+    model.Field(p => p.GamePublisherApproveID).Editable(false);
+  
+
+    })
+    .Create(update => update.Action("EditingPopup_Create", "TelerikMvcGamePublisherApprove").Data("sendForgery"))
+    .Read(read => read.Action("EditingPopup_Read", "TelerikMvcGamePublisherApprove"))
+    .Update(update => update.Action("EditingPopup_Update", "TelerikMvcGamePublisherApprove").Data("sendForgery"))
+    .Destroy(update => update.Action("EditingPopup_Destroy", "TelerikMvcGamePublisherApprove").Data("sendForgery"))
+    )
+    )
+    </section>
+    </section>
+    <section class="row">
+    <br />
+    </section>
+    <div>
+    <a href="@Url.Action("Index", "HomeInfo", new { area = "Admin" })" class="btn my-border-color-DarkMagenta text-light"><i class="bi bi-arrow-bar-left"></i>&nbsp;Back&nbsp;to&nbsp;Admin&nbsp;Info</a>
+    </div>
+    </main>
+    @section scripts {
+    <script type="text/javascript">
+
+    //register custom validation rules
+    $(document).ready(function () {
+    $.extend(true, kendo.ui.validator, {
+    rules: { // custom rules
+    
+    gamepublisherapproveidvalidation: function (input, params) {
+    if (input.is("[name='GamePublisherApproveID']") && input.val() != "0") {
+    input.attr("data-gamepublisherapproveidvalidation-msg", "Game Publisher Approve ID cannot be zero.");
+    return parseInt(input.val());
+    }
+    return true;
+    },
+  
+    gamepublisheridvalidation: function (input, params) {
+    if (input.is("[name='GamePublisherId']") && input.val() != "0") {
+    input.attr("data-gamepublisheridvalidation-msg", "Game Publisher Id cannot be zero.");
+    return parseInt(input.val());
+    }
+    return true;
+    },
+  
+    userinfoidvalidation: function (input, params) {
+    if (input.is("[name='UserInfoID']") && input.val() != "0") {
+    input.attr("data-userinfoidvalidation-msg", "User Info ID cannot be zero.");
+    return parseInt(input.val());
+    }
+    return true;
+    },
+  
+    userinfojobtitlevalidation: function (input, params) {
+    if (input.is("[name='UserInfoJobTitle']") && input.val() != "") {
+    input.attr("data-userinfojobtitlevalidation-msg", "User Info Job Title cannot be null or empty or only have white space.");
+    return /^[a-zA-Z]/.test(input.val());
+    }
+    return true;
+    }
+
+    },
+    messages: { //custom rules messages
+    
+    gamepublisherapproveidvalidation: function (input) {
+    return input.attr("data-val-gamepublisherapproveidvalidation");
+    },
+  
+    gamepublisheridvalidation: function (input) {
+    return input.attr("data-val-gamepublisheridvalidation");
+    },
+  
+    userinfoidvalidation: function (input) {
+    return input.attr("data-val-userinfoidvalidation");
+    },
+  
+    userinfojobtitlevalidation: function (input) {
+    return input.attr("data-val-userinfojobtitlevalidation");
+    }
+    }
+    });
+    });
+
+    function sendForgery() {
+    return kendo.antiForgeryTokens();
+    }
+
+    function err_handler(e) {
+    error_handler(e);
+    }
+
+    </script>
+    }
+
+  

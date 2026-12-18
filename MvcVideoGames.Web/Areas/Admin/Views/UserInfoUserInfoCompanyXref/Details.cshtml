@@ -1,0 +1,81 @@
+
+    @model MvcVideoGames.Web.Areas.Admin.Models.UserInfoUserInfoCompanyXrefViewModel
+    @{
+    ViewBag.Title = "User Info User Info Company Xref Details";
+    }
+    <main aria-labelledby="title">
+    <section class="row">
+    <h5 id="title">@ViewBag.Title</h5>
+    </section>
+    <section class="row">
+    <br />
+    </section>
+    <section class="row">
+    <br />
+    </section>
+    
+    <section class="row">
+    <div class="col-auto">
+    @Html.DisplayNameFor(model => model.UserInfoUserInfoCompanyXrefID):
+    </div>
+    <div class="col-auto">
+    <b>@Model.UserInfoUserInfoCompanyXrefID</b>
+    </div>
+    </section>
+    <section class="row">
+    <br />
+    </section>
+  
+    <section class="row">
+    <div class="col-auto">
+    @Html.DisplayNameFor(model => model.UserInfoID):
+    </div>
+    <div class="col-auto">
+    <b>@Html.DisplayFor(model => model.UserInfoID)</b>
+    </div>
+    </section>
+    <section class="row">
+    <br />
+    </section>
+  
+    <section class="row">
+    <div class="col-auto">
+    @Html.DisplayNameFor(model => model.UserInfoCompanyID):
+    </div>
+    <div class="col-auto">
+    <b>@Html.DisplayFor(model => model.UserInfoCompanyID)</b>
+    </div>
+    </section>
+    <section class="row">
+    <br />
+    </section>
+  
+    <section class="row">
+    <div class="col-auto">
+    @Html.DisplayNameFor(model => model.UserInfoUserInfoCompanyXrefEmailAddressActiveYesNo):
+    </div>
+    <div class="col-auto">
+    <b>@Html.DisplayFor(model => model.UserInfoUserInfoCompanyXrefEmailAddressActiveYesNo)</b>
+    </div>
+    </section>
+    <section class="row">
+    <br />
+    </section>
+  
+    <section class="row">
+    <div class="col-auto">
+    @Html.DisplayNameFor(model => model.UserInfoUserInfoCompanyXrefActiveYesNo):
+    </div>
+    <div class="col-auto">
+    <b>@Html.DisplayFor(model => model.UserInfoUserInfoCompanyXrefActiveYesNo)</b>
+    </div>
+    </section>
+    <section class="row">
+    <br />
+    </section>
+  
+    <div>
+    <a href="@Url.Action("Index", "UserInfoUserInfoCompanyXref", new { area = "Admin" })" class="btn my-border-color-DarkMagenta text-light"><i class="bi bi-arrow-bar-left"></i>&nbsp;Back&nbsp;to&nbsp;List</a>&nbsp;
+    </div>
+    </main>
+  

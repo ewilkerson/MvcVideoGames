@@ -1,0 +1,89 @@
+
+    @using Kendo.Mvc.UI
+    @model MvcVideoGames.Web.Areas.Admin.Models.UserInfoStatusViewModel
+    @{
+    ViewBag.Title = "TelerikMvc2 User Info Status Create";
+    }
+    <main aria-labelledby="title">
+    <section class="row">
+    <h5 id="title">@ViewBag.Title</h5>
+    </section>
+    <section class="row">
+    <br />
+    </section>
+    @using (Html.BeginForm())
+    {
+    @Html.AntiForgeryToken()
+    <div>
+    @Html.ValidationSummary(true, "You must enter a value in the following fields:", new { @class = "text-bg-danger p-3" })
+    </div>
+    <section class="row">
+    <br />
+    </section>
+    
+    <section class="row">
+    <div class="col-auto">
+    @Html.LabelFor(model => model.UserInfoStatusName, htmlAttributes: new { @class = "form-label" }):
+    </div>
+    <div class="col-auto">
+    @(Html.Kendo().TextBoxFor(model => model.UserInfoStatusName).HtmlAttributes(new { @class = "form-control" }))
+    </div>
+    <div class="col-auto">
+    @Html.ValidationMessageFor(model => model.UserInfoStatusName, "", new { @class = "text-danger" })
+    </div>
+    </section>
+    <section class="row">
+    <br />
+    </section>
+  
+
+    <section class="row">
+    <div class="col-auto">
+    @Html.LabelFor(model => model.UserInfoStatusActiveYesNo, htmlAttributes: new { @class = "form-label" }):
+    </div>
+    <div class="col-auto">
+    @(Html.Kendo().SwitchFor(model => model.UserInfoStatusActiveYesNo).Messages(c => c.Checked("Yes").Unchecked("No")).HtmlAttributes(new { @class = "form-control" }))
+    </div>
+    <div class="col-auto">
+    @Html.ValidationMessageFor(model => model.UserInfoStatusActiveYesNo, "", new { @class = "text-danger" })
+    </div>
+    </section>
+    <section class="row">
+    <br />
+    </section>
+  
+
+    <div>
+    <a href="@Url.Action("Index", "TelerikMvc2UserInfoStatus", new { area = "Admin" })" class="btn my-border-color-DarkMagenta text-light"><i class="bi bi-arrow-bar-left"></i>&nbsp;Back&nbsp;to&nbsp;List</a>&nbsp;
+    <button class="btn my-border-color-DarkMagenta text-light" type="submit" id="ButtonSubmit">
+    <i class="bi bi-plus-square"></i>&nbsp;Submit
+    </button>
+    </div>
+    }
+    </main>
+
+
+    @section scripts {
+    @Scripts.Render("~/bundles/jqueryval")
+
+    @{
+    MvcHtmlString msgHtml = new MvcHtmlString(String.Empty);
+
+    if (TempData["Msg"] != null && TempData.ContainsKey("Msg"))
+    {
+    string tempD =  (string)TempData["Msg"];
+    msgHtml = new MvcHtmlString(tempD);
+    }
+    }
+    @if (!MvcHtmlString.IsNullOrEmpty(msgHtml))
+    {
+    <text>
+    <script>
+    $(document).ready(function () {
+    displayAlert("@msgHtml");
+    });
+    </script>
+    </text>
+    }
+    }
+  

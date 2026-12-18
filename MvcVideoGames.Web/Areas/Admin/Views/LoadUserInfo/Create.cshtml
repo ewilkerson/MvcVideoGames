@@ -1,0 +1,166 @@
+
+@using System.Collections
+@model MvcVideoGames.Web.Areas.Admin.Models.LoadUserInfoViewModel
+@{
+    ViewBag.Title = "Load User Info Create";
+}
+<main aria-labelledby="title">
+    <section class="row">
+        <h5 id="title">@ViewBag.Title</h5>
+    </section>
+    <section class="row">
+        <br />
+    </section>
+    @using (Html.BeginForm())
+    {
+        @Html.AntiForgeryToken()
+        <div>
+            @Html.ValidationSummary(true, "You must enter a value in the following fields:", new { @class = "text-bg-danger p-3" })
+        </div>
+        <section class="row">
+            <br />
+        </section>
+
+        <section class="row">
+            <div class="col-auto">
+                @Html.LabelFor(model => model.UserInfoUserIdentityName, htmlAttributes: new { @class = "form-label" }):
+            </div>
+            <div class="col-auto">
+                @Html.EditorFor(model => model.UserInfoUserIdentityName, new { htmlAttributes = new { @class = "form-control" } })
+            </div>
+            <div class="col-auto">
+                @Html.ValidationMessageFor(model => model.UserInfoUserIdentityName, "", new { @class = "text-danger" })
+            </div>
+        </section>
+        <section class="row">
+            <br />
+        </section>
+
+
+        <section class="row">
+            <div class="col-auto">
+                @Html.LabelFor(model => model.UserInfoUserName, htmlAttributes: new { @class = "form-label" }):
+            </div>
+            <div class="col-auto">
+                @Html.EditorFor(model => model.UserInfoUserName, new { htmlAttributes = new { @class = "form-control" } })
+            </div>
+            <div class="col-auto">
+                @Html.ValidationMessageFor(model => model.UserInfoUserName, "", new { @class = "text-danger" })
+            </div>
+        </section>
+        <section class="row">
+            <br />
+        </section>
+
+
+        <section class="row">
+            <div class="col-auto">
+                @Html.LabelFor(model => model.UserInfoFullName, htmlAttributes: new { @class = "form-label" }):
+            </div>
+            <div class="col-auto">
+                @Html.EditorFor(model => model.UserInfoFullName, new { htmlAttributes = new { @class = "form-control" } })
+            </div>
+            <div class="col-auto">
+                @Html.ValidationMessageFor(model => model.UserInfoFullName, "", new { @class = "text-danger" })
+            </div>
+        </section>
+        <section class="row">
+            <br />
+        </section>
+
+
+        <section class="row">
+            <div class="col-auto">
+                @Html.LabelFor(model => model.UserInfoEmailAddress, htmlAttributes: new { @class = "form-label" }):
+            </div>
+            <div class="col-auto">
+                @Html.EditorFor(model => model.UserInfoEmailAddress, new { htmlAttributes = new { @class = "form-control" } })
+            </div>
+            <div class="col-auto">
+                @Html.ValidationMessageFor(model => model.UserInfoEmailAddress, "", new { @class = "text-danger" })
+            </div>
+        </section>
+        <section class="row">
+            <br />
+        </section>
+
+
+        <section class="row">
+            <div class="col-auto">
+                @Html.LabelFor(model => model.UserInfoJobTitle, htmlAttributes: new { @class = "form-label" }):
+            </div>
+            <div class="col-auto">
+                @Html.EditorFor(model => model.UserInfoJobTitle, new { htmlAttributes = new { @class = "form-control" } })
+            </div>
+            <div class="col-auto">
+                @Html.ValidationMessageFor(model => model.UserInfoJobTitle, "", new { @class = "text-danger" })
+            </div>
+        </section>
+        <section class="row">
+            <br />
+        </section>
+
+
+        <section class="row">
+            <div class="col-auto">
+                @Html.LabelFor(model => model.UserInfoActiveYesNo, htmlAttributes: new { @class = "form-label" }):
+            </div>
+            <div class="col-auto">
+                @Html.CheckBoxFor(model => model.UserInfoActiveYesNo, new { htmlAttributes = new { @class = "form-control" } })
+            </div>
+            <div class="col-auto">
+                @Html.ValidationMessageFor(model => model.UserInfoActiveYesNo, "", new { @class = "text-danger" })
+            </div>
+        </section>
+        <section class="row">
+            <br />
+        </section>
+
+
+        <section class="row">
+            <div class="col-auto">
+                @Html.HiddenFor(model => model.UserInfoAccessLevelID)
+                @Html.LabelFor(model => model.UserInfoAccessLevelID, htmlAttributes: new { @class = "form-label" }):
+            </div>
+            <div class="col-auto">
+                @Html.DropDownListFor(m => m.UserInfoAccessLevelIDString, new SelectList((IEnumerable)ViewData["userInfoAccessLevelLists"], "UserInfoAccessLevelID", "UserInfoAccessLevelName"), null, new { @class = "form-select" })
+            </div>
+        </section>
+        <section class="row">
+            <br />
+        </section>
+
+
+        <div>
+            <a href="@Url.Action("Index", "LoadUserInfo", new { area = "Admin" })" class="btn my-border-color-DarkMagenta text-light"><i class="bi bi-arrow-bar-left"></i>&nbsp;Back&nbsp;to&nbsp;List</a>&nbsp;
+            <button class="btn my-border-color-DarkMagenta text-light" type="submit" id="ButtonSubmit">
+                <i class="bi bi-plus-square"></i>&nbsp;Submit
+            </button>
+        </div>
+    }
+</main>
+
+
+@section scripts {
+    @Scripts.Render("~/bundles/jqueryval")
+
+    @{
+        MvcHtmlString msgHtml = new MvcHtmlString(String.Empty);
+
+        if (TempData["Msg"] != null && TempData.ContainsKey("Msg"))
+        {
+            string tempD = (string)TempData["Msg"];
+            msgHtml = new MvcHtmlString(tempD);
+        }
+    }
+    @if (!MvcHtmlString.IsNullOrEmpty(msgHtml))
+    {
+        <text>
+            <script>
+    $(document).ready(function () {
+    displayAlert("@msgHtml");
+    });
+            </script>
+        </text>
+    }
+}

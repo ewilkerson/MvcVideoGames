@@ -1,0 +1,69 @@
+
+    @model MvcVideoGames.Web.Areas.Admin.Models.UserInfoAccessLevelViewModel
+    @{
+    ViewBag.Title = "User Info Access Level Details";
+    }
+    <main aria-labelledby="title">
+    <section class="row">
+    <h5 id="title">@ViewBag.Title</h5>
+    </section>
+    <section class="row">
+    <br />
+    </section>
+    <section class="row">
+    <br />
+    </section>
+    
+    <section class="row">
+    <div class="col-auto">
+    @Html.DisplayNameFor(model => model.UserInfoAccessLevelID):
+    </div>
+    <div class="col-auto">
+    <b>@Model.UserInfoAccessLevelID</b>
+    </div>
+    </section>
+    <section class="row">
+    <br />
+    </section>
+  
+    <section class="row">
+    <div class="col-auto">
+    @Html.DisplayNameFor(model => model.UserInfoAccessLevelName):
+    </div>
+    <div class="col-auto">
+    <b>@Html.DisplayFor(model => model.UserInfoAccessLevelName)</b>
+    </div>
+    </section>
+    <section class="row">
+    <br />
+    </section>
+  
+    <section class="row">
+    <div class="col-auto">
+    @Html.DisplayNameFor(model => model.UserInfoAccessLevelNum):
+    </div>
+    <div class="col-auto">
+    <b>@Html.DisplayFor(model => model.UserInfoAccessLevelNum)</b>
+    </div>
+    </section>
+    <section class="row">
+    <br />
+    </section>
+  
+    <section class="row">
+    <div class="col-auto">
+    @Html.DisplayNameFor(model => model.UserInfoAccessLevelActiveYesNo):
+    </div>
+    <div class="col-auto">
+    <b>@Html.DisplayFor(model => model.UserInfoAccessLevelActiveYesNo)</b>
+    </div>
+    </section>
+    <section class="row">
+    <br />
+    </section>
+  
+    <div>
+    <a href="@Url.Action("Index", "UserInfoAccessLevel", new { area = "Admin" })" class="btn my-border-color-DarkMagenta text-light"><i class="bi bi-arrow-bar-left"></i>&nbsp;Back&nbsp;to&nbsp;List</a>&nbsp;
+    </div>
+    </main>
+  

@@ -1,0 +1,120 @@
+
+    @model MvcVideoGames.Web.Areas.Admin.Models.RegionSalesViewModel
+    @{
+    ViewBag.Title = "Region Sales Create";
+    }
+    <main aria-labelledby="title">
+    <section class="row">
+    <h5 id="title">@ViewBag.Title</h5>
+    </section>
+    <section class="row">
+    <br />
+    </section>
+    @using (Html.BeginForm())
+    {
+    @Html.AntiForgeryToken()
+    <div>
+    @Html.ValidationSummary(true, "You must enter a value in the following fields:", new { @class = "text-bg-danger p-3" })
+    </div>
+    <section class="row">
+    <br />
+    </section>
+    
+    <section class="row">
+    <div class="col-auto">
+    @Html.LabelFor(model => model.Region_id, htmlAttributes: new { @class = "form-label" }):
+    </div>
+    <div class="col-auto">
+    @Html.EditorFor(model => model.Region_id, new { htmlAttributes = new { @class = "form-control" } })
+    </div>
+    <div class="col-auto">
+    @Html.ValidationMessageFor(model => model.Region_id, "", new { @class = "text-danger" })
+    </div>
+    </section>
+    <section class="row">
+    <br />
+    </section>
+  
+
+    <section class="row">
+    <div class="col-auto">
+    @Html.LabelFor(model => model.Game_platform_id, htmlAttributes: new { @class = "form-label" }):
+    </div>
+    <div class="col-auto">
+    @Html.EditorFor(model => model.Game_platform_id, new { htmlAttributes = new { @class = "form-control" } })
+    </div>
+    <div class="col-auto">
+    @Html.ValidationMessageFor(model => model.Game_platform_id, "", new { @class = "text-danger" })
+    </div>
+    </section>
+    <section class="row">
+    <br />
+    </section>
+  
+
+    <section class="row">
+    <div class="col-auto">
+    @Html.LabelFor(model => model.Num_sales, htmlAttributes: new { @class = "form-label" }):
+    </div>
+    <div class="col-auto">
+    @Html.EditorFor(model => model.Num_sales, new { htmlAttributes = new { @class = "form-control" } })
+    </div>
+    <div class="col-auto">
+    @Html.ValidationMessageFor(model => model.Num_sales, "", new { @class = "text-danger" })
+    </div>
+    </section>
+    <section class="row">
+    <br />
+    </section>
+  
+
+    <section class="row">
+    <div class="col-auto">
+    @Html.LabelFor(model => model.RegionSalesActiveYesNo, htmlAttributes: new { @class = "form-label" }):
+    </div>
+    <div class="col-auto">
+    @Html.CheckBoxFor(model => model.RegionSalesActiveYesNo, new { htmlAttributes = new { @class = "form-control" } })
+    </div>
+    <div class="col-auto">
+    @Html.ValidationMessageFor(model => model.RegionSalesActiveYesNo, "", new { @class = "text-danger" })
+    </div>
+    </section>
+    <section class="row">
+    <br />
+    </section>
+  
+
+    <div>
+    <a href="@Url.Action("Index", "RegionSales", new { area = "Admin" })" class="btn my-border-color-DarkMagenta text-light"><i class="bi bi-arrow-bar-left"></i>&nbsp;Back&nbsp;to&nbsp;List</a>&nbsp;
+    <button class="btn my-border-color-DarkMagenta text-light" type="submit" id="ButtonSubmit">
+    <i class="bi bi-plus-square"></i>&nbsp;Submit
+    </button>
+    </div>
+    }
+    </main>
+
+
+    @section scripts {
+    @Scripts.Render("~/bundles/jqueryval")
+
+    @{
+    MvcHtmlString msgHtml = new MvcHtmlString(String.Empty);
+
+    if (TempData["Msg"] != null && TempData.ContainsKey("Msg"))
+    {
+    string tempD =  (string)TempData["Msg"];
+    msgHtml = new MvcHtmlString(tempD);
+    }
+    }
+    @if (!MvcHtmlString.IsNullOrEmpty(msgHtml))
+    {
+    <text>
+    <script>
+    $(document).ready(function () {
+    displayAlert("@msgHtml");
+    });
+    </script>
+    </text>
+    }
+    }
+  

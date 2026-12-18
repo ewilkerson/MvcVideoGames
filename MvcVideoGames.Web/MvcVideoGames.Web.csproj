@@ -1,0 +1,1544 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<Project ToolsVersion="15.0" DefaultTargets="Build" xmlns="http://schemas.microsoft.com/developer/msbuild/2003">
+  <Import Project="$(MSBuildExtensionsPath)\$(MSBuildToolsVersion)\Microsoft.Common.props" Condition="Exists('$(MSBuildExtensionsPath)\$(MSBuildToolsVersion)\Microsoft.Common.props')" />
+  <PropertyGroup>
+    <Configuration Condition=" '$(Configuration)' == '' ">Debug</Configuration>
+    <Platform Condition=" '$(Platform)' == '' ">AnyCPU</Platform>
+    <ProductVersion>
+    </ProductVersion>
+    <SchemaVersion>2.0</SchemaVersion>
+    <ProjectGuid>{732AB7BC-91B1-49CD-9325-65F0D5916F8D}</ProjectGuid>
+    <ProjectTypeGuids>{349c5851-65df-11da-9384-00065b846f21};{fae04ec0-301f-11d3-bf4b-00c04f79efbc}</ProjectTypeGuids>
+    <OutputType>Library</OutputType>
+    <AppDesignerFolder>Properties</AppDesignerFolder>
+    <RootNamespace>MvcVideoGames.Web</RootNamespace>
+    <AssemblyName>MvcVideoGames.Web</AssemblyName>
+    <TargetFrameworkVersion>v4.8</TargetFrameworkVersion>
+    <MvcBuildViews>false</MvcBuildViews>
+    <UseIISExpress>true</UseIISExpress>
+    <Use64BitIISExpress />
+    <IISExpressSSLPort>44397</IISExpressSSLPort>
+    <IISExpressAnonymousAuthentication>disabled</IISExpressAnonymousAuthentication>
+    <IISExpressWindowsAuthentication>enabled</IISExpressWindowsAuthentication>
+    <IISExpressUseClassicPipelineMode />
+    <UseGlobalApplicationHostFile />
+    <NuGetPackageImportStamp>
+    </NuGetPackageImportStamp>
+  </PropertyGroup>
+  <PropertyGroup Condition=" '$(Configuration)|$(Platform)' == 'Debug|AnyCPU' ">
+    <DebugSymbols>true</DebugSymbols>
+    <DebugType>full</DebugType>
+    <Optimize>false</Optimize>
+    <OutputPath>bin\</OutputPath>
+    <DefineConstants>DEBUG;TRACE</DefineConstants>
+    <ErrorReport>prompt</ErrorReport>
+    <WarningLevel>4</WarningLevel>
+  </PropertyGroup>
+  <PropertyGroup Condition=" '$(Configuration)|$(Platform)' == 'Release|AnyCPU' ">
+    <DebugSymbols>true</DebugSymbols>
+    <DebugType>pdbonly</DebugType>
+    <Optimize>true</Optimize>
+    <OutputPath>bin\</OutputPath>
+    <DefineConstants>TRACE</DefineConstants>
+    <ErrorReport>prompt</ErrorReport>
+    <WarningLevel>4</WarningLevel>
+  </PropertyGroup>
+  <ItemGroup>
+    <Reference Include="Kendo.Mvc">
+      <HintPath>..\lib\KENDOUIMVC\2024.4.1112.462\Kendo.Mvc.dll</HintPath>
+      <Private>True</Private>
+    </Reference>
+    <Reference Include="Kendo.Mvc.Export">
+      <HintPath>..\lib\KENDOUIMVC\2024.4.1112.462\export\binaries\net462\Kendo.Mvc.Export.dll</HintPath>
+      <Private>True</Private>
+    </Reference>
+    <Reference Include="Microsoft.CodeDom.Providers.DotNetCompilerPlatform, Version=4.1.0.0, Culture=neutral, PublicKeyToken=31bf3856ad364e35, processorArchitecture=MSIL">
+      <HintPath>..\packages\Microsoft.CodeDom.Providers.DotNetCompilerPlatform.4.1.0\lib\net472\Microsoft.CodeDom.Providers.DotNetCompilerPlatform.dll</HintPath>
+    </Reference>
+    <Reference Include="Microsoft.CSharp" />
+    <Reference Include="Microsoft.Win32.Primitives, Version=4.0.2.0, Culture=neutral, PublicKeyToken=b03f5f7f11d50a3a, processorArchitecture=MSIL">
+      <HintPath>..\packages\Microsoft.Win32.Primitives.4.3.0\lib\net46\Microsoft.Win32.Primitives.dll</HintPath>
+      <Private>True</Private>
+      <Private>True</Private>
+    </Reference>
+    <Reference Include="Newtonsoft.Json, Version=13.0.0.0, Culture=neutral, PublicKeyToken=30ad4fe6b2a6aeed, processorArchitecture=MSIL">
+      <HintPath>..\packages\Newtonsoft.Json.13.0.4\lib\net45\Newtonsoft.Json.dll</HintPath>
+    </Reference>
+    <Reference Include="System" />
+    <Reference Include="System.AppContext, Version=4.1.1.0, Culture=neutral, PublicKeyToken=b03f5f7f11d50a3a, processorArchitecture=MSIL">
+      <HintPath>..\packages\System.AppContext.4.3.0\lib\net463\System.AppContext.dll</HintPath>
+      <Private>True</Private>
+      <Private>True</Private>
+    </Reference>
+    <Reference Include="System.Buffers, Version=4.0.5.0, Culture=neutral, PublicKeyToken=cc7b13ffcd2ddd51, processorArchitecture=MSIL">
+      <HintPath>..\packages\System.Buffers.4.6.1\lib\net462\System.Buffers.dll</HintPath>
+    </Reference>
+    <Reference Include="System.ComponentModel.Composition" />
+    <Reference Include="System.Console, Version=4.0.1.1, Culture=neutral, PublicKeyToken=b03f5f7f11d50a3a, processorArchitecture=MSIL">
+      <HintPath>..\packages\System.Console.4.3.1\lib\net46\System.Console.dll</HintPath>
+      <Private>True</Private>
+      <Private>True</Private>
+    </Reference>
+    <Reference Include="System.Data" />
+    <Reference Include="System.Diagnostics.DiagnosticSource, Version=11.0.0.1, Culture=neutral, PublicKeyToken=cc7b13ffcd2ddd51, processorArchitecture=MSIL">
+      <HintPath>..\packages\System.Diagnostics.DiagnosticSource.11.0.1\lib\net462\System.Diagnostics.DiagnosticSource.dll</HintPath>
+    </Reference>
+    <Reference Include="System.Diagnostics.Tracing, Version=4.1.1.0, Culture=neutral, PublicKeyToken=b03f5f7f11d50a3a, processorArchitecture=MSIL">
+      <HintPath>..\packages\System.Diagnostics.Tracing.4.3.0\lib\net462\System.Diagnostics.Tracing.dll</HintPath>
+      <Private>True</Private>
+      <Private>True</Private>
+    </Reference>
+    <Reference Include="System.Drawing" />
+    <Reference Include="System.Globalization.Calendars, Version=4.0.2.0, Culture=neutral, PublicKeyToken=b03f5f7f11d50a3a, processorArchitecture=MSIL">
+      <HintPath>..\packages\System.Globalization.Calendars.4.3.0\lib\net46\System.Globalization.Calendars.dll</HintPath>
+      <Private>True</Private>
+      <Private>True</Private>
+    </Reference>
+    <Reference Include="System.IO, Version=4.1.1.0, Culture=neutral, PublicKeyToken=b03f5f7f11d50a3a, processorArchitecture=MSIL">
+      <HintPath>..\packages\System.IO.4.3.0\lib\net462\System.IO.dll</HintPath>
+      <Private>True</Private>
+      <Private>True</Private>
+    </Reference>
+    <Reference Include="System.IO.Compression, Version=4.1.2.0, Culture=neutral, PublicKeyToken=b77a5c561934e089, processorArchitecture=MSIL">
+      <HintPath>..\packages\System.IO.Compression.4.3.0\lib\net46\System.IO.Compression.dll</HintPath>
+      <Private>True</Private>
+      <Private>True</Private>
+    </Reference>
+    <Reference Include="System.IO.Compression.FileSystem" />
+    <Reference Include="System.IO.Compression.ZipFile, Version=4.0.2.0, Culture=neutral, PublicKeyToken=b77a5c561934e089, processorArchitecture=MSIL">
+      <HintPath>..\packages\System.IO.Compression.ZipFile.4.3.0\lib\net46\System.IO.Compression.ZipFile.dll</HintPath>
+      <Private>True</Private>
+      <Private>True</Private>
+    </Reference>
+    <Reference Include="System.IO.FileSystem, Version=4.0.2.0, Culture=neutral, PublicKeyToken=b03f5f7f11d50a3a, processorArchitecture=MSIL">
+      <HintPath>..\packages\System.IO.FileSystem.4.3.0\lib\net46\System.IO.FileSystem.dll</HintPath>
+      <Private>True</Private>
+      <Private>True</Private>
+    </Reference>
+    <Reference Include="System.IO.FileSystem.Primitives, Version=4.0.2.0, Culture=neutral, PublicKeyToken=b03f5f7f11d50a3a, processorArchitecture=MSIL">
+      <HintPath>..\packages\System.IO.FileSystem.Primitives.4.3.0\lib\net46\System.IO.FileSystem.Primitives.dll</HintPath>
+      <Private>True</Private>
+      <Private>True</Private>
+    </Reference>
+    <Reference Include="System.Linq, Version=4.1.1.0, Culture=neutral, PublicKeyToken=b03f5f7f11d50a3a, processorArchitecture=MSIL">
+      <HintPath>..\packages\System.Linq.4.3.0\lib\net463\System.Linq.dll</HintPath>
+      <Private>True</Private>
+      <Private>True</Private>
+    </Reference>
+    <Reference Include="System.Linq.Expressions, Version=4.1.1.0, Culture=neutral, PublicKeyToken=b03f5f7f11d50a3a, processorArchitecture=MSIL">
+      <HintPath>..\packages\System.Linq.Expressions.4.3.0\lib\net463\System.Linq.Expressions.dll</HintPath>
+      <Private>True</Private>
+      <Private>True</Private>
+    </Reference>
+    <Reference Include="System.Memory, Version=4.0.5.0, Culture=neutral, PublicKeyToken=cc7b13ffcd2ddd51, processorArchitecture=MSIL">
+      <HintPath>..\packages\System.Memory.4.6.3\lib\net462\System.Memory.dll</HintPath>
+    </Reference>
+    <Reference Include="System.Net.Http, Version=4.1.1.3, Culture=neutral, PublicKeyToken=b03f5f7f11d50a3a, processorArchitecture=MSIL">
+      <HintPath>..\packages\System.Net.Http.4.3.4\lib\net46\System.Net.Http.dll</HintPath>
+      <Private>True</Private>
+      <Private>True</Private>
+    </Reference>
+    <Reference Include="System.Net.Sockets, Version=4.1.1.0, Culture=neutral, PublicKeyToken=b03f5f7f11d50a3a, processorArchitecture=MSIL">
+      <HintPath>..\packages\System.Net.Sockets.4.3.0\lib\net46\System.Net.Sockets.dll</HintPath>
+      <Private>True</Private>
+      <Private>True</Private>
+    </Reference>
+    <Reference Include="System.Numerics" />
+    <Reference Include="System.Numerics.Vectors, Version=4.1.6.0, Culture=neutral, PublicKeyToken=b03f5f7f11d50a3a, processorArchitecture=MSIL">
+      <HintPath>..\packages\System.Numerics.Vectors.4.6.1\lib\net462\System.Numerics.Vectors.dll</HintPath>
+    </Reference>
+    <Reference Include="System.Reflection, Version=4.1.1.0, Culture=neutral, PublicKeyToken=b03f5f7f11d50a3a, processorArchitecture=MSIL">
+      <HintPath>..\packages\System.Reflection.4.3.0\lib\net462\System.Reflection.dll</HintPath>
+      <Private>True</Private>
+      <Private>True</Private>
+    </Reference>
+    <Reference Include="System.Runtime, Version=4.1.1.1, Culture=neutral, PublicKeyToken=b03f5f7f11d50a3a, processorArchitecture=MSIL">
+      <HintPath>..\packages\System.Runtime.4.3.1\lib\net462\System.Runtime.dll</HintPath>
+      <Private>True</Private>
+      <Private>True</Private>
+    </Reference>
+    <Reference Include="System.Runtime.CompilerServices.Unsafe, Version=6.0.3.0, Culture=neutral, PublicKeyToken=b03f5f7f11d50a3a, processorArchitecture=MSIL">
+      <HintPath>..\packages\System.Runtime.CompilerServices.Unsafe.6.1.2\lib\net462\System.Runtime.CompilerServices.Unsafe.dll</HintPath>
+    </Reference>
+    <Reference Include="System.Runtime.Extensions, Version=4.1.1.1, Culture=neutral, PublicKeyToken=b03f5f7f11d50a3a, processorArchitecture=MSIL">
+      <HintPath>..\packages\System.Runtime.Extensions.4.3.1\lib\net462\System.Runtime.Extensions.dll</HintPath>
+      <Private>True</Private>
+      <Private>True</Private>
+    </Reference>
+    <Reference Include="System.Runtime.InteropServices, Version=4.1.1.0, Culture=neutral, PublicKeyToken=b03f5f7f11d50a3a, processorArchitecture=MSIL">
+      <HintPath>..\packages\System.Runtime.InteropServices.4.3.0\lib\net463\System.Runtime.InteropServices.dll</HintPath>
+      <Private>True</Private>
+      <Private>True</Private>
+    </Reference>
+    <Reference Include="System.Runtime.InteropServices.RuntimeInformation, Version=4.0.1.0, Culture=neutral, PublicKeyToken=b03f5f7f11d50a3a, processorArchitecture=MSIL">
+      <HintPath>..\packages\System.Runtime.InteropServices.RuntimeInformation.4.3.0\lib\net45\System.Runtime.InteropServices.RuntimeInformation.dll</HintPath>
+      <Private>True</Private>
+      <Private>True</Private>
+    </Reference>
+    <Reference Include="System.Security.Cryptography.Algorithms, Version=4.2.1.0, Culture=neutral, PublicKeyToken=b03f5f7f11d50a3a, processorArchitecture=MSIL">
+      <HintPath>..\packages\System.Security.Cryptography.Algorithms.4.3.1\lib\net463\System.Security.Cryptography.Algorithms.dll</HintPath>
+      <Private>True</Private>
+      <Private>True</Private>
+    </Reference>
+    <Reference Include="System.Security.Cryptography.Encoding, Version=4.0.1.0, Culture=neutral, PublicKeyToken=b03f5f7f11d50a3a, processorArchitecture=MSIL">
+      <HintPath>..\packages\System.Security.Cryptography.Encoding.4.3.0\lib\net46\System.Security.Cryptography.Encoding.dll</HintPath>
+      <Private>True</Private>
+      <Private>True</Private>
+    </Reference>
+    <Reference Include="System.Security.Cryptography.Primitives, Version=4.0.1.0, Culture=neutral, PublicKeyToken=b03f5f7f11d50a3a, processorArchitecture=MSIL">
+      <HintPath>..\packages\System.Security.Cryptography.Primitives.4.3.0\lib\net46\System.Security.Cryptography.Primitives.dll</HintPath>
+      <Private>True</Private>
+      <Private>True</Private>
+    </Reference>
+    <Reference Include="System.Security.Cryptography.X509Certificates, Version=4.1.1.2, Culture=neutral, PublicKeyToken=b03f5f7f11d50a3a, processorArchitecture=MSIL">
+      <HintPath>..\packages\System.Security.Cryptography.X509Certificates.4.3.2\lib\net461\System.Security.Cryptography.X509Certificates.dll</HintPath>
+      <Private>True</Private>
+      <Private>True</Private>
+    </Reference>
+    <Reference Include="System.Text.RegularExpressions, Version=4.1.0.0, Culture=neutral, PublicKeyToken=b03f5f7f11d50a3a, processorArchitecture=MSIL">
+      <HintPath>..\packages\System.Text.RegularExpressions.4.3.1\lib\net463\System.Text.RegularExpressions.dll</HintPath>
+      <Private>True</Private>
+      <Private>True</Private>
+    </Reference>
+    <Reference Include="System.Web.DynamicData" />
+    <Reference Include="System.Web.Entity" />
+    <Reference Include="System.Web.ApplicationServices" />
+    <Reference Include="System.ComponentModel.DataAnnotations" />
+    <Reference Include="System.Core" />
+    <Reference Include="System.Data.DataSetExtensions" />
+    <Reference Include="System.Web.Helpers, Version=3.0.0.0, Culture=neutral, PublicKeyToken=31bf3856ad364e35, processorArchitecture=MSIL">
+      <HintPath>..\packages\Microsoft.AspNet.WebPages.3.3.0\lib\net45\System.Web.Helpers.dll</HintPath>
+    </Reference>
+    <Reference Include="System.Web.Mvc, Version=5.3.0.0, Culture=neutral, PublicKeyToken=31bf3856ad364e35, processorArchitecture=MSIL">
+      <HintPath>..\packages\Microsoft.AspNet.Mvc.5.3.0\lib\net45\System.Web.Mvc.dll</HintPath>
+    </Reference>
+    <Reference Include="System.Web.Razor, Version=3.0.0.0, Culture=neutral, PublicKeyToken=31bf3856ad364e35, processorArchitecture=MSIL">
+      <HintPath>..\packages\Microsoft.AspNet.Razor.3.3.0\lib\net45\System.Web.Razor.dll</HintPath>
+    </Reference>
+    <Reference Include="System.Web.WebPages, Version=3.0.0.0, Culture=neutral, PublicKeyToken=31bf3856ad364e35, processorArchitecture=MSIL">
+      <HintPath>..\packages\Microsoft.AspNet.WebPages.3.3.0\lib\net45\System.Web.WebPages.dll</HintPath>
+    </Reference>
+    <Reference Include="System.Web.WebPages.Deployment, Version=3.0.0.0, Culture=neutral, PublicKeyToken=31bf3856ad364e35, processorArchitecture=MSIL">
+      <HintPath>..\packages\Microsoft.AspNet.WebPages.3.3.0\lib\net45\System.Web.WebPages.Deployment.dll</HintPath>
+    </Reference>
+    <Reference Include="System.Web.WebPages.Razor, Version=3.0.0.0, Culture=neutral, PublicKeyToken=31bf3856ad364e35, processorArchitecture=MSIL">
+      <HintPath>..\packages\Microsoft.AspNet.WebPages.3.3.0\lib\net45\System.Web.WebPages.Razor.dll</HintPath>
+    </Reference>
+    <Reference Include="System.Xml.Linq" />
+    <Reference Include="System.Web" />
+    <Reference Include="System.Web.Extensions" />
+    <Reference Include="System.Web.Abstractions" />
+    <Reference Include="System.Web.Routing" />
+    <Reference Include="System.Xml" />
+    <Reference Include="System.Configuration" />
+    <Reference Include="System.Web.Services" />
+    <Reference Include="System.EnterpriseServices" />
+    <Reference Include="Microsoft.Web.Infrastructure, Version=2.0.0.0, Culture=neutral, PublicKeyToken=31bf3856ad364e35, processorArchitecture=MSIL">
+      <Private>True</Private>
+      <HintPath>..\packages\Microsoft.Web.Infrastructure.2.0.0\lib\net40\Microsoft.Web.Infrastructure.dll</HintPath>
+    </Reference>
+    <Reference Include="System.Net.Http.WebRequest">
+    </Reference>
+    <Reference Include="System.Web.Optimization">
+      <HintPath>..\packages\Microsoft.AspNet.Web.Optimization.1.1.3\lib\net40\System.Web.Optimization.dll</HintPath>
+    </Reference>
+    <Reference Include="System.Xml.ReaderWriter, Version=4.1.0.0, Culture=neutral, PublicKeyToken=b03f5f7f11d50a3a, processorArchitecture=MSIL">
+      <HintPath>..\packages\System.Xml.ReaderWriter.4.3.1\lib\net46\System.Xml.ReaderWriter.dll</HintPath>
+      <Private>True</Private>
+      <Private>True</Private>
+    </Reference>
+    <Reference Include="Telerik.Documents.SpreadsheetStreaming">
+      <HintPath>..\lib\KENDOUIMVC\2024.4.1112.462\spreadsheet\binaries\net462\Telerik.Documents.SpreadsheetStreaming.dll</HintPath>
+      <Private>True</Private>
+    </Reference>
+    <Reference Include="Telerik.FontIcons, Version=5.7.0.0, Culture=neutral, PublicKeyToken=20b4b0547069c4f8, processorArchitecture=MSIL">
+      <HintPath>..\packages\Telerik.FontIcons.5.7.0\lib\netstandard2.0\Telerik.FontIcons.dll</HintPath>
+    </Reference>
+    <Reference Include="Telerik.SvgIcons, Version=5.7.0.0, Culture=neutral, PublicKeyToken=20b4b0547069c4f8, processorArchitecture=MSIL">
+      <HintPath>..\packages\Telerik.SvgIcons.5.7.0\lib\netstandard2.0\Telerik.SvgIcons.dll</HintPath>
+    </Reference>
+    <Reference Include="Telerik.Web.Spreadsheet">
+      <HintPath>..\lib\KENDOUIMVC\2024.4.1112.462\spreadsheet\binaries\net462\Telerik.Web.Spreadsheet.dll</HintPath>
+      <Private>True</Private>
+    </Reference>
+    <Reference Include="Telerik.Windows.Documents.CMapUtils">
+      <HintPath>..\lib\KENDOUIMVC\2024.4.1112.462\spreadsheet\binaries\net462\Telerik.Windows.Documents.CMapUtils.dll</HintPath>
+      <Private>True</Private>
+    </Reference>
+    <Reference Include="Telerik.Windows.Documents.Core">
+      <HintPath>..\lib\KENDOUIMVC\2024.4.1112.462\spreadsheet\binaries\net462\Telerik.Windows.Documents.Core.dll</HintPath>
+      <Private>True</Private>
+    </Reference>
+    <Reference Include="Telerik.Windows.Documents.Fixed">
+      <HintPath>..\lib\KENDOUIMVC\2024.4.1112.462\spreadsheet\binaries\net462\Telerik.Windows.Documents.Fixed.dll</HintPath>
+      <Private>True</Private>
+    </Reference>
+    <Reference Include="Telerik.Windows.Documents.Flow">
+      <HintPath>..\lib\KENDOUIMVC\2024.4.1112.462\spreadsheet\binaries\net462\Telerik.Windows.Documents.Flow.dll</HintPath>
+      <Private>True</Private>
+    </Reference>
+    <Reference Include="Telerik.Windows.Documents.Flow.FormatProviders.Doc">
+      <HintPath>..\lib\KENDOUIMVC\2024.4.1112.462\spreadsheet\binaries\net462\Telerik.Windows.Documents.Flow.FormatProviders.Doc.dll</HintPath>
+      <Private>True</Private>
+    </Reference>
+    <Reference Include="Telerik.Windows.Documents.Flow.FormatProviders.Pdf">
+      <HintPath>..\lib\KENDOUIMVC\2024.4.1112.462\spreadsheet\binaries\net462\Telerik.Windows.Documents.Flow.FormatProviders.Pdf.dll</HintPath>
+      <Private>True</Private>
+    </Reference>
+    <Reference Include="Telerik.Windows.Documents.Spreadsheet">
+      <HintPath>..\lib\KENDOUIMVC\2024.4.1112.462\spreadsheet\binaries\net462\Telerik.Windows.Documents.Spreadsheet.dll</HintPath>
+      <Private>True</Private>
+    </Reference>
+    <Reference Include="Telerik.Windows.Documents.Spreadsheet.FormatProviders.OpenXml">
+      <HintPath>..\lib\KENDOUIMVC\2024.4.1112.462\spreadsheet\binaries\net462\Telerik.Windows.Documents.Spreadsheet.FormatProviders.OpenXml.dll</HintPath>
+      <Private>True</Private>
+    </Reference>
+    <Reference Include="Telerik.Windows.Documents.Spreadsheet.FormatProviders.Pdf">
+      <HintPath>..\lib\KENDOUIMVC\2024.4.1112.462\spreadsheet\binaries\net462\Telerik.Windows.Documents.Spreadsheet.FormatProviders.Pdf.dll</HintPath>
+      <Private>True</Private>
+    </Reference>
+    <Reference Include="Telerik.Windows.Documents.Spreadsheet.FormatProviders.Xls">
+      <HintPath>..\lib\KENDOUIMVC\2024.4.1112.462\spreadsheet\binaries\net462\Telerik.Windows.Documents.Spreadsheet.FormatProviders.Xls.dll</HintPath>
+      <Private>True</Private>
+    </Reference>
+    <Reference Include="Telerik.Windows.Zip">
+      <HintPath>..\lib\KENDOUIMVC\2024.4.1112.462\spreadsheet\binaries\net462\Telerik.Windows.Zip.dll</HintPath>
+      <Private>True</Private>
+    </Reference>
+    <Reference Include="Telerik.Windows.Zip.Extensions">
+      <HintPath>..\lib\KENDOUIMVC\2024.4.1112.462\spreadsheet\binaries\net462\Telerik.Windows.Zip.Extensions.dll</HintPath>
+      <Private>True</Private>
+    </Reference>
+    <Reference Include="WebGrease">
+      <Private>True</Private>
+      <HintPath>..\packages\WebGrease.1.6.0\lib\WebGrease.dll</HintPath>
+    </Reference>
+    <Reference Include="Antlr3.Runtime">
+      <Private>True</Private>
+      <HintPath>..\packages\Antlr.3.5.0.2\lib\Antlr3.Runtime.dll</HintPath>
+    </Reference>
+  </ItemGroup>
+  <ItemGroup>
+    <Compile Include="App_Start\BundleConfig.cs" />
+    <Compile Include="App_Start\FilterConfig.cs" />
+    <Compile Include="App_Start\RouteConfig.cs" />
+    <Compile Include="Areas\Admin\AdminAreaRegistration.cs" />
+    <Compile Include="Areas\Admin\Controllers\AdminInfoBaseObjectController.cs" />
+    <Compile Include="Areas\Admin\Controllers\GameController.cs" />
+    <Compile Include="Areas\Admin\Controllers\GamePlatformController.cs" />
+    <Compile Include="Areas\Admin\Controllers\GamePublisherApproveController.cs" />
+    <Compile Include="Areas\Admin\Controllers\GamePublisherController.cs" />
+    <Compile Include="Areas\Admin\Controllers\GamePublisherLogController.cs" />
+    <Compile Include="Areas\Admin\Controllers\GenreController.cs" />
+    <Compile Include="Areas\Admin\Controllers\HomeInfoController.cs" />
+    <Compile Include="Areas\Admin\Controllers\LoadUserInfoController.cs" />
+    <Compile Include="Areas\Admin\Controllers\PlatformController.cs" />
+    <Compile Include="Areas\Admin\Controllers\PublisherController.cs" />
+    <Compile Include="Areas\Admin\Controllers\RegionController.cs" />
+    <Compile Include="Areas\Admin\Controllers\RegionSalesController.cs" />
+    <Compile Include="Areas\Admin\Controllers\TelerikMvc2GameController.cs" />
+    <Compile Include="Areas\Admin\Controllers\TelerikMvc2GamePlatformController.cs" />
+    <Compile Include="Areas\Admin\Controllers\TelerikMvc2GamePublisherApproveController.cs" />
+    <Compile Include="Areas\Admin\Controllers\TelerikMvc2GamePublisherController.cs" />
+    <Compile Include="Areas\Admin\Controllers\TelerikMvc2GamePublisherLogController.cs" />
+    <Compile Include="Areas\Admin\Controllers\TelerikMvc2GenreController.cs" />
+    <Compile Include="Areas\Admin\Controllers\TelerikMvc2PlatformController.cs" />
+    <Compile Include="Areas\Admin\Controllers\TelerikMvc2PublisherController.cs" />
+    <Compile Include="Areas\Admin\Controllers\TelerikMvc2RegionController.cs" />
+    <Compile Include="Areas\Admin\Controllers\TelerikMvc2RegionSalesController.cs" />
+    <Compile Include="Areas\Admin\Controllers\TelerikMvc2UserInfoAccessLevelController.cs" />
+    <Compile Include="Areas\Admin\Controllers\TelerikMvc2UserInfoCompanyController.cs" />
+    <Compile Include="Areas\Admin\Controllers\TelerikMvc2UserInfoController.cs" />
+    <Compile Include="Areas\Admin\Controllers\TelerikMvc2UserInfoCountriesController.cs" />
+    <Compile Include="Areas\Admin\Controllers\TelerikMvc2UserInfoStatusController.cs" />
+    <Compile Include="Areas\Admin\Controllers\TelerikMvc2UserInfoUserInfoAccessLevelXrefController.cs" />
+    <Compile Include="Areas\Admin\Controllers\TelerikMvc2UserInfoUserInfoCompanyXrefController.cs" />
+    <Compile Include="Areas\Admin\Controllers\TelerikMvc2ViewGamePublisherController.cs" />
+    <Compile Include="Areas\Admin\Controllers\TelerikMvcGameController.cs" />
+    <Compile Include="Areas\Admin\Controllers\TelerikMvcGamePlatformController.cs" />
+    <Compile Include="Areas\Admin\Controllers\TelerikMvcGamePublisherApproveController.cs" />
+    <Compile Include="Areas\Admin\Controllers\TelerikMvcGamePublisherController.cs" />
+    <Compile Include="Areas\Admin\Controllers\TelerikMvcGamePublisherLogController.cs" />
+    <Compile Include="Areas\Admin\Controllers\TelerikMvcGenreController.cs" />
+    <Compile Include="Areas\Admin\Controllers\TelerikMvcPlatformController.cs" />
+    <Compile Include="Areas\Admin\Controllers\TelerikMvcPublisherController.cs" />
+    <Compile Include="Areas\Admin\Controllers\TelerikMvcRegionController.cs" />
+    <Compile Include="Areas\Admin\Controllers\TelerikMvcRegionSalesController.cs" />
+    <Compile Include="Areas\Admin\Controllers\TelerikMvcUserInfoAccessLevelController.cs" />
+    <Compile Include="Areas\Admin\Controllers\TelerikMvcUserInfoCompanyController.cs" />
+    <Compile Include="Areas\Admin\Controllers\TelerikMvcUserInfoController.cs" />
+    <Compile Include="Areas\Admin\Controllers\TelerikMvcUserInfoCountriesController.cs" />
+    <Compile Include="Areas\Admin\Controllers\TelerikMvcUserInfoStatusController.cs" />
+    <Compile Include="Areas\Admin\Controllers\TelerikMvcUserInfoUserInfoAccessLevelXrefController.cs" />
+    <Compile Include="Areas\Admin\Controllers\TelerikMvcUserInfoUserInfoCompanyXrefController.cs" />
+    <Compile Include="Areas\Admin\Controllers\UserInfoAccessLevelController.cs" />
+    <Compile Include="Areas\Admin\Controllers\UserInfoCompanyController.cs" />
+    <Compile Include="Areas\Admin\Controllers\UserInfoController.cs" />
+    <Compile Include="Areas\Admin\Controllers\UserInfoCountriesController.cs" />
+    <Compile Include="Areas\Admin\Controllers\UserInfoStatusController.cs" />
+    <Compile Include="Areas\Admin\Controllers\UserInfoUserInfoAccessLevelXrefController.cs" />
+    <Compile Include="Areas\Admin\Controllers\UserInfoUserInfoCompanyXrefController.cs" />
+    <Compile Include="Areas\Admin\Controllers\ViewGamePublisherController.cs" />
+    <Compile Include="Areas\Admin\Models\GamePlatformViewModel.cs" />
+    <Compile Include="Areas\Admin\Models\GamePublisherApproveViewModel.cs" />
+    <Compile Include="Areas\Admin\Models\GamePublisherLogViewModel.cs" />
+    <Compile Include="Areas\Admin\Models\GamePublisherViewModel.cs" />
+    <Compile Include="Areas\Admin\Models\GameViewModel.cs" />
+    <Compile Include="Areas\Admin\Models\GenreViewModel.cs" />
+    <Compile Include="Areas\Admin\Models\LoadUserInfoViewModel.cs" />
+    <Compile Include="Areas\Admin\Models\PlatformViewModel.cs" />
+    <Compile Include="Areas\Admin\Models\PublisherViewModel.cs" />
+    <Compile Include="Areas\Admin\Models\RegionSalesViewModel.cs" />
+    <Compile Include="Areas\Admin\Models\RegionViewModel.cs" />
+    <Compile Include="Areas\Admin\Models\UserInfoAccessLevelViewModel.cs" />
+    <Compile Include="Areas\Admin\Models\UserInfoCompanyViewModel.cs" />
+    <Compile Include="Areas\Admin\Models\UserInfoCountriesViewModel.cs" />
+    <Compile Include="Areas\Admin\Models\UserInfoStatusACRRViewModel.cs" />
+    <Compile Include="Areas\Admin\Models\UserInfoStatusViewModel.cs" />
+    <Compile Include="Areas\Admin\Models\UserInfoUserInfoAccessLevelXrefViewModel.cs" />
+    <Compile Include="Areas\Admin\Models\UserInfoUserInfoCompanyXrefViewModel.cs" />
+    <Compile Include="Areas\Admin\Models\UserInfoViewModel.cs" />
+    <Compile Include="Areas\Admin\Models\ViewGamePublisherViewModel.cs" />
+    <Compile Include="Controllers\BaseController.cs" />
+    <Compile Include="Controllers\BaseObjectController.cs" />
+    <Compile Include="Controllers\ErrorController.cs" />
+    <Compile Include="Controllers\HomeController.cs" />
+    <Compile Include="Controllers\HomeInfoController.cs" />
+    <Compile Include="Controllers\TelerikMvc2ViewGamePublisherController.cs" />
+    <Compile Include="Controllers\ViewGamePublisherController.cs" />
+    <Compile Include="Global.asax.cs">
+      <DependentUpon>Global.asax</DependentUpon>
+    </Compile>
+    <Compile Include="Models\ContactUsViewModel.cs" />
+    <Compile Include="Models\ConvertTemperatureViewModel.cs" />
+    <Compile Include="Models\UserInfoStatusACRRViewModel.cs" />
+    <Compile Include="Models\ViewGamePublisherViewModel.cs" />
+    <Compile Include="Properties\AssemblyInfo.cs" />
+  </ItemGroup>
+  <ItemGroup>
+    <Content Include="Areas\Admin\Controllers\_LoadUserInfoAdminAspxEditDeleteCsRegionTemplate.txt" />
+    <Content Include="Content\bootstrap-grid.css" />
+    <Content Include="Content\bootstrap-grid.min.css" />
+    <Content Include="Content\bootstrap-grid.rtl.css" />
+    <Content Include="Content\bootstrap-grid.rtl.min.css" />
+    <Content Include="Content\bootstrap-icons.min.css" />
+    <Content Include="Content\bootstrap-reboot.css" />
+    <Content Include="Content\bootstrap-reboot.min.css" />
+    <Content Include="Content\bootstrap-reboot.rtl.css" />
+    <Content Include="Content\bootstrap-reboot.rtl.min.css" />
+    <Content Include="Content\bootstrap-utilities.css" />
+    <Content Include="Content\bootstrap-utilities.min.css" />
+    <Content Include="Content\bootstrap-utilities.rtl.css" />
+    <Content Include="Content\bootstrap-utilities.rtl.min.css" />
+    <Content Include="Content\bootstrap.css" />
+    <Content Include="Content\bootstrap.min.css" />
+    <Content Include="Content\bootstrap.rtl.css" />
+    <Content Include="Content\bootstrap.rtl.min.css" />
+    <Content Include="Content\DataTables\css\autoFill.bootstrap.css" />
+    <Content Include="Content\DataTables\css\autoFill.bootstrap.min.css" />
+    <Content Include="Content\DataTables\css\autoFill.bootstrap4.css" />
+    <Content Include="Content\DataTables\css\autoFill.bootstrap4.min.css" />
+    <Content Include="Content\DataTables\css\autoFill.dataTables.css" />
+    <Content Include="Content\DataTables\css\autoFill.dataTables.min.css" />
+    <Content Include="Content\DataTables\css\autoFill.foundation.css" />
+    <Content Include="Content\DataTables\css\autoFill.foundation.min.css" />
+    <Content Include="Content\DataTables\css\autoFill.jqueryui.css" />
+    <Content Include="Content\DataTables\css\autoFill.jqueryui.min.css" />
+    <Content Include="Content\DataTables\css\autoFill.semanticui.css" />
+    <Content Include="Content\DataTables\css\autoFill.semanticui.min.css" />
+    <Content Include="Content\DataTables\css\buttons.bootstrap.css" />
+    <Content Include="Content\DataTables\css\buttons.bootstrap.min.css" />
+    <Content Include="Content\DataTables\css\buttons.bootstrap4.css" />
+    <Content Include="Content\DataTables\css\buttons.bootstrap4.min.css" />
+    <Content Include="Content\DataTables\css\buttons.dataTables.css" />
+    <Content Include="Content\DataTables\css\buttons.dataTables.min.css" />
+    <Content Include="Content\DataTables\css\buttons.foundation.css" />
+    <Content Include="Content\DataTables\css\buttons.foundation.min.css" />
+    <Content Include="Content\DataTables\css\buttons.jqueryui.css" />
+    <Content Include="Content\DataTables\css\buttons.jqueryui.min.css" />
+    <Content Include="Content\DataTables\css\buttons.semanticui.css" />
+    <Content Include="Content\DataTables\css\buttons.semanticui.min.css" />
+    <Content Include="Content\DataTables\css\colReorder.bootstrap.css" />
+    <Content Include="Content\DataTables\css\colReorder.bootstrap.min.css" />
+    <Content Include="Content\DataTables\css\colReorder.bootstrap4.css" />
+    <Content Include="Content\DataTables\css\colReorder.bootstrap4.min.css" />
+    <Content Include="Content\DataTables\css\colReorder.dataTables.css" />
+    <Content Include="Content\DataTables\css\colReorder.dataTables.min.css" />
+    <Content Include="Content\DataTables\css\colReorder.foundation.css" />
+    <Content Include="Content\DataTables\css\colReorder.foundation.min.css" />
+    <Content Include="Content\DataTables\css\colReorder.jqueryui.css" />
+    <Content Include="Content\DataTables\css\colReorder.jqueryui.min.css" />
+    <Content Include="Content\DataTables\css\colReorder.semanticui.css" />
+    <Content Include="Content\DataTables\css\colReorder.semanticui.min.css" />
+    <Content Include="Content\DataTables\css\dataTables.bootstrap.css" />
+    <Content Include="Content\DataTables\css\dataTables.bootstrap.min.css" />
+    <Content Include="Content\DataTables\css\dataTables.bootstrap4.css" />
+    <Content Include="Content\DataTables\css\dataTables.bootstrap4.min.css" />
+    <Content Include="Content\DataTables\css\dataTables.foundation.css" />
+    <Content Include="Content\DataTables\css\dataTables.foundation.min.css" />
+    <Content Include="Content\DataTables\css\dataTables.jqueryui.css" />
+    <Content Include="Content\DataTables\css\dataTables.jqueryui.min.css" />
+    <Content Include="Content\DataTables\css\dataTables.material.css" />
+    <Content Include="Content\DataTables\css\dataTables.material.min.css" />
+    <Content Include="Content\DataTables\css\dataTables.semanticui.css" />
+    <Content Include="Content\DataTables\css\dataTables.semanticui.min.css" />
+    <Content Include="Content\DataTables\css\dataTables.uikit.css" />
+    <Content Include="Content\DataTables\css\dataTables.uikit.min.css" />
+    <Content Include="Content\DataTables\css\fixedColumns.bootstrap.css" />
+    <Content Include="Content\DataTables\css\fixedColumns.bootstrap.min.css" />
+    <Content Include="Content\DataTables\css\fixedColumns.bootstrap4.css" />
+    <Content Include="Content\DataTables\css\fixedColumns.bootstrap4.min.css" />
+    <Content Include="Content\DataTables\css\fixedColumns.dataTables.css" />
+    <Content Include="Content\DataTables\css\fixedColumns.dataTables.min.css" />
+    <Content Include="Content\DataTables\css\fixedColumns.foundation.css" />
+    <Content Include="Content\DataTables\css\fixedColumns.foundation.min.css" />
+    <Content Include="Content\DataTables\css\fixedColumns.jqueryui.css" />
+    <Content Include="Content\DataTables\css\fixedColumns.jqueryui.min.css" />
+    <Content Include="Content\DataTables\css\fixedColumns.semanticui.css" />
+    <Content Include="Content\DataTables\css\fixedColumns.semanticui.min.css" />
+    <Content Include="Content\DataTables\css\fixedHeader.bootstrap.css" />
+    <Content Include="Content\DataTables\css\fixedHeader.bootstrap.min.css" />
+    <Content Include="Content\DataTables\css\fixedHeader.bootstrap4.css" />
+    <Content Include="Content\DataTables\css\fixedHeader.bootstrap4.min.css" />
+    <Content Include="Content\DataTables\css\fixedHeader.dataTables.css" />
+    <Content Include="Content\DataTables\css\fixedHeader.dataTables.min.css" />
+    <Content Include="Content\DataTables\css\fixedHeader.foundation.css" />
+    <Content Include="Content\DataTables\css\fixedHeader.foundation.min.css" />
+    <Content Include="Content\DataTables\css\fixedHeader.jqueryui.css" />
+    <Content Include="Content\DataTables\css\fixedHeader.jqueryui.min.css" />
+    <Content Include="Content\DataTables\css\fixedHeader.semanticui.css" />
+    <Content Include="Content\DataTables\css\fixedHeader.semanticui.min.css" />
+    <Content Include="Content\DataTables\css\jquery.dataTables.css" />
+    <Content Include="Content\DataTables\css\jquery.dataTables.min.css" />
+    <Content Include="Content\DataTables\css\jquery.dataTables_themeroller.css" />
+    <Content Include="Content\DataTables\css\keyTable.bootstrap.css" />
+    <Content Include="Content\DataTables\css\keyTable.bootstrap.min.css" />
+    <Content Include="Content\DataTables\css\keyTable.bootstrap4.css" />
+    <Content Include="Content\DataTables\css\keyTable.bootstrap4.min.css" />
+    <Content Include="Content\DataTables\css\keyTable.dataTables.css" />
+    <Content Include="Content\DataTables\css\keyTable.dataTables.min.css" />
+    <Content Include="Content\DataTables\css\keyTable.foundation.css" />
+    <Content Include="Content\DataTables\css\keyTable.foundation.min.css" />
+    <Content Include="Content\DataTables\css\keyTable.jqueryui.css" />
+    <Content Include="Content\DataTables\css\keyTable.jqueryui.min.css" />
+    <Content Include="Content\DataTables\css\keyTable.semanticui.css" />
+    <Content Include="Content\DataTables\css\keyTable.semanticui.min.css" />
+    <Content Include="Content\DataTables\css\responsive.bootstrap.css" />
+    <Content Include="Content\DataTables\css\responsive.bootstrap.min.css" />
+    <Content Include="Content\DataTables\css\responsive.bootstrap4.css" />
+    <Content Include="Content\DataTables\css\responsive.bootstrap4.min.css" />
+    <Content Include="Content\DataTables\css\responsive.dataTables.css" />
+    <Content Include="Content\DataTables\css\responsive.dataTables.min.css" />
+    <Content Include="Content\DataTables\css\responsive.foundation.css" />
+    <Content Include="Content\DataTables\css\responsive.foundation.min.css" />
+    <Content Include="Content\DataTables\css\responsive.jqueryui.css" />
+    <Content Include="Content\DataTables\css\responsive.jqueryui.min.css" />
+    <Content Include="Content\DataTables\css\responsive.semanticui.css" />
+    <Content Include="Content\DataTables\css\responsive.semanticui.min.css" />
+    <Content Include="Content\DataTables\css\rowGroup.bootstrap.css" />
+    <Content Include="Content\DataTables\css\rowGroup.bootstrap.min.css" />
+    <Content Include="Content\DataTables\css\rowGroup.bootstrap4.css" />
+    <Content Include="Content\DataTables\css\rowGroup.bootstrap4.min.css" />
+    <Content Include="Content\DataTables\css\rowGroup.dataTables.css" />
+    <Content Include="Content\DataTables\css\rowGroup.dataTables.min.css" />
+    <Content Include="Content\DataTables\css\rowGroup.foundation.css" />
+    <Content Include="Content\DataTables\css\rowGroup.foundation.min.css" />
+    <Content Include="Content\DataTables\css\rowGroup.jqueryui.css" />
+    <Content Include="Content\DataTables\css\rowGroup.jqueryui.min.css" />
+    <Content Include="Content\DataTables\css\rowGroup.semanticui.css" />
+    <Content Include="Content\DataTables\css\rowGroup.semanticui.min.css" />
+    <Content Include="Content\DataTables\css\rowReorder.bootstrap.css" />
+    <Content Include="Content\DataTables\css\rowReorder.bootstrap.min.css" />
+    <Content Include="Content\DataTables\css\rowReorder.bootstrap4.css" />
+    <Content Include="Content\DataTables\css\rowReorder.bootstrap4.min.css" />
+    <Content Include="Content\DataTables\css\rowReorder.dataTables.css" />
+    <Content Include="Content\DataTables\css\rowReorder.dataTables.min.css" />
+    <Content Include="Content\DataTables\css\rowReorder.foundation.css" />
+    <Content Include="Content\DataTables\css\rowReorder.foundation.min.css" />
+    <Content Include="Content\DataTables\css\rowReorder.jqueryui.css" />
+    <Content Include="Content\DataTables\css\rowReorder.jqueryui.min.css" />
+    <Content Include="Content\DataTables\css\rowReorder.semanticui.css" />
+    <Content Include="Content\DataTables\css\rowReorder.semanticui.min.css" />
+    <Content Include="Content\DataTables\css\scroller.bootstrap.css" />
+    <Content Include="Content\DataTables\css\scroller.bootstrap.min.css" />
+    <Content Include="Content\DataTables\css\scroller.bootstrap4.css" />
+    <Content Include="Content\DataTables\css\scroller.bootstrap4.min.css" />
+    <Content Include="Content\DataTables\css\scroller.dataTables.css" />
+    <Content Include="Content\DataTables\css\scroller.dataTables.min.css" />
+    <Content Include="Content\DataTables\css\scroller.foundation.css" />
+    <Content Include="Content\DataTables\css\scroller.foundation.min.css" />
+    <Content Include="Content\DataTables\css\scroller.jqueryui.css" />
+    <Content Include="Content\DataTables\css\scroller.jqueryui.min.css" />
+    <Content Include="Content\DataTables\css\scroller.semanticui.css" />
+    <Content Include="Content\DataTables\css\scroller.semanticui.min.css" />
+    <Content Include="Content\DataTables\css\select.bootstrap.css" />
+    <Content Include="Content\DataTables\css\select.bootstrap.min.css" />
+    <Content Include="Content\DataTables\css\select.bootstrap4.css" />
+    <Content Include="Content\DataTables\css\select.bootstrap4.min.css" />
+    <Content Include="Content\DataTables\css\select.dataTables.css" />
+    <Content Include="Content\DataTables\css\select.dataTables.min.css" />
+    <Content Include="Content\DataTables\css\select.foundation.css" />
+    <Content Include="Content\DataTables\css\select.foundation.min.css" />
+    <Content Include="Content\DataTables\css\select.jqueryui.css" />
+    <Content Include="Content\DataTables\css\select.jqueryui.min.css" />
+    <Content Include="Content\DataTables\css\select.semanticui.css" />
+    <Content Include="Content\DataTables\css\select.semanticui.min.css" />
+    <Content Include="Content\DataTables\images\details_close.png" />
+    <Content Include="Content\DataTables\images\details_open.png" />
+    <Content Include="Content\DataTables\images\sort_asc.png" />
+    <Content Include="Content\DataTables\images\sort_asc_disabled.png" />
+    <Content Include="Content\DataTables\images\sort_both.png" />
+    <Content Include="Content\DataTables\images\sort_desc.png" />
+    <Content Include="Content\DataTables\images\sort_desc_disabled.png" />
+    <Content Include="Content\DataTables\swf\flashExport.swf" />
+    <Content Include="Content\kendo\2024.4.1112\bootstrap-3-dark.css" />
+    <Content Include="Content\kendo\2024.4.1112\bootstrap-3.css" />
+    <Content Include="Content\kendo\2024.4.1112\bootstrap-4-dark.css" />
+    <Content Include="Content\kendo\2024.4.1112\bootstrap-4.css" />
+    <Content Include="Content\kendo\2024.4.1112\bootstrap-dataviz-v4.css" />
+    <Content Include="Content\kendo\2024.4.1112\bootstrap-main-dark.css" />
+    <Content Include="Content\kendo\2024.4.1112\bootstrap-main.css" />
+    <Content Include="Content\kendo\2024.4.1112\bootstrap-nordic.css" />
+    <Content Include="Content\kendo\2024.4.1112\bootstrap-turquoise-dark.css" />
+    <Content Include="Content\kendo\2024.4.1112\bootstrap-turquoise.css" />
+    <Content Include="Content\kendo\2024.4.1112\bootstrap-urban.css" />
+    <Content Include="Content\kendo\2024.4.1112\bootstrap-vintage.css" />
+    <Content Include="Content\kendo\2024.4.1112\classic-green-dark.css" />
+    <Content Include="Content\kendo\2024.4.1112\classic-green.css" />
+    <Content Include="Content\kendo\2024.4.1112\classic-lavender-dark.css" />
+    <Content Include="Content\kendo\2024.4.1112\classic-lavender.css" />
+    <Content Include="Content\kendo\2024.4.1112\classic-main-dark.css" />
+    <Content Include="Content\kendo\2024.4.1112\classic-main.css" />
+    <Content Include="Content\kendo\2024.4.1112\classic-metro-dark.css" />
+    <Content Include="Content\kendo\2024.4.1112\classic-metro.css" />
+    <Content Include="Content\kendo\2024.4.1112\classic-moonlight.css" />
+    <Content Include="Content\kendo\2024.4.1112\classic-opal-dark.css" />
+    <Content Include="Content\kendo\2024.4.1112\classic-opal.css" />
+    <Content Include="Content\kendo\2024.4.1112\classic-silver-dark.css" />
+    <Content Include="Content\kendo\2024.4.1112\classic-silver.css" />
+    <Content Include="Content\kendo\2024.4.1112\classic-uniform.css" />
+    <Content Include="Content\kendo\2024.4.1112\default-blue.css" />
+    <Content Include="Content\kendo\2024.4.1112\default-dataviz-v4.css" />
+    <Content Include="Content\kendo\2024.4.1112\default-green.css" />
+    <Content Include="Content\kendo\2024.4.1112\default-main-dark.css" />
+    <Content Include="Content\kendo\2024.4.1112\default-main.css" />
+    <Content Include="Content\kendo\2024.4.1112\default-nordic.css" />
+    <Content Include="Content\kendo\2024.4.1112\default-ocean-blue-a11y.css" />
+    <Content Include="Content\kendo\2024.4.1112\default-ocean-blue.css" />
+    <Content Include="Content\kendo\2024.4.1112\default-orange.css" />
+    <Content Include="Content\kendo\2024.4.1112\default-purple.css" />
+    <Content Include="Content\kendo\2024.4.1112\default-turquoise.css" />
+    <Content Include="Content\kendo\2024.4.1112\default-urban.css" />
+    <Content Include="Content\kendo\2024.4.1112\fluent-main-dark.css" />
+    <Content Include="Content\kendo\2024.4.1112\fluent-main.css" />
+    <Content Include="Content\kendo\2024.4.1112\font-icons\index.css" />
+    <Content Include="Content\kendo\2024.4.1112\kendo-theme-utils.css" />
+    <Content Include="Content\kendo\2024.4.1112\material-aqua-dark.css" />
+    <Content Include="Content\kendo\2024.4.1112\material-arctic.css" />
+    <Content Include="Content\kendo\2024.4.1112\material-burnt-teal.css" />
+    <Content Include="Content\kendo\2024.4.1112\material-dataviz-v4.css" />
+    <Content Include="Content\kendo\2024.4.1112\material-eggplant.css" />
+    <Content Include="Content\kendo\2024.4.1112\material-lime-dark.css" />
+    <Content Include="Content\kendo\2024.4.1112\material-lime.css" />
+    <Content Include="Content\kendo\2024.4.1112\material-main-dark.css" />
+    <Content Include="Content\kendo\2024.4.1112\material-main.css" />
+    <Content Include="Content\kendo\2024.4.1112\material-nova.css" />
+    <Content Include="Content\kendo\2024.4.1112\material-pacific-dark.css" />
+    <Content Include="Content\kendo\2024.4.1112\material-pacific.css" />
+    <Content Include="Content\kendo\2024.4.1112\material-sky-dark.css" />
+    <Content Include="Content\kendo\2024.4.1112\material-sky.css" />
+    <Content Include="Content\kendo\2024.4.1112\material-smoke.css" />
+    <Content Include="Content\Signatures\1.jpg" />
+    <Content Include="Content\Signatures\2.jpg" />
+    <Content Include="Content\Signatures\3.jpg" />
+    <Content Include="Content\Signatures\4.jpg" />
+    <Content Include="Content\themes\base\accordion.css" />
+    <Content Include="Content\themes\base\all.css" />
+    <Content Include="Content\themes\base\autocomplete.css" />
+    <Content Include="Content\themes\base\base.css" />
+    <Content Include="Content\themes\base\button.css" />
+    <Content Include="Content\themes\base\core.css" />
+    <Content Include="Content\themes\base\datepicker.css" />
+    <Content Include="Content\themes\base\dialog.css" />
+    <Content Include="Content\themes\base\draggable.css" />
+    <Content Include="Content\themes\base\images\ui-bg_flat_0_aaaaaa_40x100.png" />
+    <Content Include="Content\themes\base\images\ui-bg_flat_75_ffffff_40x100.png" />
+    <Content Include="Content\themes\base\images\ui-bg_glass_55_fbf9ee_1x400.png" />
+    <Content Include="Content\themes\base\images\ui-bg_glass_65_ffffff_1x400.png" />
+    <Content Include="Content\themes\base\images\ui-bg_glass_75_dadada_1x400.png" />
+    <Content Include="Content\themes\base\images\ui-bg_glass_75_e6e6e6_1x400.png" />
+    <Content Include="Content\themes\base\images\ui-bg_glass_95_fef1ec_1x400.png" />
+    <Content Include="Content\themes\base\images\ui-bg_highlight-soft_75_cccccc_1x100.png" />
+    <Content Include="Content\themes\base\images\ui-icons_222222_256x240.png" />
+    <Content Include="Content\themes\base\images\ui-icons_2e83ff_256x240.png" />
+    <Content Include="Content\themes\base\images\ui-icons_444444_256x240.png" />
+    <Content Include="Content\themes\base\images\ui-icons_454545_256x240.png" />
+    <Content Include="Content\themes\base\images\ui-icons_555555_256x240.png" />
+    <Content Include="Content\themes\base\images\ui-icons_777620_256x240.png" />
+    <Content Include="Content\themes\base\images\ui-icons_777777_256x240.png" />
+    <Content Include="Content\themes\base\images\ui-icons_888888_256x240.png" />
+    <Content Include="Content\themes\base\images\ui-icons_cc0000_256x240.png" />
+    <Content Include="Content\themes\base\images\ui-icons_cd0a0a_256x240.png" />
+    <Content Include="Content\themes\base\images\ui-icons_ffffff_256x240.png" />
+    <Content Include="Content\themes\base\jquery-ui.css" />
+    <Content Include="Content\themes\base\jquery-ui.min.css" />
+    <Content Include="Content\themes\base\menu.css" />
+    <Content Include="Content\themes\base\progressbar.css" />
+    <Content Include="Content\themes\base\resizable.css" />
+    <Content Include="Content\themes\base\selectable.css" />
+    <Content Include="Content\themes\base\selectmenu.css" />
+    <Content Include="Content\themes\base\slider.css" />
+    <Content Include="Content\themes\base\sortable.css" />
+    <Content Include="Content\themes\base\spinner.css" />
+    <Content Include="Content\themes\base\tabs.css" />
+    <Content Include="Content\themes\base\theme.css" />
+    <Content Include="Content\themes\base\tooltip.css" />
+    <Content Include="ErrorText\AspxVideoGames.txt" />
+    <Content Include="favicon.ico" />
+    <Content Include="Global.asax" />
+    <Content Include="Content\Site.css" />
+    <Content Include="Content\DataTables\css\semanticui.scss" />
+    <Content Include="Content\DataTables\css\mixins.scss" />
+    <Content Include="Content\DataTables\css\common.scss" />
+    <Content Include="Scripts\bootstrap.bundle.js" />
+    <Content Include="Scripts\bootstrap.bundle.min.js" />
+    <Content Include="Scripts\bootstrap.esm.js" />
+    <Content Include="Scripts\bootstrap.esm.min.js" />
+    <Content Include="Scripts\bootstrap.js" />
+    <Content Include="Scripts\bootstrap.min.js" />
+    <Content Include="Scripts\DataTables\autoFill.bootstrap.js" />
+    <Content Include="Scripts\DataTables\autoFill.bootstrap.min.js" />
+    <Content Include="Scripts\DataTables\autoFill.bootstrap4.js" />
+    <Content Include="Scripts\DataTables\autoFill.bootstrap4.min.js" />
+    <Content Include="Scripts\DataTables\autoFill.foundation.js" />
+    <Content Include="Scripts\DataTables\autoFill.foundation.min.js" />
+    <Content Include="Scripts\DataTables\autoFill.jqueryui.js" />
+    <Content Include="Scripts\DataTables\autoFill.jqueryui.min.js" />
+    <Content Include="Scripts\DataTables\autoFill.semanticui.js" />
+    <Content Include="Scripts\DataTables\autoFill.semanticui.min.js" />
+    <Content Include="Scripts\DataTables\buttons.bootstrap.js" />
+    <Content Include="Scripts\DataTables\buttons.bootstrap.min.js" />
+    <Content Include="Scripts\DataTables\buttons.bootstrap4.js" />
+    <Content Include="Scripts\DataTables\buttons.bootstrap4.min.js" />
+    <Content Include="Scripts\DataTables\buttons.colVis.js" />
+    <Content Include="Scripts\DataTables\buttons.colVis.min.js" />
+    <Content Include="Scripts\DataTables\buttons.flash.js" />
+    <Content Include="Scripts\DataTables\buttons.flash.min.js" />
+    <Content Include="Scripts\DataTables\buttons.foundation.js" />
+    <Content Include="Scripts\DataTables\buttons.foundation.min.js" />
+    <Content Include="Scripts\DataTables\buttons.html5.js" />
+    <Content Include="Scripts\DataTables\buttons.html5.min.js" />
+    <Content Include="Scripts\DataTables\buttons.jqueryui.js" />
+    <Content Include="Scripts\DataTables\buttons.jqueryui.min.js" />
+    <Content Include="Scripts\DataTables\buttons.print.js" />
+    <Content Include="Scripts\DataTables\buttons.print.min.js" />
+    <Content Include="Scripts\DataTables\buttons.semanticui.js" />
+    <Content Include="Scripts\DataTables\buttons.semanticui.min.js" />
+    <Content Include="Scripts\DataTables\dataTables.autoFill.js" />
+    <Content Include="Scripts\DataTables\dataTables.autoFill.min.js" />
+    <Content Include="Scripts\DataTables\dataTables.bootstrap.js" />
+    <Content Include="Scripts\DataTables\dataTables.bootstrap.min.js" />
+    <Content Include="Scripts\DataTables\dataTables.bootstrap4.js" />
+    <Content Include="Scripts\DataTables\dataTables.bootstrap4.min.js" />
+    <Content Include="Scripts\DataTables\dataTables.buttons.js" />
+    <Content Include="Scripts\DataTables\dataTables.buttons.min.js" />
+    <Content Include="Scripts\DataTables\dataTables.colReorder.js" />
+    <Content Include="Scripts\DataTables\dataTables.colReorder.min.js" />
+    <Content Include="Scripts\DataTables\dataTables.fixedColumns.js" />
+    <Content Include="Scripts\DataTables\dataTables.fixedColumns.min.js" />
+    <Content Include="Scripts\DataTables\dataTables.fixedHeader.js" />
+    <Content Include="Scripts\DataTables\dataTables.fixedHeader.min.js" />
+    <Content Include="Scripts\DataTables\dataTables.foundation.js" />
+    <Content Include="Scripts\DataTables\dataTables.foundation.min.js" />
+    <Content Include="Scripts\DataTables\dataTables.jqueryui.js" />
+    <Content Include="Scripts\DataTables\dataTables.jqueryui.min.js" />
+    <Content Include="Scripts\DataTables\dataTables.keyTable.js" />
+    <Content Include="Scripts\DataTables\dataTables.keyTable.min.js" />
+    <Content Include="Scripts\DataTables\dataTables.material.js" />
+    <Content Include="Scripts\DataTables\dataTables.material.min.js" />
+    <Content Include="Scripts\DataTables\dataTables.responsive.js" />
+    <Content Include="Scripts\DataTables\dataTables.responsive.min.js" />
+    <Content Include="Scripts\DataTables\dataTables.rowGroup.js" />
+    <Content Include="Scripts\DataTables\dataTables.rowGroup.min.js" />
+    <Content Include="Scripts\DataTables\dataTables.rowReorder.js" />
+    <Content Include="Scripts\DataTables\dataTables.rowReorder.min.js" />
+    <Content Include="Scripts\DataTables\dataTables.scroller.js" />
+    <Content Include="Scripts\DataTables\dataTables.scroller.min.js" />
+    <Content Include="Scripts\DataTables\dataTables.select.js" />
+    <Content Include="Scripts\DataTables\dataTables.select.min.js" />
+    <Content Include="Scripts\DataTables\dataTables.semanticui.js" />
+    <Content Include="Scripts\DataTables\dataTables.semanticui.min.js" />
+    <Content Include="Scripts\DataTables\dataTables.uikit.js" />
+    <Content Include="Scripts\DataTables\dataTables.uikit.min.js" />
+    <Content Include="Scripts\DataTables\jquery.dataTables.js" />
+    <Content Include="Scripts\DataTables\jquery.dataTables.min.js" />
+    <Content Include="Scripts\DataTables\responsive.bootstrap.js" />
+    <Content Include="Scripts\DataTables\responsive.bootstrap.min.js" />
+    <Content Include="Scripts\DataTables\responsive.bootstrap4.js" />
+    <Content Include="Scripts\DataTables\responsive.bootstrap4.min.js" />
+    <Content Include="Scripts\DataTables\responsive.foundation.js" />
+    <Content Include="Scripts\DataTables\responsive.foundation.min.js" />
+    <Content Include="Scripts\DataTables\responsive.jqueryui.js" />
+    <Content Include="Scripts\DataTables\responsive.jqueryui.min.js" />
+    <Content Include="Scripts\DataTables\responsive.semanticui.js" />
+    <Content Include="Scripts\DataTables\responsive.semanticui.min.js" />
+    <Content Include="Content\kendo\2024.4.1112\font-icons\kendo-font-icons.ttf" />
+    <Content Include="Sql\LoadUserInfoCUD.sql" />
+    <Content Include="Sql\LoadUserInfoSelect.sql" />
+    <Content Include="Sql\LoadUserInfoSqlTable.sql" />
+    <Content Include="Sql\LoadUserInfoSqlTable2.sql" />
+    <Content Include="Sql\MvcVideoGamesCUD.sql" />
+    <Content Include="Sql\MvcVideoGamesLogErr.sql" />
+    <Content Include="Sql\MvcVideoGamesSelect.sql" />
+    <Content Include="Sql\MvcVideoGamesSqlDatabase.sql" />
+    <Content Include="Sql\MvcVideoGamesSqlTable.sql" />
+    <Content Include="Sql\MvcVideoGamesSqlViews.sql" />
+    <Content Include="Sql\MvcVideoGamesStoredProceduresLogErr.sql" />
+    <Content Include="Sql\_SqlTemplateCreateUpdateApproveLog.txt" />
+    <Content Include="Xml\GamePlatformXml.xml" />
+    <Content Include="Xml\GamePublisherApproveXml.xml" />
+    <Content Include="Xml\GamePublisherLogXml.xml" />
+    <Content Include="Xml\GamePublisherXml.xml" />
+    <Content Include="Xml\GameXml.xml" />
+    <Content Include="Xml\GenreXml.xml" />
+    <Content Include="Xml\PlatformXml.xml" />
+    <Content Include="Xml\PublisherXml.xml" />
+    <Content Include="Xml\RegionSalesXml.xml" />
+    <Content Include="Xml\RegionXml.xml" />
+    <Content Include="Xml\UserInfoAccessLevelXml.xml" />
+    <Content Include="Xml\UserInfoCompanyXml.xml" />
+    <Content Include="Xml\UserInfoCountriesXml.xml" />
+    <Content Include="Xml\UserInfoStatusXml.xml" />
+    <Content Include="Xml\UserInfoUserInfoAccessLevelXrefXml.xml" />
+    <Content Include="Xml\UserInfoUserInfoCompanyXrefXml.xml" />
+    <Content Include="Xml\UserInfoXml.xml" />
+    <Content Include="_DropDownListRegionTemplate.txt" />
+    <Content Include="_MvcVideoGamesMvcWeb.txt" />
+    <Content Include="_SmtpClientEmail.txt" />
+    <Content Include="_SqlXmlTipsAndTricky.txt" />
+    <Content Include="_ToolsNuGet.txt" />
+    <Content Include="Content\fonts\bootstrap-icons.woff" />
+    <Content Include="Content\fonts\bootstrap-icons.woff2" />
+    <Content Include="Areas\Admin\Views\GamePlatform\Create.cshtml" />
+    <Content Include="Areas\Admin\Views\GamePlatform\Details.cshtml" />
+    <Content Include="Areas\Admin\Views\GamePlatform\Edit.cshtml" />
+    <Content Include="Areas\Admin\Views\GamePlatform\Index.cshtml" />
+    <Content Include="Areas\Admin\Views\GamePublisherApprove\Create.cshtml" />
+    <Content Include="Areas\Admin\Views\GamePublisherApprove\Details.cshtml" />
+    <Content Include="Areas\Admin\Views\GamePublisherApprove\Edit.cshtml" />
+    <Content Include="Areas\Admin\Views\GamePublisherApprove\Index.cshtml" />
+    <Content Include="Areas\Admin\Views\GamePublisherLog\Create.cshtml" />
+    <Content Include="Areas\Admin\Views\GamePublisherLog\Details.cshtml" />
+    <Content Include="Areas\Admin\Views\GamePublisherLog\Edit.cshtml" />
+    <Content Include="Areas\Admin\Views\GamePublisherLog\Index.cshtml" />
+    <Content Include="Areas\Admin\Views\GamePublisher\Create.cshtml" />
+    <Content Include="Areas\Admin\Views\GamePublisher\Details.cshtml" />
+    <Content Include="Areas\Admin\Views\GamePublisher\Edit.cshtml" />
+    <Content Include="Areas\Admin\Views\GamePublisher\Index.cshtml" />
+    <Content Include="Areas\Admin\Views\Game\Create.cshtml" />
+    <Content Include="Areas\Admin\Views\Game\Details.cshtml" />
+    <Content Include="Areas\Admin\Views\Game\Edit.cshtml" />
+    <Content Include="Areas\Admin\Views\Game\Index.cshtml" />
+    <Content Include="Areas\Admin\Views\Genre\Create.cshtml" />
+    <Content Include="Areas\Admin\Views\Genre\Details.cshtml" />
+    <Content Include="Areas\Admin\Views\Genre\Edit.cshtml" />
+    <Content Include="Areas\Admin\Views\Genre\Index.cshtml" />
+    <Content Include="Areas\Admin\Views\HomeInfo\Index.cshtml" />
+    <Content Include="Areas\Admin\Views\LoadUserInfo\Create.cshtml" />
+    <Content Include="Areas\Admin\Views\LoadUserInfo\Details.cshtml" />
+    <Content Include="Areas\Admin\Views\LoadUserInfo\Edit.cshtml" />
+    <Content Include="Areas\Admin\Views\LoadUserInfo\Index.cshtml" />
+    <Content Include="Areas\Admin\Views\Platform\Create.cshtml" />
+    <Content Include="Areas\Admin\Views\Platform\Details.cshtml" />
+    <Content Include="Areas\Admin\Views\Platform\Edit.cshtml" />
+    <Content Include="Areas\Admin\Views\Platform\Index.cshtml" />
+    <Content Include="Areas\Admin\Views\Publisher\Create.cshtml" />
+    <Content Include="Areas\Admin\Views\Publisher\Details.cshtml" />
+    <Content Include="Areas\Admin\Views\Publisher\Edit.cshtml" />
+    <Content Include="Areas\Admin\Views\Publisher\Index.cshtml" />
+    <Content Include="Areas\Admin\Views\RegionSales\Create.cshtml" />
+    <Content Include="Areas\Admin\Views\RegionSales\Details.cshtml" />
+    <Content Include="Areas\Admin\Views\RegionSales\Edit.cshtml" />
+    <Content Include="Areas\Admin\Views\RegionSales\Index.cshtml" />
+    <Content Include="Areas\Admin\Views\Region\Create.cshtml" />
+    <Content Include="Areas\Admin\Views\Region\Details.cshtml" />
+    <Content Include="Areas\Admin\Views\Region\Edit.cshtml" />
+    <Content Include="Areas\Admin\Views\Region\Index.cshtml" />
+    <Content Include="Areas\Admin\Views\Shared\_Layout.cshtml" />
+    <Content Include="Areas\Admin\Views\TelerikMvc2GamePlatform\Create.cshtml" />
+    <Content Include="Areas\Admin\Views\TelerikMvc2GamePlatform\Details.cshtml" />
+    <Content Include="Areas\Admin\Views\TelerikMvc2GamePlatform\Edit.cshtml" />
+    <Content Include="Areas\Admin\Views\TelerikMvc2GamePlatform\Index.cshtml" />
+    <Content Include="Areas\Admin\Views\TelerikMvc2GamePublisherApprove\Create.cshtml" />
+    <Content Include="Areas\Admin\Views\TelerikMvc2GamePublisherApprove\Details.cshtml" />
+    <Content Include="Areas\Admin\Views\TelerikMvc2GamePublisherApprove\Edit.cshtml" />
+    <Content Include="Areas\Admin\Views\TelerikMvc2GamePublisherApprove\Index.cshtml" />
+    <Content Include="Areas\Admin\Views\TelerikMvc2GamePublisherLog\Create.cshtml" />
+    <Content Include="Areas\Admin\Views\TelerikMvc2GamePublisherLog\Details.cshtml" />
+    <Content Include="Areas\Admin\Views\TelerikMvc2GamePublisherLog\Edit.cshtml" />
+    <Content Include="Areas\Admin\Views\TelerikMvc2GamePublisherLog\Index.cshtml" />
+    <Content Include="Areas\Admin\Views\TelerikMvc2GamePublisher\Create.cshtml" />
+    <Content Include="Areas\Admin\Views\TelerikMvc2GamePublisher\Details.cshtml" />
+    <Content Include="Areas\Admin\Views\TelerikMvc2GamePublisher\Edit.cshtml" />
+    <Content Include="Areas\Admin\Views\TelerikMvc2GamePublisher\Index.cshtml" />
+    <Content Include="Areas\Admin\Views\TelerikMvc2Game\Create.cshtml" />
+    <Content Include="Areas\Admin\Views\TelerikMvc2Game\Details.cshtml" />
+    <Content Include="Areas\Admin\Views\TelerikMvc2Game\Edit.cshtml" />
+    <Content Include="Areas\Admin\Views\TelerikMvc2Game\Index.cshtml" />
+    <Content Include="Areas\Admin\Views\TelerikMvc2Genre\Create.cshtml" />
+    <Content Include="Areas\Admin\Views\TelerikMvc2Genre\Details.cshtml" />
+    <Content Include="Areas\Admin\Views\TelerikMvc2Genre\Edit.cshtml" />
+    <Content Include="Areas\Admin\Views\TelerikMvc2Genre\Index.cshtml" />
+    <Content Include="Areas\Admin\Views\TelerikMvc2Platform\Create.cshtml" />
+    <Content Include="Areas\Admin\Views\TelerikMvc2Platform\Details.cshtml" />
+    <Content Include="Areas\Admin\Views\TelerikMvc2Platform\Edit.cshtml" />
+    <Content Include="Areas\Admin\Views\TelerikMvc2Platform\Index.cshtml" />
+    <Content Include="Areas\Admin\Views\TelerikMvc2Publisher\Create.cshtml" />
+    <Content Include="Areas\Admin\Views\TelerikMvc2Publisher\Details.cshtml" />
+    <Content Include="Areas\Admin\Views\TelerikMvc2Publisher\Edit.cshtml" />
+    <Content Include="Areas\Admin\Views\TelerikMvc2Publisher\Index.cshtml" />
+    <Content Include="Areas\Admin\Views\TelerikMvc2RegionSales\Create.cshtml" />
+    <Content Include="Areas\Admin\Views\TelerikMvc2RegionSales\Details.cshtml" />
+    <Content Include="Areas\Admin\Views\TelerikMvc2RegionSales\Edit.cshtml" />
+    <Content Include="Areas\Admin\Views\TelerikMvc2RegionSales\Index.cshtml" />
+    <Content Include="Areas\Admin\Views\TelerikMvc2Region\Create.cshtml" />
+    <Content Include="Areas\Admin\Views\TelerikMvc2Region\Details.cshtml" />
+    <Content Include="Areas\Admin\Views\TelerikMvc2Region\Edit.cshtml" />
+    <Content Include="Areas\Admin\Views\TelerikMvc2Region\Index.cshtml" />
+    <Content Include="Areas\Admin\Views\TelerikMvc2UserInfoAccessLevel\Create.cshtml" />
+    <Content Include="Areas\Admin\Views\TelerikMvc2UserInfoAccessLevel\Details.cshtml" />
+    <Content Include="Areas\Admin\Views\TelerikMvc2UserInfoAccessLevel\Edit.cshtml" />
+    <Content Include="Areas\Admin\Views\TelerikMvc2UserInfoAccessLevel\Index.cshtml" />
+    <Content Include="Areas\Admin\Views\TelerikMvc2UserInfoCompany\Create.cshtml" />
+    <Content Include="Areas\Admin\Views\TelerikMvc2UserInfoCompany\Details.cshtml" />
+    <Content Include="Areas\Admin\Views\TelerikMvc2UserInfoCompany\Edit.cshtml" />
+    <Content Include="Areas\Admin\Views\TelerikMvc2UserInfoCompany\Index.cshtml" />
+    <Content Include="Areas\Admin\Views\TelerikMvc2UserInfoCountries\Create.cshtml" />
+    <Content Include="Areas\Admin\Views\TelerikMvc2UserInfoCountries\Details.cshtml" />
+    <Content Include="Areas\Admin\Views\TelerikMvc2UserInfoCountries\Edit.cshtml" />
+    <Content Include="Areas\Admin\Views\TelerikMvc2UserInfoCountries\Index.cshtml" />
+    <Content Include="Areas\Admin\Views\TelerikMvc2UserInfoStatus\Create.cshtml" />
+    <Content Include="Areas\Admin\Views\TelerikMvc2UserInfoStatus\Details.cshtml" />
+    <Content Include="Areas\Admin\Views\TelerikMvc2UserInfoStatus\Edit.cshtml" />
+    <Content Include="Areas\Admin\Views\TelerikMvc2UserInfoStatus\Index.cshtml" />
+    <Content Include="Areas\Admin\Views\TelerikMvc2UserInfoUserInfoAccessLevelXref\Create.cshtml" />
+    <Content Include="Areas\Admin\Views\TelerikMvc2UserInfoUserInfoAccessLevelXref\Details.cshtml" />
+    <Content Include="Areas\Admin\Views\TelerikMvc2UserInfoUserInfoAccessLevelXref\Edit.cshtml" />
+    <Content Include="Areas\Admin\Views\TelerikMvc2UserInfoUserInfoAccessLevelXref\Index.cshtml" />
+    <Content Include="Areas\Admin\Views\TelerikMvc2UserInfoUserInfoCompanyXref\Create.cshtml" />
+    <Content Include="Areas\Admin\Views\TelerikMvc2UserInfoUserInfoCompanyXref\Details.cshtml" />
+    <Content Include="Areas\Admin\Views\TelerikMvc2UserInfoUserInfoCompanyXref\Edit.cshtml" />
+    <Content Include="Areas\Admin\Views\TelerikMvc2UserInfoUserInfoCompanyXref\Index.cshtml" />
+    <Content Include="Areas\Admin\Views\TelerikMvc2UserInfo\Create.cshtml" />
+    <Content Include="Areas\Admin\Views\TelerikMvc2UserInfo\Details.cshtml" />
+    <Content Include="Areas\Admin\Views\TelerikMvc2UserInfo\Edit.cshtml" />
+    <Content Include="Areas\Admin\Views\TelerikMvc2UserInfo\Index.cshtml" />
+    <Content Include="Areas\Admin\Views\TelerikMvc2ViewGamePublisher\Create.cshtml" />
+    <Content Include="Areas\Admin\Views\TelerikMvc2ViewGamePublisher\Details.cshtml" />
+    <Content Include="Areas\Admin\Views\TelerikMvc2ViewGamePublisher\Edit.cshtml" />
+    <Content Include="Areas\Admin\Views\TelerikMvc2ViewGamePublisher\Index.cshtml" />
+    <Content Include="Areas\Admin\Views\TelerikMvc2ViewGamePublisher\UserInfoStatusACRR.cshtml" />
+    <Content Include="Areas\Admin\Views\TelerikMvcGamePlatform\Index.cshtml" />
+    <Content Include="Areas\Admin\Views\TelerikMvcGamePublisherApprove\Index.cshtml" />
+    <Content Include="Areas\Admin\Views\TelerikMvcGamePublisherLog\Index.cshtml" />
+    <Content Include="Areas\Admin\Views\TelerikMvcGamePublisher\Index.cshtml" />
+    <Content Include="Areas\Admin\Views\TelerikMvcGame\Index.cshtml" />
+    <Content Include="Areas\Admin\Views\TelerikMvcGenre\Index.cshtml" />
+    <Content Include="Areas\Admin\Views\TelerikMvcPlatform\Index.cshtml" />
+    <Content Include="Areas\Admin\Views\TelerikMvcPublisher\Index.cshtml" />
+    <Content Include="Areas\Admin\Views\TelerikMvcRegionSales\Index.cshtml" />
+    <Content Include="Areas\Admin\Views\TelerikMvcRegion\Index.cshtml" />
+    <Content Include="Areas\Admin\Views\TelerikMvcUserInfoAccessLevel\Index.cshtml" />
+    <Content Include="Areas\Admin\Views\TelerikMvcUserInfoCompany\Index.cshtml" />
+    <Content Include="Areas\Admin\Views\TelerikMvcUserInfoCountries\Index.cshtml" />
+    <Content Include="Areas\Admin\Views\TelerikMvcUserInfoStatus\Index.cshtml" />
+    <Content Include="Areas\Admin\Views\TelerikMvcUserInfoUserInfoAccessLevelXref\Index.cshtml" />
+    <Content Include="Areas\Admin\Views\TelerikMvcUserInfoUserInfoCompanyXref\Index.cshtml" />
+    <Content Include="Areas\Admin\Views\TelerikMvcUserInfo\Index.cshtml" />
+    <Content Include="Areas\Admin\Views\UserInfoAccessLevel\Create.cshtml" />
+    <Content Include="Areas\Admin\Views\UserInfoAccessLevel\Details.cshtml" />
+    <Content Include="Areas\Admin\Views\UserInfoAccessLevel\Edit.cshtml" />
+    <Content Include="Areas\Admin\Views\UserInfoAccessLevel\Index.cshtml" />
+    <Content Include="Areas\Admin\Views\UserInfoCompany\Create.cshtml" />
+    <Content Include="Areas\Admin\Views\UserInfoCompany\Details.cshtml" />
+    <Content Include="Areas\Admin\Views\UserInfoCompany\Edit.cshtml" />
+    <Content Include="Areas\Admin\Views\UserInfoCompany\Index.cshtml" />
+    <Content Include="Areas\Admin\Views\UserInfoCountries\Create.cshtml" />
+    <Content Include="Areas\Admin\Views\UserInfoCountries\Details.cshtml" />
+    <Content Include="Areas\Admin\Views\UserInfoCountries\Edit.cshtml" />
+    <Content Include="Areas\Admin\Views\UserInfoCountries\Index.cshtml" />
+    <Content Include="Areas\Admin\Views\UserInfoStatus\Create.cshtml" />
+    <Content Include="Areas\Admin\Views\UserInfoStatus\Details.cshtml" />
+    <Content Include="Areas\Admin\Views\UserInfoStatus\Edit.cshtml" />
+    <Content Include="Areas\Admin\Views\UserInfoStatus\Index.cshtml" />
+    <Content Include="Areas\Admin\Views\UserInfoUserInfoAccessLevelXref\Create.cshtml" />
+    <Content Include="Areas\Admin\Views\UserInfoUserInfoAccessLevelXref\Details.cshtml" />
+    <Content Include="Areas\Admin\Views\UserInfoUserInfoAccessLevelXref\Edit.cshtml" />
+    <Content Include="Areas\Admin\Views\UserInfoUserInfoAccessLevelXref\Index.cshtml" />
+    <Content Include="Areas\Admin\Views\UserInfoUserInfoCompanyXref\Create.cshtml" />
+    <Content Include="Areas\Admin\Views\UserInfoUserInfoCompanyXref\Details.cshtml" />
+    <Content Include="Areas\Admin\Views\UserInfoUserInfoCompanyXref\Edit.cshtml" />
+    <Content Include="Areas\Admin\Views\UserInfoUserInfoCompanyXref\Index.cshtml" />
+    <Content Include="Areas\Admin\Views\UserInfo\Create.cshtml" />
+    <Content Include="Areas\Admin\Views\UserInfo\Details.cshtml" />
+    <Content Include="Areas\Admin\Views\UserInfo\Edit.cshtml" />
+    <Content Include="Areas\Admin\Views\UserInfo\Index.cshtml" />
+    <Content Include="Areas\Admin\Views\ViewGamePublisher\Create.cshtml" />
+    <Content Include="Areas\Admin\Views\ViewGamePublisher\Details.cshtml" />
+    <Content Include="Areas\Admin\Views\ViewGamePublisher\Edit.cshtml" />
+    <Content Include="Areas\Admin\Views\ViewGamePublisher\Index.cshtml" />
+    <Content Include="Areas\Admin\Views\ViewGamePublisher\UserInfoStatusACRR.cshtml" />
+    <Content Include="Areas\Admin\Views\Web.config" />
+    <Content Include="Areas\Admin\Views\_ViewStart.cshtml" />
+    <Content Include="Scripts\bootstrap.min.js.map" />
+    <Content Include="Scripts\bootstrap.js.map" />
+    <Content Include="Scripts\bootstrap.esm.min.js.map" />
+    <Content Include="Scripts\bootstrap.esm.js.map" />
+    <Content Include="Scripts\bootstrap.bundle.min.js.map" />
+    <Content Include="Scripts\bootstrap.bundle.js.map" />
+    <Content Include="Content\bootstrap.rtl.min.css.map" />
+    <Content Include="Content\bootstrap.rtl.css.map" />
+    <Content Include="Content\bootstrap.min.css.map" />
+    <Content Include="Content\bootstrap.css.map" />
+    <Content Include="Content\bootstrap-utilities.rtl.min.css.map" />
+    <Content Include="Content\bootstrap-utilities.rtl.css.map" />
+    <Content Include="Content\bootstrap-utilities.min.css.map" />
+    <Content Include="Content\bootstrap-utilities.css.map" />
+    <Content Include="Content\bootstrap-reboot.rtl.min.css.map" />
+    <Content Include="Content\bootstrap-reboot.rtl.css.map" />
+    <Content Include="Content\bootstrap-reboot.min.css.map" />
+    <Content Include="Content\bootstrap-reboot.css.map" />
+    <Content Include="Content\bootstrap-grid.rtl.min.css.map" />
+    <Content Include="Content\bootstrap-grid.rtl.css.map" />
+    <Content Include="Content\bootstrap-grid.min.css.map" />
+    <Content Include="Content\bootstrap-grid.css.map" />
+    <None Include="Scripts\jquery-3.7.1.intellisense.js" />
+    <Content Include="Scripts\jquery-3.7.1.js" />
+    <Content Include="Scripts\jquery-3.7.1.min.js" />
+    <Content Include="Scripts\jquery-3.7.1.slim.js" />
+    <Content Include="Scripts\jquery-3.7.1.slim.min.js" />
+    <Content Include="Scripts\jquery-ui-1-14.1.js" />
+    <Content Include="Scripts\jquery-ui-1.14.1.js" />
+    <Content Include="Scripts\jquery-ui-1.14.1.min.js" />
+    <None Include="Scripts\jquery.validate-vsdoc.js" />
+    <Content Include="Scripts\jquery.validate.js" />
+    <Content Include="Scripts\jquery.validate.min.js" />
+    <Content Include="Scripts\jquery.validate.unobtrusive.js" />
+    <Content Include="Scripts\jquery.validate.unobtrusive.min.js" />
+    <Content Include="Scripts\kendo\2024.4.1112\kendo.actionsheet.min.js" />
+    <Content Include="Scripts\kendo\2024.4.1112\kendo.aiprompt.min.js" />
+    <Content Include="Scripts\kendo\2024.4.1112\kendo.aiprompt.views.min.js" />
+    <None Include="Scripts\kendo\2024.4.1112\kendo.all-vsdoc.js" />
+    <None Include="Scripts\kendo\2024.4.1112\kendo.all.min.intellisense.js" />
+    <Content Include="Scripts\kendo\2024.4.1112\kendo.all.min.js" />
+    <Content Include="Scripts\kendo\2024.4.1112\kendo.appbar.min.js" />
+    <Content Include="Scripts\kendo\2024.4.1112\kendo.aspnetmvc.min.js" />
+    <Content Include="Scripts\kendo\2024.4.1112\kendo.autocomplete.min.js" />
+    <Content Include="Scripts\kendo\2024.4.1112\kendo.avatar.min.js" />
+    <Content Include="Scripts\kendo\2024.4.1112\kendo.badge.min.js" />
+    <Content Include="Scripts\kendo\2024.4.1112\kendo.binder.min.js" />
+    <Content Include="Scripts\kendo\2024.4.1112\kendo.bottomnavigation.min.js" />
+    <Content Include="Scripts\kendo\2024.4.1112\kendo.breadcrumb.min.js" />
+    <Content Include="Scripts\kendo\2024.4.1112\kendo.button.menu.min.js" />
+    <Content Include="Scripts\kendo\2024.4.1112\kendo.button.min.js" />
+    <Content Include="Scripts\kendo\2024.4.1112\kendo.buttongroup.min.js" />
+    <Content Include="Scripts\kendo\2024.4.1112\kendo.calendar.min.js" />
+    <Content Include="Scripts\kendo\2024.4.1112\kendo.captcha.min.js" />
+    <Content Include="Scripts\kendo\2024.4.1112\kendo.charts.cmn.chunk.min.js" />
+    <Content Include="Scripts\kendo\2024.4.1112\kendo.chat.min.js" />
+    <Content Include="Scripts\kendo\2024.4.1112\kendo.checkbox.min.js" />
+    <Content Include="Scripts\kendo\2024.4.1112\kendo.checkboxgroup.min.js" />
+    <Content Include="Scripts\kendo\2024.4.1112\kendo.chip.min.js" />
+    <Content Include="Scripts\kendo\2024.4.1112\kendo.chiplist.min.js" />
+    <Content Include="Scripts\kendo\2024.4.1112\kendo.circularprogressbar.min.js" />
+    <Content Include="Scripts\kendo\2024.4.1112\kendo.color.min.js" />
+    <Content Include="Scripts\kendo\2024.4.1112\kendo.colorpicker.min.js" />
+    <Content Include="Scripts\kendo\2024.4.1112\kendo.columnmenu.min.js" />
+    <Content Include="Scripts\kendo\2024.4.1112\kendo.columnsorter.min.js" />
+    <Content Include="Scripts\kendo\2024.4.1112\kendo.combobox.min.js" />
+    <Content Include="Scripts\kendo\2024.4.1112\kendo.common.cmn.chunk.min.js" />
+    <Content Include="Scripts\kendo\2024.4.1112\kendo.core.min.js" />
+    <Content Include="Scripts\kendo\2024.4.1112\kendo.data-query.cmn.chunk.min.js" />
+    <Content Include="Scripts\kendo\2024.4.1112\kendo.data.min.js" />
+    <Content Include="Scripts\kendo\2024.4.1112\kendo.data.odata.min.js" />
+    <Content Include="Scripts\kendo\2024.4.1112\kendo.data.signalr.min.js" />
+    <Content Include="Scripts\kendo\2024.4.1112\kendo.data.xml.min.js" />
+    <None Include="Scripts\kendo\2024.4.1112\kendo.dataviz-vsdoc.js" />
+    <Content Include="Scripts\kendo\2024.4.1112\kendo.dataviz.barcode.min.js" />
+    <Content Include="Scripts\kendo\2024.4.1112\kendo.dataviz.chart.min.js" />
+    <Content Include="Scripts\kendo\2024.4.1112\kendo.dataviz.core.min.js" />
+    <Content Include="Scripts\kendo\2024.4.1112\kendo.dataviz.diagram.min.js" />
+    <Content Include="Scripts\kendo\2024.4.1112\kendo.dataviz.gauge.min.js" />
+    <Content Include="Scripts\kendo\2024.4.1112\kendo.dataviz.map.min.js" />
+    <None Include="Scripts\kendo\2024.4.1112\kendo.dataviz.min.intellisense.js" />
+    <Content Include="Scripts\kendo\2024.4.1112\kendo.dataviz.min.js" />
+    <Content Include="Scripts\kendo\2024.4.1112\kendo.dataviz.mobile.min.js" />
+    <Content Include="Scripts\kendo\2024.4.1112\kendo.dataviz.qrcode.min.js" />
+    <Content Include="Scripts\kendo\2024.4.1112\kendo.dataviz.sankey.min.js" />
+    <Content Include="Scripts\kendo\2024.4.1112\kendo.dataviz.sparkline.min.js" />
+    <Content Include="Scripts\kendo\2024.4.1112\kendo.dataviz.stock.min.js" />
+    <Content Include="Scripts\kendo\2024.4.1112\kendo.dataviz.themes.min.js" />
+    <Content Include="Scripts\kendo\2024.4.1112\kendo.dataviz.treemap.min.js" />
+    <Content Include="Scripts\kendo\2024.4.1112\kendo.date-math.cmn.chunk.min.js" />
+    <Content Include="Scripts\kendo\2024.4.1112\kendo.dateinput.min.js" />
+    <Content Include="Scripts\kendo\2024.4.1112\kendo.dateinputs-common.cmn.chunk.min.js" />
+    <Content Include="Scripts\kendo\2024.4.1112\kendo.datepicker.min.js" />
+    <Content Include="Scripts\kendo\2024.4.1112\kendo.daterangepicker.min.js" />
+    <Content Include="Scripts\kendo\2024.4.1112\kendo.datetimepicker.min.js" />
+    <Content Include="Scripts\kendo\2024.4.1112\kendo.dialog.min.js" />
+    <Content Include="Scripts\kendo\2024.4.1112\kendo.dockmanager.min.js" />
+    <Content Include="Scripts\kendo\2024.4.1112\kendo.dom.min.js" />
+    <Content Include="Scripts\kendo\2024.4.1112\kendo.draganddrop.min.js" />
+    <Content Include="Scripts\kendo\2024.4.1112\kendo.draggable.cmn.chunk.min.js" />
+    <Content Include="Scripts\kendo\2024.4.1112\kendo.drawer.min.js" />
+    <Content Include="Scripts\kendo\2024.4.1112\kendo.drawing.cmn.chunk.min.js" />
+    <Content Include="Scripts\kendo\2024.4.1112\kendo.drawing.min.js" />
+    <Content Include="Scripts\kendo\2024.4.1112\kendo.dropdownbutton.min.js" />
+    <Content Include="Scripts\kendo\2024.4.1112\kendo.dropdownlist.min.js" />
+    <Content Include="Scripts\kendo\2024.4.1112\kendo.dropdowns-loader.chunk.min.js" />
+    <Content Include="Scripts\kendo\2024.4.1112\kendo.dropdowntree.min.js" />
+    <Content Include="Scripts\kendo\2024.4.1112\kendo.editable.min.js" />
+    <Content Include="Scripts\kendo\2024.4.1112\kendo.editor.min.js" />
+    <Content Include="Scripts\kendo\2024.4.1112\kendo.excel.min.js" />
+    <Content Include="Scripts\kendo\2024.4.1112\kendo.expansionpanel.min.js" />
+    <Content Include="Scripts\kendo\2024.4.1112\kendo.file-saver.cmn.chunk.min.js" />
+    <Content Include="Scripts\kendo\2024.4.1112\kendo.filebrowser.min.js" />
+    <Content Include="Scripts\kendo\2024.4.1112\kendo.filemanager.min.js" />
+    <Content Include="Scripts\kendo\2024.4.1112\kendo.filter.min.js" />
+    <Content Include="Scripts\kendo\2024.4.1112\kendo.filtercell.min.js" />
+    <Content Include="Scripts\kendo\2024.4.1112\kendo.filtermenu.min.js" />
+    <Content Include="Scripts\kendo\2024.4.1112\kendo.floatingactionbutton.min.js" />
+    <Content Include="Scripts\kendo\2024.4.1112\kendo.floatinglabel.min.js" />
+    <Content Include="Scripts\kendo\2024.4.1112\kendo.form.min.js" />
+    <Content Include="Scripts\kendo\2024.4.1112\kendo.fx.min.js" />
+    <Content Include="Scripts\kendo\2024.4.1112\kendo.gantt.data.min.js" />
+    <Content Include="Scripts\kendo\2024.4.1112\kendo.gantt.editors.min.js" />
+    <Content Include="Scripts\kendo\2024.4.1112\kendo.gantt.list.min.js" />
+    <Content Include="Scripts\kendo\2024.4.1112\kendo.gantt.min.js" />
+    <Content Include="Scripts\kendo\2024.4.1112\kendo.gantt.timeline.min.js" />
+    <Content Include="Scripts\kendo\2024.4.1112\kendo.grid.min.js" />
+    <Content Include="Scripts\kendo\2024.4.1112\kendo.groupable.min.js" />
+    <Content Include="Scripts\kendo\2024.4.1112\kendo.html.base.min.js" />
+    <Content Include="Scripts\kendo\2024.4.1112\kendo.html.button.min.js" />
+    <Content Include="Scripts\kendo\2024.4.1112\kendo.html.chip.min.js" />
+    <Content Include="Scripts\kendo\2024.4.1112\kendo.html.chiplist.min.js" />
+    <Content Include="Scripts\kendo\2024.4.1112\kendo.html.icon.min.js" />
+    <Content Include="Scripts\kendo\2024.4.1112\kendo.html.input.min.js" />
+    <Content Include="Scripts\kendo\2024.4.1112\kendo.html.loadercontainer.min.js" />
+    <Content Include="Scripts\kendo\2024.4.1112\kendo.icons.min.js" />
+    <Content Include="Scripts\kendo\2024.4.1112\kendo.imagebrowser.min.js" />
+    <Content Include="Scripts\kendo\2024.4.1112\kendo.imageeditor.min.js" />
+    <Content Include="Scripts\kendo\2024.4.1112\kendo.inputgroupbase.min.js" />
+    <Content Include="Scripts\kendo\2024.4.1112\kendo.jszip-esm.cmn.chunk.min.js" />
+    <Content Include="Scripts\kendo\2024.4.1112\kendo.label.min.js" />
+    <Content Include="Scripts\kendo\2024.4.1112\kendo.list.min.js" />
+    <Content Include="Scripts\kendo\2024.4.1112\kendo.listbox.min.js" />
+    <Content Include="Scripts\kendo\2024.4.1112\kendo.listview.min.js" />
+    <Content Include="Scripts\kendo\2024.4.1112\kendo.loader.min.js" />
+    <Content Include="Scripts\kendo\2024.4.1112\kendo.loaderContainer.chunk.min.js" />
+    <Content Include="Scripts\kendo\2024.4.1112\kendo.maskedtextbox.min.js" />
+    <Content Include="Scripts\kendo\2024.4.1112\kendo.mediaplayer.min.js" />
+    <Content Include="Scripts\kendo\2024.4.1112\kendo.menu.min.js" />
+    <Content Include="Scripts\kendo\2024.4.1112\kendo.mobile.min.js" />
+    <Content Include="Scripts\kendo\2024.4.1112\kendo.mobile.scroller.min.js" />
+    <Content Include="Scripts\kendo\2024.4.1112\kendo.multicolumncombobox.min.js" />
+    <Content Include="Scripts\kendo\2024.4.1112\kendo.multiselect.min.js" />
+    <Content Include="Scripts\kendo\2024.4.1112\kendo.multiviewcalendar.min.js" />
+    <Content Include="Scripts\kendo\2024.4.1112\kendo.notification.min.js" />
+    <Content Include="Scripts\kendo\2024.4.1112\kendo.numerictextbox.min.js" />
+    <Content Include="Scripts\kendo\2024.4.1112\kendo.ooxml.cmn.chunk.min.js" />
+    <Content Include="Scripts\kendo\2024.4.1112\kendo.ooxml.min.js" />
+    <Content Include="Scripts\kendo\2024.4.1112\kendo.orgchart.min.js" />
+    <Content Include="Scripts\kendo\2024.4.1112\kendo.pager.min.js" />
+    <Content Include="Scripts\kendo\2024.4.1112\kendo.pako-esm.cmn.chunk.min.js" />
+    <Content Include="Scripts\kendo\2024.4.1112\kendo.pane.min.js" />
+    <Content Include="Scripts\kendo\2024.4.1112\kendo.panelbar.min.js" />
+    <Content Include="Scripts\kendo\2024.4.1112\kendo.pdf.min.js" />
+    <Content Include="Scripts\kendo\2024.4.1112\kendo.pdfjs.loader.min.js" />
+    <Content Include="Scripts\kendo\2024.4.1112\kendo.pdfviewer-common.cmn.chunk.min.js" />
+    <Content Include="Scripts\kendo\2024.4.1112\kendo.pdfviewer.min.js" />
+    <Content Include="Scripts\kendo\2024.4.1112\kendo.pivot.configurator.min.js" />
+    <Content Include="Scripts\kendo\2024.4.1112\kendo.pivot.fieldmenu.min.js" />
+    <Content Include="Scripts\kendo\2024.4.1112\kendo.pivotgrid-common.cmn.chunk.min.js" />
+    <Content Include="Scripts\kendo\2024.4.1112\kendo.pivotgrid.min.js" />
+    <Content Include="Scripts\kendo\2024.4.1112\kendo.polyfill.min.js" />
+    <Content Include="Scripts\kendo\2024.4.1112\kendo.popover.min.js" />
+    <Content Include="Scripts\kendo\2024.4.1112\kendo.popup.min.js" />
+    <Content Include="Scripts\kendo\2024.4.1112\kendo.prefix-suffix-containers.chunk.min.js" />
+    <Content Include="Scripts\kendo\2024.4.1112\kendo.progressbar.min.js" />
+    <Content Include="Scripts\kendo\2024.4.1112\kendo.propertygrid.min.js" />
+    <Content Include="Scripts\kendo\2024.4.1112\kendo.radiobutton.min.js" />
+    <Content Include="Scripts\kendo\2024.4.1112\kendo.radiogroup.min.js" />
+    <Content Include="Scripts\kendo\2024.4.1112\kendo.rating.min.js" />
+    <Content Include="Scripts\kendo\2024.4.1112\kendo.reorderable.min.js" />
+    <Content Include="Scripts\kendo\2024.4.1112\kendo.resizable.min.js" />
+    <Content Include="Scripts\kendo\2024.4.1112\kendo.responsivepanel.min.js" />
+    <Content Include="Scripts\kendo\2024.4.1112\kendo.ripple.cmn.chunk.min.js" />
+    <Content Include="Scripts\kendo\2024.4.1112\kendo.ripple.min.js" />
+    <Content Include="Scripts\kendo\2024.4.1112\kendo.router.min.js" />
+    <Content Include="Scripts\kendo\2024.4.1112\kendo.scheduler.agendaview.min.js" />
+    <Content Include="Scripts\kendo\2024.4.1112\kendo.scheduler.dayview.min.js" />
+    <Content Include="Scripts\kendo\2024.4.1112\kendo.scheduler.min.js" />
+    <Content Include="Scripts\kendo\2024.4.1112\kendo.scheduler.monthview.min.js" />
+    <Content Include="Scripts\kendo\2024.4.1112\kendo.scheduler.recurrence.min.js" />
+    <Content Include="Scripts\kendo\2024.4.1112\kendo.scheduler.timelineview.min.js" />
+    <Content Include="Scripts\kendo\2024.4.1112\kendo.scheduler.view.min.js" />
+    <Content Include="Scripts\kendo\2024.4.1112\kendo.scheduler.yearview.min.js" />
+    <Content Include="Scripts\kendo\2024.4.1112\kendo.scrollview.min.js" />
+    <Content Include="Scripts\kendo\2024.4.1112\kendo.selectable.min.js" />
+    <Content Include="Scripts\kendo\2024.4.1112\kendo.signature.min.js" />
+    <Content Include="Scripts\kendo\2024.4.1112\kendo.skeletoncontainer.min.js" />
+    <Content Include="Scripts\kendo\2024.4.1112\kendo.slider.min.js" />
+    <Content Include="Scripts\kendo\2024.4.1112\kendo.sortable.min.js" />
+    <Content Include="Scripts\kendo\2024.4.1112\kendo.splitbutton.min.js" />
+    <Content Include="Scripts\kendo\2024.4.1112\kendo.splitter.min.js" />
+    <Content Include="Scripts\kendo\2024.4.1112\kendo.spreadsheet-common.cmn.chunk.min.js" />
+    <Content Include="Scripts\kendo\2024.4.1112\kendo.spreadsheet.common.min.js" />
+    <Content Include="Scripts\kendo\2024.4.1112\kendo.spreadsheet.min.js" />
+    <Content Include="Scripts\kendo\2024.4.1112\kendo.stepper.min.js" />
+    <Content Include="Scripts\kendo\2024.4.1112\kendo.svg-icons.cmn.chunk.min.js" />
+    <Content Include="Scripts\kendo\2024.4.1112\kendo.switch.min.js" />
+    <Content Include="Scripts\kendo\2024.4.1112\kendo.tabstrip.min.js" />
+    <Content Include="Scripts\kendo\2024.4.1112\kendo.taskboard.min.js" />
+    <Content Include="Scripts\kendo\2024.4.1112\kendo.textarea.min.js" />
+    <Content Include="Scripts\kendo\2024.4.1112\kendo.textbox.min.js" />
+    <Content Include="Scripts\kendo\2024.4.1112\kendo.tilelayout.min.js" />
+    <Content Include="Scripts\kendo\2024.4.1112\kendo.timedurationpicker.min.js" />
+    <Content Include="Scripts\kendo\2024.4.1112\kendo.timeline.min.js" />
+    <Content Include="Scripts\kendo\2024.4.1112\kendo.timepicker.min.js" />
+    <Content Include="Scripts\kendo\2024.4.1112\kendo.timeselector.min.js" />
+    <Content Include="Scripts\kendo\2024.4.1112\kendo.timezones.min.js" />
+    <Content Include="Scripts\kendo\2024.4.1112\kendo.togglebutton.min.js" />
+    <Content Include="Scripts\kendo\2024.4.1112\kendo.toggleinputbase.min.js" />
+    <Content Include="Scripts\kendo\2024.4.1112\kendo.toolbar.min.js" />
+    <Content Include="Scripts\kendo\2024.4.1112\kendo.tooltip.min.js" />
+    <Content Include="Scripts\kendo\2024.4.1112\kendo.touch.min.js" />
+    <Content Include="Scripts\kendo\2024.4.1112\kendo.treelist.min.js" />
+    <Content Include="Scripts\kendo\2024.4.1112\kendo.treeview.draganddrop.min.js" />
+    <Content Include="Scripts\kendo\2024.4.1112\kendo.treeview.min.js" />
+    <Content Include="Scripts\kendo\2024.4.1112\kendo.upload.min.js" />
+    <Content Include="Scripts\kendo\2024.4.1112\kendo.userevents.min.js" />
+    <Content Include="Scripts\kendo\2024.4.1112\kendo.validator.min.js" />
+    <Content Include="Scripts\kendo\2024.4.1112\kendo.valueMapper.chunk.min.js" />
+    <Content Include="Scripts\kendo\2024.4.1112\kendo.view.min.js" />
+    <Content Include="Scripts\kendo\2024.4.1112\kendo.virtuallist.min.js" />
+    <None Include="Scripts\kendo\2024.4.1112\kendo.web-vsdoc.js" />
+    <None Include="Scripts\kendo\2024.4.1112\kendo.web.min.intellisense.js" />
+    <Content Include="Scripts\kendo\2024.4.1112\kendo.web.min.js" />
+    <Content Include="Scripts\kendo\2024.4.1112\kendo.window.min.js" />
+    <Content Include="Scripts\kendo\2024.4.1112\kendo.wizard.min.js" />
+    <Content Include="Scripts\modernizr-2.8.3.js" />
+    <Content Include="Svg\google-play.svg" />
+    <Content Include="Template\ContactUsEmailTemplate.html" />
+    <Content Include="Template\EmailTemplate.html" />
+    <Content Include="Template\LogErrorEmailTemplate.html" />
+    <Content Include="Web.config" />
+    <Content Include="Web.Debug.config">
+      <DependentUpon>Web.config</DependentUpon>
+    </Content>
+    <Content Include="Web.Release.config">
+      <DependentUpon>Web.config</DependentUpon>
+    </Content>
+    <Content Include="Views\Web.config" />
+    <Content Include="Views\_ViewStart.cshtml" />
+    <Content Include="Views\Shared\Error.cshtml" />
+    <Content Include="Views\Shared\_Layout.cshtml" />
+    <Content Include="Views\Home\About.cshtml" />
+    <Content Include="Views\Home\Contact.cshtml" />
+    <Content Include="Views\Home\Index.cshtml" />
+    <Content Include="Scripts\kendo\2024.4.1112\kendo.actionsheet.min.js.map" />
+    <Content Include="Scripts\kendo\2024.4.1112\kendo.aiprompt.min.js.map" />
+    <Content Include="Scripts\kendo\2024.4.1112\kendo.aiprompt.views.min.js.map" />
+    <Content Include="Scripts\kendo\2024.4.1112\kendo.all.min.js.map" />
+    <Content Include="Scripts\kendo\2024.4.1112\kendo.appbar.min.js.map" />
+    <Content Include="Scripts\kendo\2024.4.1112\kendo.aspnetmvc.min.js.map" />
+    <Content Include="Scripts\kendo\2024.4.1112\kendo.autocomplete.min.js.map" />
+    <Content Include="Scripts\kendo\2024.4.1112\kendo.avatar.min.js.map" />
+    <Content Include="Scripts\kendo\2024.4.1112\kendo.badge.min.js.map" />
+    <Content Include="Scripts\kendo\2024.4.1112\kendo.binder.min.js.map" />
+    <Content Include="Scripts\kendo\2024.4.1112\kendo.bottomnavigation.min.js.map" />
+    <Content Include="Scripts\kendo\2024.4.1112\kendo.breadcrumb.min.js.map" />
+    <Content Include="Scripts\kendo\2024.4.1112\kendo.button.menu.min.js.map" />
+    <Content Include="Scripts\kendo\2024.4.1112\kendo.button.min.js.map" />
+    <Content Include="Scripts\kendo\2024.4.1112\kendo.buttongroup.min.js.map" />
+    <Content Include="Scripts\kendo\2024.4.1112\kendo.calendar.min.js.map" />
+    <Content Include="Scripts\kendo\2024.4.1112\kendo.captcha.min.js.map" />
+    <Content Include="Scripts\kendo\2024.4.1112\kendo.charts.cmn.chunk.min.js.map" />
+    <Content Include="Scripts\kendo\2024.4.1112\kendo.chat.min.js.map" />
+    <Content Include="Scripts\kendo\2024.4.1112\kendo.checkbox.min.js.map" />
+    <Content Include="Scripts\kendo\2024.4.1112\kendo.checkboxgroup.min.js.map" />
+    <Content Include="Scripts\kendo\2024.4.1112\kendo.chip.min.js.map" />
+    <Content Include="Scripts\kendo\2024.4.1112\kendo.chiplist.min.js.map" />
+    <Content Include="Scripts\kendo\2024.4.1112\kendo.circularprogressbar.min.js.map" />
+    <Content Include="Scripts\kendo\2024.4.1112\kendo.color.min.js.map" />
+    <Content Include="Scripts\kendo\2024.4.1112\kendo.colorpicker.min.js.map" />
+    <Content Include="Scripts\kendo\2024.4.1112\kendo.columnmenu.min.js.map" />
+    <Content Include="Scripts\kendo\2024.4.1112\kendo.columnsorter.min.js.map" />
+    <Content Include="Scripts\kendo\2024.4.1112\kendo.combobox.min.js.map" />
+    <Content Include="Scripts\kendo\2024.4.1112\kendo.common.cmn.chunk.min.js.map" />
+    <Content Include="Scripts\kendo\2024.4.1112\kendo.core.min.js.map" />
+    <Content Include="Scripts\kendo\2024.4.1112\kendo.data-query.cmn.chunk.min.js.map" />
+    <Content Include="Scripts\kendo\2024.4.1112\kendo.data.min.js.map" />
+    <Content Include="Scripts\kendo\2024.4.1112\kendo.data.odata.min.js.map" />
+    <Content Include="Scripts\kendo\2024.4.1112\kendo.data.signalr.min.js.map" />
+    <Content Include="Scripts\kendo\2024.4.1112\kendo.data.xml.min.js.map" />
+    <Content Include="Scripts\kendo\2024.4.1112\kendo.dataviz.barcode.min.js.map" />
+    <Content Include="Scripts\kendo\2024.4.1112\kendo.dataviz.chart.min.js.map" />
+    <Content Include="Scripts\kendo\2024.4.1112\kendo.dataviz.core.min.js.map" />
+    <Content Include="Scripts\kendo\2024.4.1112\kendo.dataviz.diagram.min.js.map" />
+    <Content Include="Scripts\kendo\2024.4.1112\kendo.dataviz.gauge.min.js.map" />
+    <Content Include="Scripts\kendo\2024.4.1112\kendo.dataviz.map.min.js.map" />
+    <Content Include="Scripts\kendo\2024.4.1112\kendo.dataviz.min.js.map" />
+    <Content Include="Scripts\kendo\2024.4.1112\kendo.dataviz.mobile.min.js.map" />
+    <Content Include="Scripts\kendo\2024.4.1112\kendo.dataviz.qrcode.min.js.map" />
+    <Content Include="Scripts\kendo\2024.4.1112\kendo.dataviz.sankey.min.js.map" />
+    <Content Include="Scripts\kendo\2024.4.1112\kendo.dataviz.sparkline.min.js.map" />
+    <Content Include="Scripts\kendo\2024.4.1112\kendo.dataviz.stock.min.js.map" />
+    <Content Include="Scripts\kendo\2024.4.1112\kendo.dataviz.themes.min.js.map" />
+    <Content Include="Scripts\kendo\2024.4.1112\kendo.dataviz.treemap.min.js.map" />
+    <Content Include="Scripts\kendo\2024.4.1112\kendo.date-math.cmn.chunk.min.js.map" />
+    <Content Include="Scripts\kendo\2024.4.1112\kendo.dateinput.min.js.map" />
+    <Content Include="Scripts\kendo\2024.4.1112\kendo.dateinputs-common.cmn.chunk.min.js.map" />
+    <Content Include="Scripts\kendo\2024.4.1112\kendo.datepicker.min.js.map" />
+    <Content Include="Scripts\kendo\2024.4.1112\kendo.daterangepicker.min.js.map" />
+    <Content Include="Scripts\kendo\2024.4.1112\kendo.datetimepicker.min.js.map" />
+    <Content Include="Scripts\kendo\2024.4.1112\kendo.dialog.min.js.map" />
+    <Content Include="Scripts\kendo\2024.4.1112\kendo.dockmanager.min.js.map" />
+    <Content Include="Scripts\kendo\2024.4.1112\kendo.dom.min.js.map" />
+    <Content Include="Scripts\kendo\2024.4.1112\kendo.draganddrop.min.js.map" />
+    <Content Include="Scripts\kendo\2024.4.1112\kendo.draggable.cmn.chunk.min.js.map" />
+    <Content Include="Scripts\kendo\2024.4.1112\kendo.drawer.min.js.map" />
+    <Content Include="Scripts\kendo\2024.4.1112\kendo.drawing.cmn.chunk.min.js.map" />
+    <Content Include="Scripts\kendo\2024.4.1112\kendo.drawing.min.js.map" />
+    <Content Include="Scripts\kendo\2024.4.1112\kendo.dropdownbutton.min.js.map" />
+    <Content Include="Scripts\kendo\2024.4.1112\kendo.dropdownlist.min.js.map" />
+    <Content Include="Scripts\kendo\2024.4.1112\kendo.dropdowns-loader.chunk.min.js.map" />
+    <Content Include="Scripts\kendo\2024.4.1112\kendo.dropdowntree.min.js.map" />
+    <Content Include="Scripts\kendo\2024.4.1112\kendo.editable.min.js.map" />
+    <Content Include="Scripts\kendo\2024.4.1112\kendo.editor.min.js.map" />
+    <Content Include="Scripts\kendo\2024.4.1112\kendo.excel.min.js.map" />
+    <Content Include="Scripts\kendo\2024.4.1112\kendo.expansionpanel.min.js.map" />
+    <Content Include="Scripts\kendo\2024.4.1112\kendo.file-saver.cmn.chunk.min.js.map" />
+    <Content Include="Scripts\kendo\2024.4.1112\kendo.filebrowser.min.js.map" />
+    <Content Include="Scripts\kendo\2024.4.1112\kendo.filemanager.min.js.map" />
+    <Content Include="Scripts\kendo\2024.4.1112\kendo.filter.min.js.map" />
+    <Content Include="Scripts\kendo\2024.4.1112\kendo.filtercell.min.js.map" />
+    <Content Include="Scripts\kendo\2024.4.1112\kendo.filtermenu.min.js.map" />
+    <Content Include="Scripts\kendo\2024.4.1112\kendo.floatingactionbutton.min.js.map" />
+    <Content Include="Scripts\kendo\2024.4.1112\kendo.floatinglabel.min.js.map" />
+    <Content Include="Scripts\kendo\2024.4.1112\kendo.form.min.js.map" />
+    <Content Include="Scripts\kendo\2024.4.1112\kendo.fx.min.js.map" />
+    <Content Include="Scripts\kendo\2024.4.1112\kendo.gantt.data.min.js.map" />
+    <Content Include="Scripts\kendo\2024.4.1112\kendo.gantt.editors.min.js.map" />
+    <Content Include="Scripts\kendo\2024.4.1112\kendo.gantt.list.min.js.map" />
+    <Content Include="Scripts\kendo\2024.4.1112\kendo.gantt.min.js.map" />
+    <Content Include="Scripts\kendo\2024.4.1112\kendo.gantt.timeline.min.js.map" />
+    <Content Include="Scripts\kendo\2024.4.1112\kendo.grid.min.js.map" />
+    <Content Include="Scripts\kendo\2024.4.1112\kendo.groupable.min.js.map" />
+    <Content Include="Scripts\kendo\2024.4.1112\kendo.html.base.min.js.map" />
+    <Content Include="Scripts\kendo\2024.4.1112\kendo.html.button.min.js.map" />
+    <Content Include="Scripts\kendo\2024.4.1112\kendo.html.chip.min.js.map" />
+    <Content Include="Scripts\kendo\2024.4.1112\kendo.html.chiplist.min.js.map" />
+    <Content Include="Scripts\kendo\2024.4.1112\kendo.html.icon.min.js.map" />
+    <Content Include="Scripts\kendo\2024.4.1112\kendo.html.input.min.js.map" />
+    <Content Include="Scripts\kendo\2024.4.1112\kendo.html.loadercontainer.min.js.map" />
+    <Content Include="Scripts\kendo\2024.4.1112\kendo.icons.min.js.map" />
+    <Content Include="Scripts\kendo\2024.4.1112\kendo.imagebrowser.min.js.map" />
+    <Content Include="Scripts\kendo\2024.4.1112\kendo.imageeditor.min.js.map" />
+    <Content Include="Scripts\kendo\2024.4.1112\kendo.inputgroupbase.min.js.map" />
+    <Content Include="Scripts\kendo\2024.4.1112\kendo.jszip-esm.cmn.chunk.min.js.map" />
+    <Content Include="Scripts\kendo\2024.4.1112\kendo.label.min.js.map" />
+    <Content Include="Scripts\kendo\2024.4.1112\kendo.list.min.js.map" />
+    <Content Include="Scripts\kendo\2024.4.1112\kendo.listbox.min.js.map" />
+    <Content Include="Scripts\kendo\2024.4.1112\kendo.listview.min.js.map" />
+    <Content Include="Scripts\kendo\2024.4.1112\kendo.loader.min.js.map" />
+    <Content Include="Scripts\kendo\2024.4.1112\kendo.loaderContainer.chunk.min.js.map" />
+    <Content Include="Scripts\kendo\2024.4.1112\kendo.maskedtextbox.min.js.map" />
+    <Content Include="Scripts\kendo\2024.4.1112\kendo.mediaplayer.min.js.map" />
+    <Content Include="Scripts\kendo\2024.4.1112\kendo.menu.min.js.map" />
+    <Content Include="Scripts\kendo\2024.4.1112\kendo.mobile.min.js.map" />
+    <Content Include="Scripts\kendo\2024.4.1112\kendo.mobile.scroller.min.js.map" />
+    <Content Include="Scripts\kendo\2024.4.1112\kendo.multicolumncombobox.min.js.map" />
+    <Content Include="Scripts\kendo\2024.4.1112\kendo.multiselect.min.js.map" />
+    <Content Include="Scripts\kendo\2024.4.1112\kendo.multiviewcalendar.min.js.map" />
+    <Content Include="Scripts\kendo\2024.4.1112\kendo.notification.min.js.map" />
+    <Content Include="Scripts\kendo\2024.4.1112\kendo.numerictextbox.min.js.map" />
+    <Content Include="Scripts\kendo\2024.4.1112\kendo.ooxml.cmn.chunk.min.js.map" />
+    <Content Include="Scripts\kendo\2024.4.1112\kendo.ooxml.min.js.map" />
+    <Content Include="Scripts\kendo\2024.4.1112\kendo.orgchart.min.js.map" />
+    <Content Include="Scripts\kendo\2024.4.1112\kendo.pager.min.js.map" />
+    <Content Include="Scripts\kendo\2024.4.1112\kendo.pako-esm.cmn.chunk.min.js.map" />
+    <Content Include="Scripts\kendo\2024.4.1112\kendo.pane.min.js.map" />
+    <Content Include="Scripts\kendo\2024.4.1112\kendo.panelbar.min.js.map" />
+    <Content Include="Scripts\kendo\2024.4.1112\kendo.pdf.min.js.map" />
+    <Content Include="Scripts\kendo\2024.4.1112\kendo.pdfjs.loader.min.js.map" />
+    <Content Include="Scripts\kendo\2024.4.1112\kendo.pdfviewer-common.cmn.chunk.min.js.map" />
+    <Content Include="Scripts\kendo\2024.4.1112\kendo.pdfviewer.min.js.map" />
+    <Content Include="Scripts\kendo\2024.4.1112\kendo.pivot.configurator.min.js.map" />
+    <Content Include="Scripts\kendo\2024.4.1112\kendo.pivot.fieldmenu.min.js.map" />
+    <Content Include="Scripts\kendo\2024.4.1112\kendo.pivotgrid-common.cmn.chunk.min.js.map" />
+    <Content Include="Scripts\kendo\2024.4.1112\kendo.pivotgrid.min.js.map" />
+    <Content Include="Scripts\kendo\2024.4.1112\kendo.polyfill.min.js.map" />
+    <Content Include="Scripts\kendo\2024.4.1112\kendo.popover.min.js.map" />
+    <Content Include="Scripts\kendo\2024.4.1112\kendo.popup.min.js.map" />
+    <Content Include="Scripts\kendo\2024.4.1112\kendo.prefix-suffix-containers.chunk.min.js.map" />
+    <Content Include="Scripts\kendo\2024.4.1112\kendo.progressbar.min.js.map" />
+    <Content Include="Scripts\kendo\2024.4.1112\kendo.propertygrid.min.js.map" />
+    <Content Include="Scripts\kendo\2024.4.1112\kendo.radiobutton.min.js.map" />
+    <Content Include="Scripts\kendo\2024.4.1112\kendo.radiogroup.min.js.map" />
+    <Content Include="Scripts\kendo\2024.4.1112\kendo.rating.min.js.map" />
+    <Content Include="Scripts\kendo\2024.4.1112\kendo.reorderable.min.js.map" />
+    <Content Include="Scripts\kendo\2024.4.1112\kendo.resizable.min.js.map" />
+    <Content Include="Scripts\kendo\2024.4.1112\kendo.responsivepanel.min.js.map" />
+    <Content Include="Scripts\kendo\2024.4.1112\kendo.ripple.cmn.chunk.min.js.map" />
+    <Content Include="Scripts\kendo\2024.4.1112\kendo.ripple.min.js.map" />
+    <Content Include="Scripts\kendo\2024.4.1112\kendo.router.min.js.map" />
+    <Content Include="Scripts\kendo\2024.4.1112\kendo.scheduler.agendaview.min.js.map" />
+    <Content Include="Scripts\kendo\2024.4.1112\kendo.scheduler.dayview.min.js.map" />
+    <Content Include="Scripts\kendo\2024.4.1112\kendo.scheduler.min.js.map" />
+    <Content Include="Scripts\kendo\2024.4.1112\kendo.scheduler.monthview.min.js.map" />
+    <Content Include="Scripts\kendo\2024.4.1112\kendo.scheduler.recurrence.min.js.map" />
+    <Content Include="Scripts\kendo\2024.4.1112\kendo.scheduler.timelineview.min.js.map" />
+    <Content Include="Scripts\kendo\2024.4.1112\kendo.scheduler.view.min.js.map" />
+    <Content Include="Scripts\kendo\2024.4.1112\kendo.scheduler.yearview.min.js.map" />
+    <Content Include="Scripts\kendo\2024.4.1112\kendo.scrollview.min.js.map" />
+    <Content Include="Scripts\kendo\2024.4.1112\kendo.selectable.min.js.map" />
+    <Content Include="Scripts\kendo\2024.4.1112\kendo.signature.min.js.map" />
+    <Content Include="Scripts\kendo\2024.4.1112\kendo.skeletoncontainer.min.js.map" />
+    <Content Include="Scripts\kendo\2024.4.1112\kendo.slider.min.js.map" />
+    <Content Include="Scripts\kendo\2024.4.1112\kendo.sortable.min.js.map" />
+    <Content Include="Scripts\kendo\2024.4.1112\kendo.splitbutton.min.js.map" />
+    <Content Include="Scripts\kendo\2024.4.1112\kendo.splitter.min.js.map" />
+    <Content Include="Scripts\kendo\2024.4.1112\kendo.spreadsheet-common.cmn.chunk.min.js.map" />
+    <Content Include="Scripts\kendo\2024.4.1112\kendo.spreadsheet.common.min.js.map" />
+    <Content Include="Scripts\kendo\2024.4.1112\kendo.spreadsheet.min.js.map" />
+    <Content Include="Scripts\kendo\2024.4.1112\kendo.stepper.min.js.map" />
+    <Content Include="Scripts\kendo\2024.4.1112\kendo.svg-icons.cmn.chunk.min.js.map" />
+    <Content Include="Scripts\kendo\2024.4.1112\kendo.switch.min.js.map" />
+    <Content Include="Scripts\kendo\2024.4.1112\kendo.tabstrip.min.js.map" />
+    <Content Include="Scripts\kendo\2024.4.1112\kendo.taskboard.min.js.map" />
+    <Content Include="Scripts\kendo\2024.4.1112\kendo.textarea.min.js.map" />
+    <Content Include="Scripts\kendo\2024.4.1112\kendo.textbox.min.js.map" />
+    <Content Include="Scripts\kendo\2024.4.1112\kendo.tilelayout.min.js.map" />
+    <Content Include="Scripts\kendo\2024.4.1112\kendo.timedurationpicker.min.js.map" />
+    <Content Include="Scripts\kendo\2024.4.1112\kendo.timeline.min.js.map" />
+    <Content Include="Scripts\kendo\2024.4.1112\kendo.timepicker.min.js.map" />
+    <Content Include="Scripts\kendo\2024.4.1112\kendo.timeselector.min.js.map" />
+    <Content Include="Scripts\kendo\2024.4.1112\kendo.timezones.min.js.map" />
+    <Content Include="Scripts\kendo\2024.4.1112\kendo.togglebutton.min.js.map" />
+    <Content Include="Scripts\kendo\2024.4.1112\kendo.toggleinputbase.min.js.map" />
+    <Content Include="Scripts\kendo\2024.4.1112\kendo.toolbar.min.js.map" />
+    <Content Include="Scripts\kendo\2024.4.1112\kendo.tooltip.min.js.map" />
+    <Content Include="Scripts\kendo\2024.4.1112\kendo.touch.min.js.map" />
+    <Content Include="Scripts\kendo\2024.4.1112\kendo.treelist.min.js.map" />
+    <Content Include="Scripts\kendo\2024.4.1112\kendo.treeview.draganddrop.min.js.map" />
+    <Content Include="Scripts\kendo\2024.4.1112\kendo.treeview.min.js.map" />
+    <Content Include="Scripts\kendo\2024.4.1112\kendo.upload.min.js.map" />
+    <Content Include="Scripts\kendo\2024.4.1112\kendo.userevents.min.js.map" />
+    <Content Include="Scripts\kendo\2024.4.1112\kendo.validator.min.js.map" />
+    <Content Include="Scripts\kendo\2024.4.1112\kendo.valueMapper.chunk.min.js.map" />
+    <Content Include="Scripts\kendo\2024.4.1112\kendo.view.min.js.map" />
+    <Content Include="Scripts\kendo\2024.4.1112\kendo.virtuallist.min.js.map" />
+    <Content Include="Scripts\kendo\2024.4.1112\kendo.web.min.js.map" />
+    <Content Include="Scripts\kendo\2024.4.1112\kendo.window.min.js.map" />
+    <Content Include="Scripts\kendo\2024.4.1112\kendo.wizard.min.js.map" />
+    <Content Include="Views\Shared\EditorTemplates\Boolean.cshtml" />
+    <Content Include="Views\Shared\EditorTemplates\Country.cshtml" />
+    <Content Include="Views\Shared\EditorTemplates\Currency.cshtml" />
+    <Content Include="Views\Shared\EditorTemplates\Date.cshtml" />
+    <Content Include="Views\Shared\EditorTemplates\DateTime.cshtml" />
+    <Content Include="Views\Shared\EditorTemplates\Email.cshtml" />
+    <Content Include="Views\Shared\EditorTemplates\EmailAddress.cshtml" />
+    <Content Include="Views\Shared\EditorTemplates\GridForeignKey.cshtml" />
+    <Content Include="Views\Shared\EditorTemplates\Integer.cshtml" />
+    <Content Include="Views\Shared\EditorTemplates\Number.cshtml" />
+    <Content Include="Views\Shared\EditorTemplates\Password.cshtml" />
+    <Content Include="Views\Shared\EditorTemplates\String.cshtml" />
+    <Content Include="Views\Shared\EditorTemplates\Time.cshtml" />
+    <Content Include="Views\Shared\EditorTemplates\Url.cshtml" />
+    <Content Include="_TwoStepAuthentication.pdf" />
+    <Content Include="Views\Error\AccessDenied.cshtml" />
+    <Content Include="Views\Error\BadRequest.cshtml" />
+    <Content Include="Views\Error\Forbidden.cshtml" />
+    <Content Include="Views\Error\NotFound.cshtml" />
+    <Content Include="Views\HomeInfo\Index.cshtml" />
+    <Content Include="Views\Home\ContactUs.cshtml" />
+    <Content Include="Views\TelerikMvc2ViewGamePublisher\Create.cshtml" />
+    <Content Include="Views\TelerikMvc2ViewGamePublisher\Details.cshtml" />
+    <Content Include="Views\TelerikMvc2ViewGamePublisher\Edit.cshtml" />
+    <Content Include="Views\TelerikMvc2ViewGamePublisher\Index.cshtml" />
+    <Content Include="Views\TelerikMvc2ViewGamePublisher\UserInfoStatusACRR.cshtml" />
+    <Content Include="Views\ViewGamePublisher\Create.cshtml" />
+    <Content Include="Views\ViewGamePublisher\Details.cshtml" />
+    <Content Include="Views\ViewGamePublisher\Edit.cshtml" />
+    <Content Include="Views\ViewGamePublisher\Index.cshtml" />
+    <Content Include="Views\ViewGamePublisher\UserInfoStatusACRR.cshtml" />
+    <Content Include="Views\Shared\EditorTemplates\TimeSpan.cshtml" />
+  </ItemGroup>
+  <ItemGroup>
+    <Folder Include="App_Data\" />
+  </ItemGroup>
+  <ItemGroup>
+    <None Include="packages.config" />
+    <Content Include="Scripts\jquery-3.7.1.slim.min.map" />
+    <Content Include="Scripts\jquery-3.7.1.min.map" />
+  </ItemGroup>
+  <ItemGroup>
+    <ProjectReference Include="..\MvcVideoGames.BL\MvcVideoGames.BL.csproj">
+      <Project>{f993fb9a-2b15-4235-a1b4-dcac6556725c}</Project>
+      <Name>MvcVideoGames.BL</Name>
+    </ProjectReference>
+    <ProjectReference Include="..\MvcVideoGames.Models\MvcVideoGames.Models.csproj">
+      <Project>{e82e1944-c561-44f9-995b-4de62e823524}</Project>
+      <Name>MvcVideoGames.Models</Name>
+    </ProjectReference>
+    <ProjectReference Include="..\MvcVideoGames.Repository\MvcVideoGames.Repository.csproj">
+      <Project>{efe2de57-29e0-41e8-a58f-952f0144832a}</Project>
+      <Name>MvcVideoGames.Repository</Name>
+    </ProjectReference>
+  </ItemGroup>
+  <PropertyGroup>
+    <VisualStudioVersion Condition="'$(VisualStudioVersion)' == ''">10.0</VisualStudioVersion>
+    <VSToolsPath Condition="'$(VSToolsPath)' == ''">$(MSBuildExtensionsPath32)\Microsoft\VisualStudio\v$(VisualStudioVersion)</VSToolsPath>
+  </PropertyGroup>
+  <Import Project="$(MSBuildBinPath)\Microsoft.CSharp.targets" />
+  <Import Project="$(VSToolsPath)\WebApplications\Microsoft.WebApplication.targets" Condition="'$(VSToolsPath)' != ''" />
+  <Import Project="$(MSBuildExtensionsPath32)\Microsoft\VisualStudio\v10.0\WebApplications\Microsoft.WebApplication.targets" Condition="false" />
+  <Target Name="MvcBuildViews" AfterTargets="AfterBuild" Condition="'$(MvcBuildViews)'=='true'">
+    <AspNetCompiler VirtualPath="temp" PhysicalPath="$(WebProjectOutputDir)" />
+  </Target>
+  <ProjectExtensions>
+    <VisualStudio>
+      <FlavorProperties GUID="{349c5851-65df-11da-9384-00065b846f21}">
+        <WebProjectProperties>
+          <UseIIS>True</UseIIS>
+          <AutoAssignPort>True</AutoAssignPort>
+          <DevelopmentServerPort>51221</DevelopmentServerPort>
+          <DevelopmentServerVPath>/</DevelopmentServerVPath>
+          <IISUrl>https://localhost:44397/</IISUrl>
+          <NTLMAuthentication>False</NTLMAuthentication>
+          <UseCustomServer>False</UseCustomServer>
+          <CustomServerUrl>
+          </CustomServerUrl>
+          <SaveServerSettingsInUserFile>False</SaveServerSettingsInUserFile>
+        </WebProjectProperties>
+      </FlavorProperties>
+      <UserProperties UseCdnSupport="False" />
+    </VisualStudio>
+  </ProjectExtensions>
+  <Import Project="..\packages\Microsoft.CodeDom.Providers.DotNetCompilerPlatform.4.1.0\build\net472\Microsoft.CodeDom.Providers.DotNetCompilerPlatform.targets" Condition="Exists('..\packages\Microsoft.CodeDom.Providers.DotNetCompilerPlatform.4.1.0\build\net472\Microsoft.CodeDom.Providers.DotNetCompilerPlatform.targets')" />
+  <Target Name="EnsureNuGetPackageBuildImports" BeforeTargets="PrepareForBuild">
+    <PropertyGroup>
+      <ErrorText>This project references NuGet package(s) that are missing on this computer. Use NuGet Package Restore to download them.  For more information, see http://go.microsoft.com/fwlink/?LinkID=322105. The missing file is {0}.</ErrorText>
+    </PropertyGroup>
+    <Error Condition="!Exists('..\packages\Microsoft.CodeDom.Providers.DotNetCompilerPlatform.4.1.0\build\net472\Microsoft.CodeDom.Providers.DotNetCompilerPlatform.targets')" Text="$([System.String]::Format('$(ErrorText)', '..\packages\Microsoft.CodeDom.Providers.DotNetCompilerPlatform.4.1.0\build\net472\Microsoft.CodeDom.Providers.DotNetCompilerPlatform.targets'))" />
+    <Error Condition="!Exists('..\packages\NETStandard.Library.2.0.3\build\netstandard2.0\NETStandard.Library.targets')" Text="$([System.String]::Format('$(ErrorText)', '..\packages\NETStandard.Library.2.0.3\build\netstandard2.0\NETStandard.Library.targets'))" />
+  </Target>
+  <Import Project="..\packages\NETStandard.Library.2.0.3\build\netstandard2.0\NETStandard.Library.targets" Condition="Exists('..\packages\NETStandard.Library.2.0.3\build\netstandard2.0\NETStandard.Library.targets')" />
+  <!-- To modify your build process, add your task inside one of the targets below and uncomment it.
+       Other similar extension points exist, see Microsoft.Common.targets.
+  <Target Name="BeforeBuild">
+  </Target>
+  <Target Name="AfterBuild">
+  </Target> -->
+</Project>

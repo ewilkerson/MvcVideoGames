@@ -1,0 +1,169 @@
+
+    @model IEnumerable<MvcVideoGames.Web.Areas.Admin.Models.UserInfoUserInfoAccessLevelXrefViewModel>
+    @{
+    ViewBag.Title = "TelerikMvc2 User Info User Info Access Level Xrefs";
+    }
+    <main aria-labelledby="title">
+    <section class="row">
+    <h5 id="title">@ViewBag.Title</h5>
+    </section>
+    <section class="row">
+    <br />
+    </section>
+    <div>
+    <a href="@Url.Action("Create", "TelerikMvc2UserInfoUserInfoAccessLevelXref", new { area = "Admin" })" class="btn my-border-color-DarkMagenta text-light"><i class="bi bi-plus-square"></i>&nbsp;Add New</a>
+    </div>
+    <section class="row">
+    <br />
+    </section>
+    <section class="row">
+    <section class="col-auto">
+    <div class="table-responsive">
+    <table id="userInfoUserInfoAccessLevelXref-data-table" class="display" style="width: 100%">
+    <thead>
+    <tr>
+    
+    <th>
+    @Html.DisplayNameFor(model => model.UserInfoUserInfoAccessLevelXrefID)
+    </th>
+  
+
+    <th>
+    @Html.DisplayNameFor(model => model.UserInfoID)
+    </th>
+  
+
+    <th>
+    @Html.DisplayNameFor(model => model.UserInfoAccessLevelID)
+    </th>
+  
+
+    <th>
+    @Html.DisplayNameFor(model => model.UserInfoUserInfoAccessLevelXrefActiveYesNo)
+    </th>
+  
+
+    <th></th>
+    </tr>
+    </thead>
+    <tbody>
+    @foreach (var item in Model) {
+    <tr>
+    
+    <td>
+    @item.UserInfoUserInfoAccessLevelXrefID
+    </td>
+  
+
+    <td>
+    @Html.DisplayFor(modelItem => item.UserInfoID)
+    </td>
+  
+
+    <td>
+    @Html.DisplayFor(modelItem => item.UserInfoAccessLevelID)
+    </td>
+  
+
+    <td>
+    @Html.DisplayFor(modelItem => item.UserInfoUserInfoAccessLevelXrefActiveYesNo)
+    </td>
+  
+
+    <td>
+    
+    <span style="white-space: nowrap;">
+    <a href="@Url.Action("Details", "TelerikMvc2UserInfoUserInfoAccessLevelXref", new { area = "Admin", id = item.UserInfoUserInfoAccessLevelXrefID })" class="btn my-border-color-DarkMagenta text-light"><i class="bi bi-card-list"></i>&nbsp;Details</a>&nbsp;
+    <a href="@Url.Action("Edit", "TelerikMvc2UserInfoUserInfoAccessLevelXref", new { area = "Admin", id = item.UserInfoUserInfoAccessLevelXrefID })" class="btn my-border-color-DarkMagenta text-light"><i class="bi bi-pencil-square"></i>&nbsp;Edit</a>&nbsp;
+    <a href="#" id="ButtonDelete@(item.UserInfoUserInfoAccessLevelXrefID)" itemid="@(item.UserInfoUserInfoAccessLevelXrefID)" class="delete btn my-border-color-DarkMagenta text-light"><i class="bi bi-trash3"></i>&nbsp;Delete</a>
+    </span>
+  
+
+    </td>
+    </tr>
+    }
+    </tbody>
+    </table>
+    </div>
+    </section>
+    </section>
+    <section class="row">
+    <br />
+    </section>
+    <div>
+    <a href="@Url.Action("Index", "HomeInfo", new { area = "Admin" })" class="btn my-border-color-DarkMagenta text-light"><i class="bi bi-arrow-bar-left"></i>&nbsp;Back&nbsp;to&nbsp;Admin&nbsp;Info</a>
+    </div>
+    </main>
+    @section scripts {
+    <script>
+    $(document).ready(function () {
+
+    $('#userInfoUserInfoAccessLevelXref-data-table').DataTable({
+    pagingType: 'full_numbers',
+    scrollX: true,
+    ordering: false
+    });
+
+    $("a[id^='ButtonDelete']").on("click",function () {
+
+    if (confirm("Do you want to delete?")) {
+
+    var id = $(this).attr("itemid");
+
+    if (Number(id)) {
+
+    $.ajax({
+    type: "POST",
+    url: '@Url.Action("Delete", "TelerikMvc2UserInfoUserInfoAccessLevelXref", new { area = "Admin" })',
+    data: JSON.stringify({ "id": id }),
+    contentType: "application/json; charset=utf-8",
+    dataType: "json"
+    }).done(function (data) {
+    if (data.success) {
+    location.reload();
+    } else {
+    alert(data.message);
+    }
+    }).fail(function (jqXHR, textStatus, errorThrown) {
+    var msgErr = "Request failed: " + textStatus + " and " + errorThrown + "." +
+    "\r\n\r\n" + jqXHR.responseText
+    alert(msgErr);
+    console.log(msgErr);
+    });
+
+    } else {
+    alert("id cannot be zero.");
+    }
+
+    } else {
+    event.preventDefault();
+    }
+
+
+    });
+    });
+    </script>
+
+    @{
+    MvcHtmlString msgHtml = new MvcHtmlString(String.Empty);
+
+    if (TempData["Msg"] != null && TempData.ContainsKey("Msg"))
+    {
+    string tempD = (string)TempData["Msg"];
+    msgHtml = new MvcHtmlString(tempD);
+    }
+    }
+    @if (!MvcHtmlString.IsNullOrEmpty(msgHtml))
+    {
+    <text>
+    <script>
+    $(document).ready(function () {
+    displayAlert("@msgHtml");
+    });
+    </script>
+    </text>
+    }
+
+    }
+
+  

@@ -1,0 +1,5 @@
+
+    @model TimeSpan?
+
+    @(Html.Kendo().TimePickerFor(m => m).HtmlAttributes(new {title = Html.ViewContext.ViewData.TemplateInfo.GetFullHtmlFieldName("")})..Format("{0:HH:mm:ss}")))
+  

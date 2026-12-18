@@ -1,0 +1,246 @@
+
+    @using Kendo.Mvc.UI
+
+    @{
+    ViewBag.Title = "User Info Companys";
+    }
+    <main aria-labelledby="title">
+    <section class="row">
+    <h5 id="title">@ViewBag.Title</h5>
+    </section>
+    <section class="row">
+    <br />
+    </section>
+    <section class="row">
+    <section class="col-auto">
+    @Html.AntiForgeryToken()
+    @(Html.Kendo().Grid<MvcVideoGames.Web.Areas.Admin.Models.UserInfoCompanyViewModel>()
+    .Name("grid")
+    .Columns(columns =>
+    {
+    columns.Bound(p => p.UserInfoCompanyID).Filterable(false);
+columns.Bound(p => p.UserInfoCompanyEIN);
+columns.Bound(p => p.UserInfoCompanyName);
+columns.Bound(p => p.UserInfoCompanyAddress1);
+columns.Bound(p => p.UserInfoCompanyAddress2);
+columns.Bound(p => p.UserInfoCompanyCityStateZip);
+columns.Bound(p => p.UserInfoCompanyTelephone);
+columns.Bound(p => p.UserInfoCompanyEmailAddress);
+columns.Bound(p => p.UserCompanyWebsiteAddress);
+columns.Bound(p => p.UserInfoCountriesID);
+columns.Bound(p => p.UserInfoCompanyActiveYesNo).ClientTemplate("<input type='checkbox' #= UserInfoCompanyActiveYesNo ? checked='checked' :'' # disabled='disabled'  />");
+
+    columns.Command(command =>
+    {
+    command.Edit();
+    command.Destroy();
+    }).Width(200);
+    })
+    .ToolBar(toolbar =>
+    {
+    toolbar.Create();
+    toolbar.Search();
+    })
+    .Editable(editable =>
+    {
+    editable.Mode(GridEditMode.PopUp);
+    })
+    .NoRecords(n => n.Template("No data available on current page. Current page is: #=this.dataSource.page()#"))
+    .Pageable(pageable => pageable
+    .Refresh(true)
+    .PageSizes(true)
+    .ButtonCount(5))
+    .Sortable()
+    .Scrollable()
+    .Filterable()
+    .Search(s =>
+    {
+    s.Field(o => o.UserInfoCompanyID, "eq");
+s.Field(o => o.UserInfoCompanyEIN, "contains");
+s.Field(o => o.UserInfoCompanyName, "contains");
+s.Field(o => o.UserInfoCompanyAddress1, "contains");
+s.Field(o => o.UserInfoCompanyAddress2, "contains");
+s.Field(o => o.UserInfoCompanyCityStateZip, "contains");
+s.Field(o => o.UserInfoCompanyTelephone, "contains");
+s.Field(o => o.UserInfoCompanyEmailAddress, "contains");
+s.Field(o => o.UserCompanyWebsiteAddress, "contains");
+s.Field(o => o.UserInfoCountriesID, "gt");
+
+
+    })
+    .HtmlAttributes(new { style = "height:680px;" })
+    .DataSource(dataSource => dataSource
+    .Ajax()
+    .PageSize(10)
+    .Events(events => {
+    events.Error("err_handler");
+    })
+    .Model(model =>
+    {
+    
+    model.Id(p => p.UserInfoCompanyID);
+    model.Field(p => p.UserInfoCompanyID).Editable(false);
+  
+
+    })
+    .Create(update => update.Action("EditingPopup_Create", "TelerikMvcUserInfoCompany").Data("sendForgery"))
+    .Read(read => read.Action("EditingPopup_Read", "TelerikMvcUserInfoCompany"))
+    .Update(update => update.Action("EditingPopup_Update", "TelerikMvcUserInfoCompany").Data("sendForgery"))
+    .Destroy(update => update.Action("EditingPopup_Destroy", "TelerikMvcUserInfoCompany").Data("sendForgery"))
+    )
+    )
+    </section>
+    </section>
+    <section class="row">
+    <br />
+    </section>
+    <div>
+    <a href="@Url.Action("Index", "HomeInfo", new { area = "Admin" })" class="btn my-border-color-DarkMagenta text-light"><i class="bi bi-arrow-bar-left"></i>&nbsp;Back&nbsp;to&nbsp;Admin&nbsp;Info</a>
+    </div>
+    </main>
+    @section scripts {
+    <script type="text/javascript">
+
+    //register custom validation rules
+    $(document).ready(function () {
+    $.extend(true, kendo.ui.validator, {
+    rules: { // custom rules
+    
+    userinfocompanyidvalidation: function (input, params) {
+    if (input.is("[name='UserInfoCompanyID']") && input.val() != "0") {
+    input.attr("data-userinfocompanyidvalidation-msg", "User Info Company ID cannot be zero.");
+    return parseInt(input.val());
+    }
+    return true;
+    },
+  
+    userinfocompanyeinvalidation: function (input, params) {
+    if (input.is("[name='UserInfoCompanyEIN']") && input.val() != "") {
+    input.attr("data-userinfocompanyeinvalidation-msg", "User Info Company EIN cannot be null or empty or only have white space.");
+    return /^[a-zA-Z]/.test(input.val());
+    }
+    return true;
+    },
+  
+    userinfocompanynamevalidation: function (input, params) {
+    if (input.is("[name='UserInfoCompanyName']") && input.val() != "") {
+    input.attr("data-userinfocompanynamevalidation-msg", "User Info Company Name cannot be null or empty or only have white space.");
+    return /^[a-zA-Z]/.test(input.val());
+    }
+    return true;
+    },
+  
+    userinfocompanyaddress1validation: function (input, params) {
+    if (input.is("[name='UserInfoCompanyAddress1']") && input.val() != "") {
+    input.attr("data-userinfocompanyaddress1validation-msg", "User Info Company Address1 cannot be null or empty or only have white space.");
+    return /^[a-zA-Z]/.test(input.val());
+    }
+    return true;
+    },
+  
+    userinfocompanyaddress2validation: function (input, params) {
+    if (input.is("[name='UserInfoCompanyAddress2']") && input.val() != "") {
+    input.attr("data-userinfocompanyaddress2validation-msg", "User Info Company Address2 cannot be null or empty or only have white space.");
+    return /^[a-zA-Z]/.test(input.val());
+    }
+    return true;
+    },
+  
+    userinfocompanycitystatezipvalidation: function (input, params) {
+    if (input.is("[name='UserInfoCompanyCityStateZip']") && input.val() != "") {
+    input.attr("data-userinfocompanycitystatezipvalidation-msg", "User Info Company City State Zip cannot be null or empty or only have white space.");
+    return /^[a-zA-Z]/.test(input.val());
+    }
+    return true;
+    },
+  
+    userinfocompanytelephonevalidation: function (input, params) {
+    if (input.is("[name='UserInfoCompanyTelephone']") && input.val() != "") {
+    input.attr("data-userinfocompanytelephonevalidation-msg", "User Info Company Telephone cannot be null or empty or only have white space.");
+    return /^[a-zA-Z]/.test(input.val());
+    }
+    return true;
+    },
+  
+    userinfocompanyemailaddressvalidation: function (input, params) {
+    if (input.is("[name='UserInfoCompanyEmailAddress']") && input.val() != "") {
+    input.attr("data-userinfocompanyemailaddressvalidation-msg", "User Info Company Email Address cannot be null or empty or only have white space.");
+    return /^[a-zA-Z]/.test(input.val());
+    }
+    return true;
+    },
+  
+    usercompanywebsiteaddressvalidation: function (input, params) {
+    if (input.is("[name='UserCompanyWebsiteAddress']") && input.val() != "") {
+    input.attr("data-usercompanywebsiteaddressvalidation-msg", "User Company Website Address cannot be null or empty or only have white space.");
+    return /^[a-zA-Z]/.test(input.val());
+    }
+    return true;
+    },
+  
+    userinfocountriesidvalidation: function (input, params) {
+    if (input.is("[name='UserInfoCountriesID']") && input.val() != "0") {
+    input.attr("data-userinfocountriesidvalidation-msg", "User Info Countries ID cannot be zero.");
+    return parseInt(input.val());
+    }
+    return true;
+    }
+
+    },
+    messages: { //custom rules messages
+    
+    userinfocompanyidvalidation: function (input) {
+    return input.attr("data-val-userinfocompanyidvalidation");
+    },
+  
+    userinfocompanyeinvalidation: function (input) {
+    return input.attr("data-val-userinfocompanyeinvalidation");
+    },
+  
+    userinfocompanynamevalidation: function (input) {
+    return input.attr("data-val-userinfocompanynamevalidation");
+    },
+  
+    userinfocompanyaddress1validation: function (input) {
+    return input.attr("data-val-userinfocompanyaddress1validation");
+    },
+  
+    userinfocompanyaddress2validation: function (input) {
+    return input.attr("data-val-userinfocompanyaddress2validation");
+    },
+  
+    userinfocompanycitystatezipvalidation: function (input) {
+    return input.attr("data-val-userinfocompanycitystatezipvalidation");
+    },
+  
+    userinfocompanytelephonevalidation: function (input) {
+    return input.attr("data-val-userinfocompanytelephonevalidation");
+    },
+  
+    userinfocompanyemailaddressvalidation: function (input) {
+    return input.attr("data-val-userinfocompanyemailaddressvalidation");
+    },
+  
+    usercompanywebsiteaddressvalidation: function (input) {
+    return input.attr("data-val-usercompanywebsiteaddressvalidation");
+    },
+  
+    userinfocountriesidvalidation: function (input) {
+    return input.attr("data-val-userinfocountriesidvalidation");
+    }
+    }
+    });
+    });
+
+    function sendForgery() {
+    return kendo.antiForgeryTokens();
+    }
+
+    function err_handler(e) {
+    error_handler(e);
+    }
+
+    </script>
+    }
+
+  

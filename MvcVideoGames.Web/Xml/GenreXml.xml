@@ -1,0 +1,137 @@
+<?xml version="1.0" encoding="utf-8"?>
+<GenreXml xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"  >
+  <GenreLists>
+    <Genre>
+      <GenreId>1</GenreId>
+      <Genre_name>Action</Genre_name>
+      <GenreActiveYesNo>1</GenreActiveYesNo>
+      <CreateUserName>EARLWILKERSONJR\earlw</CreateUserName>
+      <CreateFullName>Earl L. Wilkerson Jr.</CreateFullName>
+      <CreateDate>2025-01-29T20:33:12.010</CreateDate>
+      <UpdateUserName>EARLWILKERSONJR\earlw</UpdateUserName>
+      <UpdateFullName>Earl L. Wilkerson Jr.</UpdateFullName>
+      <UpdateDate>2025-01-29T20:32:08.470</UpdateDate>
+    </Genre>
+    <Genre>
+      <GenreId>2</GenreId>
+      <Genre_name>Adventure</Genre_name>
+      <GenreActiveYesNo>1</GenreActiveYesNo>
+      <CreateUserName>EARLWILKERSONJR\earlw</CreateUserName>
+      <CreateFullName>Earl L. Wilkerson Jr.</CreateFullName>
+      <CreateDate>2025-01-29T20:33:12.010</CreateDate>
+      <UpdateUserName>EARLWILKERSONJR\earlw</UpdateUserName>
+      <UpdateFullName>Earl L. Wilkerson Jr.</UpdateFullName>
+      <UpdateDate>2025-01-29T20:32:08.470</UpdateDate>
+    </Genre>
+    <Genre>
+      <GenreId>3</GenreId>
+      <Genre_name>Fighting</Genre_name>
+      <GenreActiveYesNo>1</GenreActiveYesNo>
+      <CreateUserName>EARLWILKERSONJR\earlw</CreateUserName>
+      <CreateFullName>Earl L. Wilkerson Jr.</CreateFullName>
+      <CreateDate>2025-01-29T20:33:12.010</CreateDate>
+      <UpdateUserName>EARLWILKERSONJR\earlw</UpdateUserName>
+      <UpdateFullName>Earl L. Wilkerson Jr.</UpdateFullName>
+      <UpdateDate>2025-01-29T20:32:08.470</UpdateDate>
+    </Genre>
+    <Genre>
+      <GenreId>4</GenreId>
+      <Genre_name>Misc</Genre_name>
+      <GenreActiveYesNo>1</GenreActiveYesNo>
+      <CreateUserName>EARLWILKERSONJR\earlw</CreateUserName>
+      <CreateFullName>Earl L. Wilkerson Jr.</CreateFullName>
+      <CreateDate>2025-01-29T20:33:12.010</CreateDate>
+      <UpdateUserName>EARLWILKERSONJR\earlw</UpdateUserName>
+      <UpdateFullName>Earl L. Wilkerson Jr.</UpdateFullName>
+      <UpdateDate>2025-01-29T20:32:08.470</UpdateDate>
+    </Genre>
+    <Genre>
+      <GenreId>5</GenreId>
+      <Genre_name>Platform</Genre_name>
+      <GenreActiveYesNo>1</GenreActiveYesNo>
+      <CreateUserName>EARLWILKERSONJR\earlw</CreateUserName>
+      <CreateFullName>Earl L. Wilkerson Jr.</CreateFullName>
+      <CreateDate>2025-01-29T20:33:12.010</CreateDate>
+      <UpdateUserName>EARLWILKERSONJR\earlw</UpdateUserName>
+      <UpdateFullName>Earl L. Wilkerson Jr.</UpdateFullName>
+      <UpdateDate>2025-01-29T20:32:08.470</UpdateDate>
+    </Genre>
+    <Genre>
+      <GenreId>6</GenreId>
+      <Genre_name>Puzzle</Genre_name>
+      <GenreActiveYesNo>1</GenreActiveYesNo>
+      <CreateUserName>EARLWILKERSONJR\earlw</CreateUserName>
+      <CreateFullName>Earl L. Wilkerson Jr.</CreateFullName>
+      <CreateDate>2025-01-29T20:33:12.010</CreateDate>
+      <UpdateUserName>EARLWILKERSONJR\earlw</UpdateUserName>
+      <UpdateFullName>Earl L. Wilkerson Jr.</UpdateFullName>
+      <UpdateDate>2025-01-29T20:32:08.470</UpdateDate>
+    </Genre>
+    <Genre>
+      <GenreId>7</GenreId>
+      <Genre_name>Racing</Genre_name>
+      <GenreActiveYesNo>1</GenreActiveYesNo>
+      <CreateUserName>EARLWILKERSONJR\earlw</CreateUserName>
+      <CreateFullName>Earl L. Wilkerson Jr.</CreateFullName>
+      <CreateDate>2025-01-29T20:33:12.010</CreateDate>
+      <UpdateUserName>EARLWILKERSONJR\earlw</UpdateUserName>
+      <UpdateFullName>Earl L. Wilkerson Jr.</UpdateFullName>
+      <UpdateDate>2025-01-29T20:32:08.470</UpdateDate>
+    </Genre>
+    <Genre>
+      <GenreId>8</GenreId>
+      <Genre_name>Role-Playing</Genre_name>
+      <GenreActiveYesNo>1</GenreActiveYesNo>
+      <CreateUserName>EARLWILKERSONJR\earlw</CreateUserName>
+      <CreateFullName>Earl L. Wilkerson Jr.</CreateFullName>
+      <CreateDate>2025-01-29T20:33:12.010</CreateDate>
+      <UpdateUserName>EARLWILKERSONJR\earlw</UpdateUserName>
+      <UpdateFullName>Earl L. Wilkerson Jr.</UpdateFullName>
+      <UpdateDate>2025-01-29T20:32:08.470</UpdateDate>
+    </Genre>
+    <Genre>
+      <GenreId>9</GenreId>
+      <Genre_name>Shooter</Genre_name>
+      <GenreActiveYesNo>1</GenreActiveYesNo>
+      <CreateUserName>EARLWILKERSONJR\earlw</CreateUserName>
+      <CreateFullName>Earl L. Wilkerson Jr.</CreateFullName>
+      <CreateDate>2025-01-29T20:33:12.010</CreateDate>
+      <UpdateUserName>EARLWILKERSONJR\earlw</UpdateUserName>
+      <UpdateFullName>Earl L. Wilkerson Jr.</UpdateFullName>
+      <UpdateDate>2025-01-29T20:32:08.470</UpdateDate>
+    </Genre>
+    <Genre>
+      <GenreId>10</GenreId>
+      <Genre_name>Simulation</Genre_name>
+      <GenreActiveYesNo>1</GenreActiveYesNo>
+      <CreateUserName>EARLWILKERSONJR\earlw</CreateUserName>
+      <CreateFullName>Earl L. Wilkerson Jr.</CreateFullName>
+      <CreateDate>2025-01-29T20:33:12.010</CreateDate>
+      <UpdateUserName>EARLWILKERSONJR\earlw</UpdateUserName>
+      <UpdateFullName>Earl L. Wilkerson Jr.</UpdateFullName>
+      <UpdateDate>2025-01-29T20:32:08.470</UpdateDate>
+    </Genre>
+    <Genre>
+      <GenreId>11</GenreId>
+      <Genre_name>Sports</Genre_name>
+      <GenreActiveYesNo>1</GenreActiveYesNo>
+      <CreateUserName>EARLWILKERSONJR\earlw</CreateUserName>
+      <CreateFullName>Earl L. Wilkerson Jr.</CreateFullName>
+      <CreateDate>2025-01-29T20:33:12.010</CreateDate>
+      <UpdateUserName>EARLWILKERSONJR\earlw</UpdateUserName>
+      <UpdateFullName>Earl L. Wilkerson Jr.</UpdateFullName>
+      <UpdateDate>2025-01-29T20:32:08.470</UpdateDate>
+    </Genre>
+    <Genre>
+      <GenreId>12</GenreId>
+      <Genre_name>Strategy</Genre_name>
+      <GenreActiveYesNo>1</GenreActiveYesNo>
+      <CreateUserName>EARLWILKERSONJR\earlw</CreateUserName>
+      <CreateFullName>Earl L. Wilkerson Jr.</CreateFullName>
+      <CreateDate>2025-01-29T20:33:12.010</CreateDate>
+      <UpdateUserName>EARLWILKERSONJR\earlw</UpdateUserName>
+      <UpdateFullName>Earl L. Wilkerson Jr.</UpdateFullName>
+      <UpdateDate>2025-01-29T20:32:08.470</UpdateDate>
+    </Genre>
+  </GenreLists>
+</GenreXml>
